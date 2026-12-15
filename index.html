@@ -40,7 +40,7 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
     <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="29" height="29" rx="8" fill="#1a73e8"/><rect x="35" width="29" height="29" rx="8" fill="#ea4335"/><rect y="35" width="29" height="29" rx="8" fill="#fbbc04"/><rect x="35" y="35" width="29" height="29" rx="8" fill="#34a853"/><path d="M43 56 56 43M47 43h9v9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     solvnext
   </a>
-  <div class="links"><a href="#services">Services</a><a href="#industries">Industries</a><a href="#process">Process</a><a href="#about">About</a><a href="#products">Products</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#services">Services</a><a href="#industries">Industries</a><a href="#process">Process</a><a href="#about">About</a><a href="#tools">Free tools</a><a href="#products">Products</a><a href="#contact">Contact</a></div>
   <a class="btn pri" href="#contact">Start a project</a>
 </div></nav>
 
@@ -188,6 +188,23 @@ nav .btn{min-height:42px;padding:0 16px;font-size:15px}
     <div class="fact rv"><strong style="color:var(--r)">Web + Ops</strong><span>development skills with real operations experience</span></div>
     <div class="fact rv"><strong style="color:#c79100">Lahore</strong><span>serving clients across Pakistan and abroad</span></div>
     <div class="fact rv"><strong style="color:var(--g)">End to end</strong><span>from idea and design to launch and support</span></div>
+  </div>
+</div></section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.tool{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:20px;border:1px solid var(--line);background:var(--card);text-decoration:none;transition:transform .3s,box-shadow .3s}
+.tool.rv{transition:opacity .8s,transform .5s,box-shadow .3s}
+.tool:hover{transform:translateY(-5px);box-shadow:0 22px 46px -26px rgba(20,30,60,.4)}
+.tool p{color:var(--mute);font-size:15px}.tool .go{margin-top:auto;font-weight:700;color:var(--bt)}
+@media(max-width:900px){.tl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tools"><div class="wrap">
+  <h2 class="rv">Free tools for your business</h2>
+  <p class="lead rv">Small, useful tools we build and share for free. No sign-up, they run right in your browser.</p>
+  <div class="tl">
+    <a class="tool rv" href="tools/review-qr/"><div class="ic" style="background:var(--b)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div><h3>Review QR card maker</h3><p>Make a print-ready card that sends customers straight to your Google review page.</p><span class="go">Open tool →</span></a>
+    <div class="tool rv"><div class="ic" style="background:var(--line)"></div><h3>More tools coming soon</h3><p>Calculators, generators and everyday business helpers.</p></div>
   </div>
 </div></section>
 
