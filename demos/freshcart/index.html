@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreshCart — Grocery delivery in Lahore</title>
+<meta name="claude:search" content="A demo grocery store website for a fictional shop called FreshCart in Lahore. Fresh green and white design with an illustrated basket of produce, category chips, weekly bundles, a searchable product grid with quantity steppers, a free-delivery progress bar, delivery time slots and a cart that sends the order on WhatsApp. Built by SolvNext as a sample design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f9f1;--card:#ffffff;--ink:#14261a;--mute:#56685b;--g:#1d8a4b;--g2:#156b39;--lime:#d9f99d;--soft:#e6f2df;--org:#ff7a2f;--line:#dfeadb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.025em;font-weight:700}
+h2{font-size:clamp(32px,4.4vw,50px)}p{margin:0}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}section{padding:70px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;font:700 16px Outfit,sans-serif;text-decoration:none;cursor:pointer;border:0;background:var(--g);color:#fff;transition:background .2s,transform .2s}
+.btn:hover{background:var(--g2);transform:translateY(-2px)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--ink);color:#fff;font-size:13px;font-weight:500;text-align:center;padding:8px 14px}.demo a{color:var(--lime);font-weight:700}
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:70px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:25px;font-weight:800;letter-spacing:-.04em}.logo span{color:var(--g)}
+.nsearch{flex:1;max-width:460px;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border-radius:12px;background:var(--soft);margin-left:20px}
+.nsearch input{flex:1;border:0;background:none;font:16px Outfit,sans-serif;color:var(--ink);min-height:44px}.nsearch input:focus{outline:none}
+.cartbtn{margin-left:auto;min-height:46px;padding:0 16px;border-radius:12px;border:0;background:var(--g);color:#fff;font:700 15px Outfit,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.cartbtn b{min-width:22px;height:22px;border-radius:99px;background:var(--lime);color:var(--ink);font-size:12px;display:grid;place-items:center;padding:0 6px}
+@media(max-width:760px){.nsearch{display:none}}
+</style>
+<div class="demo">Demo website by SolvNext. <a href="../../">Get one for your store →</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1d8a4b"/><path d="M8 13h16l-2 10H10Z" fill="#d9f99d"/><path d="M12 13c0-3 2-5 4-5s4 2 4 5" fill="none" stroke="#d9f99d" stroke-width="2"/></svg>Fresh<span>Cart</span></a>
+  <label class="nsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56685b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search milk, eggs, apples…" aria-label="Search products"></label>
+  <button class="cartbtn" id="openCart" type="button" aria-label="Open your basket"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>Basket <b id="count">0</b></button>
+</div></nav>
+
+<style>
+.hero{padding:40px 0 30px}
+.hbox{border-radius:30px;background:var(--g);color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:center;padding:52px;overflow:hidden;position:relative}
+.hbox h1{font-size:clamp(42px,6vw,72px);letter-spacing:-.04em}
+.hbox h1 em{font-style:normal;color:var(--lime)}
+.hbox p{font-size:18px;color:#d7efdf;margin-top:16px;max-width:440px}
+.hbox .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hbox .btn{background:var(--lime);color:var(--ink)}.hbox .btn:hover{background:#c5f07a}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);padding:8px 14px;border-radius:99px;font-weight:600;font-size:14px}
+.basket{justify-self:center;width:min(440px,100%)}
+.basket svg{width:100%;height:auto}
+.basket .fruit{animation:pop 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pop{50%{transform:translateY(-6px)}}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.perk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;gap:12px;align-items:center;font-size:14px;color:var(--mute)}.perk b{display:block;color:var(--ink);font-size:16px}
+.perk i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+@media(max-width:900px){.hbox{grid-template-columns:minmax(0,1fr);padding:30px}.basket{order:-1;width:min(320px,90%)}.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div class="hbox">
+    <div>
+      <span class="pill">Delivering in Lahore · same day</span>
+      <h1 style="margin-top:18px">Fresh groceries, <em>at your door</em> in 2 hours.</h1>
+      <p>Farm-fresh fruit and vegetables, dairy, bakery and pantry staples. Order on WhatsApp, pay on delivery.</p>
+      <div class="cta"><a class="btn" href="#shop">Start shopping</a><a class="btn" href="#bundles" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)">Weekly bundles</a></div>
+    </div>
+    <div class="basket" aria-hidden="true">
+      <svg viewBox="0 0 400 320">
+        <circle class="fruit" cx="120" cy="120" r="44" fill="#ff5a3c"/><path class="fruit" d="M120 78c4-10 12-14 20-14-2 10-10 14-20 14Z" fill="#7ed957"/>
+        <circle class="fruit" cx="205" cy="98" r="40" fill="#ffb02e" style="animation-delay:-1s"/><circle cx="205" cy="98" r="40" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 6"/>
+        <ellipse class="fruit" cx="285" cy="122" rx="40" ry="34" fill="#a3e635" style="animation-delay:-2s"/><path d="M285 90c0-10 6-16 14-18" stroke="#3f6212" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path class="fruit" d="M160 150c-10-40 8-70 20-76 6 20-2 58-20 76Z" fill="#ff8a3d" style="animation-delay:-3s"/><path d="M180 74c-2-12 6-20 14-22-2 10-6 18-14 22Z" fill="#22c55e"/>
+        <rect class="fruit" x="300" y="60" width="44" height="80" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" style="animation-delay:-1.5s"/><rect x="300" y="88" width="44" height="26" fill="#60a5fa"/>
+        <path d="M40 150h320l-28 140a20 20 0 0 1-20 16H88a20 20 0 0 1-20-16Z" fill="#c2884a"/>
+        <path d="M40 150h320" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/>
+        <g stroke="#a8713a" stroke-width="5"><path d="M60 190h280M66 225h268M72 260h256"/><path d="M120 155v145M200 155v148M280 155v145"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="perks">
+    <div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d8a4b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span><b>2-hour delivery</b>Pick a time slot</span></div>
+    <div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d8a4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></i><span><b>Freshness promise</b>Easy replacement</span></div>
+    <div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d8a4b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></i><span><b>Cash on delivery</b>Or bank transfer</span></div>
+    <div class="perk"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d8a4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h13v10H1zM14 10h4l3 3v4h-7"/><circle cx="5.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></i><span><b>Free delivery</b>On orders above Rs 3,000</span></div>
+  </div>
+</div></header>
+
+<style>
+.bund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.bc{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}
+.bc h3{font-size:26px}.bc p{color:var(--mute);font-size:15px}
+.bc .off{align-self:flex-start;background:var(--org);color:#fff;font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px}
+.bc .price{display:flex;align-items:baseline;gap:10px;margin-top:auto;padding-top:8px}.bc .price b{font-size:26px}.bc .price s{color:var(--mute)}
+@media(max-width:900px){.bund{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="bundles" style="padding-top:40px"><div class="wrap">
+  <h2>Weekly bundles</h2>
+  <div class="bund" id="dealList"></div>
+</div></section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;margin-top:22px}
+.chips button{flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 8px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Outfit,sans-serif;cursor:pointer}
+.chips button i{width:30px;height:30px;border-radius:50%;display:block}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:6px;transition:box-shadow .2s,transform .2s}
+.p:hover{box-shadow:0 18px 40px -24px rgba(20,38,26,.35);transform:translateY(-3px)}
+.p .ic{height:130px;border-radius:16px;display:grid;place-items:center;position:relative}
+.p .tag{position:absolute;top:10px;left:10px;background:var(--org);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
+.p h3{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-top:6px}.p small{color:var(--mute);font-size:14px}
+.p .r{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}.p .r b{font-size:18px}
+.add{min-height:42px;min-width:42px;padding:0 14px;border-radius:12px;border:0;background:var(--soft);color:var(--g2);font:700 15px Outfit,sans-serif;cursor:pointer}
+.add:hover{background:var(--g);color:#fff}
+.qty{display:flex;align-items:center;border-radius:12px;background:var(--g);color:#fff}
+.qty button{width:38px;height:42px;border:0;background:none;color:#fff;font:700 20px Outfit,sans-serif;cursor:pointer}.qty span{min-width:18px;text-align:center;font-weight:700}
+.empty{color:var(--mute);padding:30px 0}
+.msearch{display:none;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);width:100%}
+.msearch input{flex:1;border:0;background:none;font:16px Outfit,sans-serif;min-height:44px}.msearch input:focus{outline:none}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.msearch{display:flex}.p .ic{height:104px}}
+</style>
+<section id="shop" style="padding-top:20px"><div class="wrap">
+  <div class="head"><h2>Shop by category</h2><label class="msearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56685b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q2" type="search" placeholder="Search products" aria-label="Search products"></label></div>
+  <div class="chips" id="tabs" role="toolbar" aria-label="Categories"></div>
+  <div class="grid" id="prodList"></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px;background:var(--card)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.scrim{position:fixed;inset:0;background:rgba(20,38,26,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--card);z-index:50;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none;box-shadow:-20px 0 60px -30px rgba(0,0,0,.4)}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}.dh h3{font-size:26px}
+.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--ink)}
+.free{padding:14px 20px;background:var(--soft);font-size:14px;color:var(--g2);font-weight:600}
+.bar{height:8px;border-radius:99px;background:#fff;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:99px;transition:width .4s}
+.lines{flex:1;overflow:auto;padding:6px 20px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.line small{color:var(--mute)}
+.df{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.df input,.df select{font:16px Outfit,sans-serif;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;width:100%;color:var(--ink)}
+.rowt{display:flex;justify-content:space-between;color:var(--mute);font-size:15px}
+.tot{display:flex;justify-content:space-between;font-size:19px;font-weight:700}
+.note{font-size:14px;color:var(--mute)}
+</style>
+<footer><div class="wrap"><span>© <span id="yr"></span> FreshCart, Lahore. Products and prices are sample content.</span><span>Website by <a href="../../">SolvNext</a></span></div></footer>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" aria-label="Your basket">
+  <div class="dh"><h3>Your basket</h3><button class="x" id="closeCart" type="button" aria-label="Close">×</button></div>
+  <div class="free"><span id="freeTxt"></span><div class="bar"><i id="freeBar" style="width:0"></i></div></div>
+  <div class="lines" id="lines"></div>
+  <div class="df">
+    <input id="oName" placeholder="Your name" aria-label="Your name" autocomplete="name">
+    <input id="oAddr" placeholder="Delivery address" aria-label="Delivery address" autocomplete="street-address">
+    <select id="slot" aria-label="Delivery time"></select>
+    <div class="rowt"><span>Delivery</span><span id="fee">Rs 0</span></div>
+    <div class="tot"><span>Total</span><span id="total">Rs 0</span></div>
+    <button class="btn" id="send" type="button">Order on WhatsApp</button>
+    <p class="note" id="oMsg" aria-live="polite"></p>
+  </div>
+</aside>
+
+<script>
+{
+  const WHATSAPP = '923154280937'; // demo: orders go to SolvNext
+  const KEY = 'freshcart-demo-cart', FEE = 200, FREE = 3000;
+  const CATS = { Fruits: '#ffe4dc', Vegetables: '#e2f5d4', 'Dairy & Eggs': '#e3efff', Bakery: '#fdebd0', Pantry: '#f3ead8', Beverages: '#dff4f6' };
+  const SH = {
+    round: c => `<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="44" r="24" fill="${c}"/><path d="M40 20c2-6 6-8 10-8-1 6-5 8-10 8Z" fill="#4caf50"/><ellipse cx="32" cy="36" rx="6" ry="4" fill="#fff" opacity=".35"/></svg>`,
+    banana: c => `<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><path d="M16 30c6 26 34 34 50 18-18 6-34-2-42-20Z" fill="${c}" stroke="#c9a227" stroke-width="2"/><path d="M14 28l4-4" stroke="#6b4f1d" stroke-width="4" stroke-linecap="round"/></svg>`,
+    carrot: c => `<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><path d="M30 24 62 66 22 34Z" fill="${c}"/><path d="M26 28c-6-6-8-14-4-18 4 6 8 10 8 14M30 24c2-8 8-12 14-10-4 4-8 8-14 10" fill="#4caf50"/></svg>`,
+    leaf: c => `<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 66C18 56 16 30 40 14c24 16 22 42 0 52Z" fill="${c}"/><path d="M40 20v44" stroke="#fff" stroke-width="2.5" opacity=".6"/></svg>`,
+    carton: c => `<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><path d="M26 22h28v46H26Z" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><path d="M26 22l6-10h16l6 10Z" fill="#e2e8f0"/><rect x="26" y="36" width="28" height="18" fill="${c}"/></svg>`,
+    eggs: c => `<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><rect x="12" y="44" width="56" height="18" rx="6" fill="#c9b79c"/><g fill="${c}"><ellipse cx="24" cy="42" rx="8" ry="10"/><ellipse cx="40" cy="40" rx="8" ry="10"/><ellipse cx="56" cy="42" rx="8" ry="10"/></g></svg>`,
+    bread: c => `<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><path d="M14 40c0-12 12-18 26-18s26 6 26 18v20H14Z" fill="${c}"/><path d="M28 30l-4 10M40 28v12M52 30l4 10" stroke="#8b5a2b" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+    bag: c => `<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><path d="M22 22h36l4 44H18Z" fill="${c}"/><path d="M22 22l4-8h28l4 8" fill="#fff" opacity=".5"/><rect x="28" y="36" width="24" height="16" rx="3" fill="#fff" opacity=".85"/></svg>`,
+    bottle: c => `<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><path d="M34 10h12v10l6 8v40a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4V28l6-8Z" fill="${c}"/><rect x="28" y="38" width="24" height="16" fill="#fff" opacity=".8"/></svg>`
+  };
+  const P = [
+    { id: 'f1', cat: 'Fruits', name: 'Apples (Kala Kulu)', unit: '1 kg', price: 420, sh: 'round', col: '#e53935', tag: 'Fresh in' },
+    { id: 'f2', cat: 'Fruits', name: 'Bananas', unit: '1 dozen', price: 220, sh: 'banana', col: '#ffd54f' },
+    { id: 'f3', cat: 'Fruits', name: 'Kinnow', unit: '1 dozen', price: 380, sh: 'round', col: '#ff9800', tag: 'In season' },
+    { id: 'f4', cat: 'Fruits', name: 'Guava', unit: '1 kg', price: 260, sh: 'round', col: '#9ccc65' },
+    { id: 'v1', cat: 'Vegetables', name: 'Tomatoes', unit: '1 kg', price: 180, sh: 'round', col: '#ef5350' },
+    { id: 'v2', cat: 'Vegetables', name: 'Carrots', unit: '1 kg', price: 140, sh: 'carrot', col: '#ff8a3d' },
+    { id: 'v3', cat: 'Vegetables', name: 'Spinach (Palak)', unit: '1 bunch', price: 90, sh: 'leaf', col: '#43a047' },
+    { id: 'v4', cat: 'Vegetables', name: 'Onions', unit: '1 kg', price: 160, sh: 'round', col: '#b5654a' },
+    { id: 'd1', cat: 'Dairy & Eggs', name: 'Fresh Milk', unit: '1 litre', price: 230, sh: 'carton', col: '#60a5fa' },
+    { id: 'd2', cat: 'Dairy & Eggs', name: 'Farm Eggs', unit: '1 dozen', price: 390, sh: 'eggs', col: '#f5e6c8', tag: 'Popular' },
+    { id: 'd3', cat: 'Dairy & Eggs', name: 'Plain Yoghurt', unit: '1 kg', price: 280, sh: 'carton', col: '#93c5fd' },
+    { id: 'b1', cat: 'Bakery', name: 'Sandwich Bread', unit: 'Large', price: 200, sh: 'bread', col: '#e0a45c' },
+    { id: 'b2', cat: 'Bakery', name: 'Rusk', unit: '400 g', price: 260, sh: 'bread', col: '#c98a3a' },
+    { id: 'p1', cat: 'Pantry', name: 'Basmati Rice', unit: '5 kg', price: 2150, sh: 'bag', col: '#16a34a' },
+    { id: 'p2', cat: 'Pantry', name: 'Chakki Atta', unit: '10 kg', price: 1490, sh: 'bag', col: '#d97706' },
+    { id: 'p3', cat: 'Pantry', name: 'Cooking Oil', unit: '3 litre', price: 1590, sh: 'bottle', col: '#facc15' },
+    { id: 'p4', cat: 'Pantry', name: 'Daal Masoor', unit: '1 kg', price: 360, sh: 'bag', col: '#f97316' },
+    { id: 'k1', cat: 'Beverages', name: 'Green Tea', unit: '25 bags', price: 340, sh: 'bag', col: '#65a30d' },
+    { id: 'k2', cat: 'Beverages', name: 'Mineral Water', unit: '6 × 1.5 L', price: 540, sh: 'bottle', col: '#7dd3fc' }
+  ];
+  const DEALS = [
+    { id: 'x1', name: 'Weekly Veggie Box', desc: 'Tomatoes, onions, potatoes, carrots, spinach and green chillies. Enough for a family of 4.', price: 990, was: 1180, off: 'Save 16%', bg: '#e2f5d4' },
+    { id: 'x2', name: 'Breakfast Bundle', desc: 'Milk, a dozen eggs, sandwich bread and plain yoghurt.', price: 1020, was: 1100, off: 'Every morning', bg: '#e3efff' },
+    { id: 'x3', name: 'Monthly Pantry', desc: 'Basmati rice 5 kg, chakki atta 10 kg, cooking oil 3 L and daal.', price: 5290, was: 5590, off: 'Free delivery', bg: '#fdebd0' }
+  ];
+  const ALL = [...P, ...DEALS.map(d => ({ ...d, unit: 'Bundle' }))];
+  const rs = n => 'Rs ' + n.toLocaleString('en-PK');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let cart = {}; try { cart = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} };
+  let cat = 'All', q = '';
+  const $ = id => document.getElementById(id);
+  const ctrl = id => cart[id] ? `<div class="qty"><button type="button" data-dec="${id}" aria-label="Remove one">−</button><span>${cart[id]}</span><button type="button" data-inc="${id}" aria-label="Add one">+</button></div>` : `<button class="add" type="button" data-inc="${id}" aria-label="Add to basket">Add +</button>`;
+  const cats = ['All', ...Object.keys(CATS)];
+  const renderDeals = () => { $('dealList').innerHTML = DEALS.map(d => `<article class="bc" style="background:${d.bg}"><span class="off">${d.off}</span><h3>${d.name}</h3><p>${d.desc}</p><div class="price"><b>${rs(d.price)}</b><s>${rs(d.was)}</s></div><div>${ctrl(d.id)}</div></article>`).join(''); };
+  const renderShop = () => {
+    $('tabs').innerHTML = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="${c === cat}"><i style="background:${CATS[c] || '#d9f99d'}"></i>${c}</button>`).join('');
+    const list = P.filter(p => (cat === 'All' || p.cat === cat) && (p.name + ' ' + p.cat).toLowerCase().includes(q));
+    $('prodList').innerHTML = list.length ? list.map(p => `<article class="p"><div class="ic" style="background:${CATS[p.cat]}">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}${SH[p.sh](p.col)}</div><h3>${p.name}</h3><small>${p.unit}</small><div class="r"><b>${rs(p.price)}</b>${ctrl(p.id)}</div></article>`).join('') : `<p class="empty">No products match "${esc(q)}".</p>`;
+  };
+  const totals = () => { const ids = Object.keys(cart).filter(k => cart[k] > 0); const sub = ids.reduce((t, k) => t + cart[k] * ALL.find(x => x.id === k).price, 0); const fee = sub > 0 && sub < FREE ? FEE : 0; return { ids, sub, fee, total: sub + fee }; };
+  const renderCart = () => {
+    const { ids, sub, fee, total } = totals();
+    $('count').textContent = ids.reduce((t, k) => t + cart[k], 0); $('total').textContent = rs(total); $('fee').textContent = sub ? (fee ? rs(fee) : 'Free') : '—';
+    $('freeTxt').textContent = sub >= FREE ? 'You have free delivery!' : `Add ${rs(FREE - sub)} more for free delivery`;
+    $('freeBar').style.width = Math.min(100, sub / FREE * 100) + '%';
+    $('lines').innerHTML = ids.length ? ids.map(k => { const it = ALL.find(x => x.id === k); return `<div class="line"><div>${it.name}<br><small>${it.unit} · ${rs(it.price)}</small></div>${ctrl(k)}</div>`; }).join('') : '<p class="empty">Your basket is empty.</p>';
+  };
+  const all = () => { renderDeals(); renderShop(); renderCart(); save(); };
+  document.addEventListener('click', e => {
+    const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]'), c = e.target.closest('[data-cat]');
+    if (inc) { const k = inc.dataset.inc; cart[k] = (cart[k] || 0) + 1; all(); }
+    if (dec) { const k = dec.dataset.dec; cart[k] = (cart[k] || 0) - 1; if (cart[k] <= 0) delete cart[k]; all(); }
+    if (c) { cat = c.dataset.cat; renderShop(); }
+  });
+  const onQ = e => { q = e.target.value.trim().toLowerCase(); $('q').value = $('q2').value = e.target.value; renderShop(); if (q && innerWidth > 760) document.getElementById('shop').scrollIntoView({ behavior: 'smooth' }); };
+  $('q').addEventListener('input', onQ); $('q2').addEventListener('input', onQ);
+  const root = document.body;
+  const openC = () => { root.classList.add('open'); $('closeCart').focus(); }, closeC = () => { root.classList.remove('open'); $('openCart').focus(); };
+  $('openCart').addEventListener('click', openC); $('closeCart').addEventListener('click', closeC); $('scrim').addEventListener('click', closeC);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('open')) closeC(); });
+  const h = new Date().getHours(), slots = [];
+  const hm = x => (x % 12 || 12) + (x < 12 ? ' am' : ' pm');
+  [[10, 12], [12, 14], [14, 16], [16, 18], [18, 20], [20, 22]].forEach(([a, b]) => { if (a > h + 1) slots.push(`Today, ${hm(a)} – ${hm(b)}`); });
+  [[10, 12], [14, 16], [18, 20]].forEach(([a, b]) => slots.push(`Tomorrow, ${hm(a)} – ${hm(b)}`));
+  $('slot').innerHTML = slots.map(s => `<option>${s}</option>`).join('');
+  $('send').addEventListener('click', () => {
+    const { ids, fee, total } = totals();
+    if (!ids.length) { $('oMsg').textContent = 'Your basket is empty.'; return; }
+    const name = $('oName').value.trim(), addr = $('oAddr').value.trim();
+    if (!name || !addr) { $('oMsg').textContent = 'Please add your name and address.'; return; }
+    const lines = ids.map(k => { const it = ALL.find(x => x.id === k); return `• ${cart[k]} × ${it.name} (${it.unit}) — ${rs(it.price * cart[k])}`; });
+    const msg = `Assalam o Alaikum FreshCart, new grocery order:\n${lines.join('\n')}\nDelivery: ${fee ? rs(fee) : 'Free'}\n\nTotal: ${rs(total)}\nName: ${name}\nAddress: ${addr}\nTime slot: ${$('slot').value}\nPayment: Cash on delivery`;
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    $('oMsg').textContent = 'WhatsApp opened with your order. Send it to confirm.';
+  });
+  $('yr').textContent = new Date().getFullYear();
+  all();
+}
+</script>
+</body>
+</html>

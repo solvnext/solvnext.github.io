@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ShopDesk ERP · POS, stock and khata software demo by SolvNext</title>
+<meta name="description" content="ShopDesk is a demo shop ERP by SolvNext: POS billing, stock, customer khata, dashboard and reports for general stores, pharmacies and clothing shops.">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--side:#0f1b2d;--side2:#18283f;--bg:#f3f5f9;--card:#fff;--ink:#16202e;--mut:#637083;--line:#e3e8ef;--acc:#1a73e8;--acc2:#e8f0fe;--good:#0f8a4a;--good2:#e3f5ea;--warn:#b26a00;--warn2:#fff3dc;--bad:#c5221f;--bad2:#fde8e7;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+.num,.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.demo{background:#091220;color:#c9d4e4;font-size:13px;text-align:center;padding:7px 12px}
+.demo a{color:#8ab4f8;font-weight:600}
+.shell{display:grid;grid-template-columns:236px 1fr;min-height:calc(100vh - 33px)}
+.side{background:var(--side);color:#c9d4e4;padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;color:#fff;font-weight:700;font-size:18px}
+.brand i{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#1a73e8,#34a853);display:grid;place-items:center}
+.brand small{display:block;font-size:11px;color:#8798b0;font-weight:500}
+.nav{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;font-weight:600;color:#b4c1d4;text-align:left;width:100%}
+.nav svg{width:19px;height:19px;flex-shrink:0}
+.nav:hover{background:var(--side2);color:#fff}
+.nav.on{background:var(--acc);color:#fff}
+.nav kbd{margin-left:auto;font:500 11px 'IBM Plex Mono',monospace;opacity:.6}
+.plan{margin-top:auto;background:var(--side2);border-radius:12px;padding:13px;font-size:12.5px}
+.plan b{color:#fff;display:flex;align-items:center;gap:7px;font-size:13px}
+.plan b::before{content:'';width:8px;height:8px;border-radius:50%;background:#34a853}
+.plan .meter{height:6px;border-radius:3px;background:#0b1422;margin:9px 0 6px;overflow:hidden}
+.plan .meter span{display:block;height:100%;background:#34a853;border-radius:3px}
+.plan p{color:#8798b0;line-height:1.45}
+.main{min-width:0;display:flex;flex-direction:column}
+.tb{display:flex;align-items:center;gap:16px;padding:14px 26px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.tb h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.tb small{color:var(--mut);font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.seg button{padding:7px 13px;border-radius:8px;font-weight:600;font-size:13px;color:var(--mut);white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(15,27,45,.12)}
+#biz{margin-left:auto}
+.who{display:flex;align-items:center;gap:9px;font-size:13px}
+.who .av{width:34px;height:34px;border-radius:50%;background:var(--acc2);color:var(--acc);display:grid;place-items:center;font-weight:700}
+.who span small{display:block;color:var(--mut);font-size:11.5px}
+#view{padding:22px 26px 100px;flex:1}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.g11{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h2{font-size:15px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card h2 small{color:var(--mut);font-weight:500;font-size:12.5px}
+.kpi small{color:var(--mut);font-size:12.5px;font-weight:600;display:block}
+.kpi b{display:block;font:600 26px 'IBM Plex Mono',monospace;letter-spacing:-.02em;margin:6px 0 4px}
+.kpi span{font-size:12.5px;color:var(--mut)}
+.up{color:var(--good)!important;font-weight:600}.down{color:var(--bad)!important;font-weight:600}
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .bar{fill:var(--acc);transition:fill .15s}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .hit:hover+.bar,.chart g:hover .bar{fill:#0b57d0}
+.chart text{font-family:'IBM Plex Sans',sans-serif;font-size:11px;fill:var(--mut)}
+.chart .gl{stroke:var(--line);stroke-width:1}
+#tip{position:fixed;z-index:200;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:8px 11px;border-radius:9px;opacity:0;transition:opacity .12s;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+#tip b{font-family:'IBM Plex Mono',monospace}
+.hbar{display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;margin-bottom:10px;font-size:13px}
+.hbar .tr{height:10px;background:var(--bg);border-radius:5px;overflow:hidden}
+.hbar .tr span{display:block;height:100%;background:var(--acc);border-radius:5px}
+.hbar b{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12.5px}
+.hbar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list{display:grid}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .tx{flex:1;min-width:0}
+.li .tx b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .tx small{color:var(--mut);font-size:12.5px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.tag::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.t-ok{background:var(--good2);color:var(--good)}
+.t-low{background:var(--warn2);color:var(--warn)}
+.t-out{background:var(--bad2);color:var(--bad)}
+.t-info{background:var(--acc2);color:var(--acc)}
+.t-plain::before{display:none}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:10px;font-weight:600;background:var(--acc);color:#fff;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.ok{background:var(--good)}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn.lg{padding:14px 18px;font-size:15px;border-radius:12px}
+.btn.blk{width:100%}
+.lnk{color:var(--acc);font-weight:600;font-size:13px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:#fafbfd}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.inp,select.inp{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);outline:0;min-width:0}
+.inp:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);flex:1;min-width:200px}
+.search input{border:0;outline:0;padding:10px 0;flex:1;min-width:0;background:none}
+.search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.chk{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13px;cursor:pointer}
+.chk input{accent-color:var(--acc);width:16px;height:16px}
+/* POS */
+.pos{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:18px;align-items:start}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px;color:var(--mut)}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:118px;transition:.15s;position:relative}
+.tile:hover:not(:disabled){border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.tile:disabled{opacity:.5;cursor:not-allowed}
+.tile .ab{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:12px}
+.tile b{font-weight:600;line-height:1.3;font-size:13.5px}
+.tile .pr{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tile .pr span{font:600 14px 'IBM Plex Mono',monospace}
+.tile small{color:var(--mut);font-size:11.5px}
+.tile .rx{position:absolute;right:10px;top:10px;font-size:10.5px;font-weight:700;color:var(--bad);border:1px solid currentColor;border-radius:5px;padding:1px 5px}
+.bill{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;max-height:calc(100vh - 104px)}
+.bill-h{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;gap:9px}
+.bill-h .row{display:flex;gap:8px;align-items:center}
+.bill-h select{flex:1}
+.lines{overflow-y:auto;flex:1;padding:4px 16px;min-height:110px}
+.ln{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ln b{font-weight:600;font-size:13.5px;display:block}
+.ln small{color:var(--mut);font-size:12px}
+.ln .amt{font:600 13.5px 'IBM Plex Mono',monospace;text-align:right;min-width:76px}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;height:30px}
+.stp button{width:28px;height:100%;font-weight:700;color:var(--acc);font-size:15px}
+.stp span{min-width:24px;text-align:center;font:600 13px 'IBM Plex Mono',monospace}
+.bempty{text-align:center;color:var(--mut);padding:34px 10px;font-size:13px}
+.bill-f{border-top:1px solid var(--line);padding:14px 16px;display:grid;gap:10px;background:#fafbfd;border-radius:0 0 16px 16px}
+.tot{display:grid;gap:5px}
+.tot div{display:flex;justify-content:space-between;gap:10px}
+.tot div span:last-child{font-family:'IBM Plex Mono',monospace}
+.tot .grand{font-size:19px;font-weight:700;padding-top:6px;border-top:1px solid var(--line);margin-top:3px}
+.paym{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.paym button{padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px}
+.paym button.on{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.cashrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.cashrow .chg{text-align:right;font-size:13px;color:var(--mut)}
+.cashrow .chg b{display:block;font:600 16px 'IBM Plex Mono',monospace;color:var(--good)}
+.mbill{display:none}
+/* khata */
+.kh{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.cust{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:10px;width:100%;text-align:left}
+.cust:hover{background:var(--bg)}
+.cust.on{background:var(--acc2)}
+.cust .av{width:36px;height:36px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--mut);flex-shrink:0}
+.cust.on .av{background:#fff;color:var(--acc)}
+.cust .tx{flex:1;min-width:0}
+.cust .tx b{display:block;font-weight:600}
+.cust .tx small{color:var(--mut);font-size:12px}
+.cust .bal{font:600 13.5px 'IBM Plex Mono',monospace}
+.dr{color:var(--bad)}.cr{color:var(--good)}
+/* dialog */
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 24px));max-height:calc(100% - 32px);margin:auto;background:var(--card);color:var(--ink);box-shadow:0 30px 70px rgba(10,20,35,.35)}
+dialog::backdrop{background:rgba(9,18,32,.5)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:17px}
+.dh button{width:34px;height:34px;border-radius:9px;font-size:20px;color:var(--mut)}
+.db{padding:18px 20px;display:grid;gap:12px}
+.df{display:flex;gap:10px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line);background:#fafbfd;flex-wrap:wrap}
+.fld{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.fld .inp{color:var(--ink);font-weight:400;font-size:14px;width:100%}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.vars button{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:left;font-weight:600;font-size:13px}
+.vars button small{display:block;color:var(--mut);font-weight:500;font-size:11.5px;margin-top:2px}
+.vars button:hover:not(:disabled){border-color:var(--acc);background:var(--acc2)}
+.vars button:disabled{opacity:.4;cursor:not-allowed}
+/* receipt */
+.rcpt{font:500 12.5px/1.45 'IBM Plex Mono',monospace;width:300px;max-width:100%;margin:0 auto;background:#fff;color:#111;padding:18px 16px;border:1px dashed #c8cfd9;border-radius:6px}
+.rcpt .c{text-align:center}
+.rcpt h4{font:700 16px 'IBM Plex Sans',sans-serif;text-align:center}
+.rcpt hr{border:0;border-top:1px dashed #9aa3ae;margin:8px 0}
+.rcpt .rr{display:flex;justify-content:space-between;gap:8px}
+.rcpt .big{font-weight:700;font-size:15px}
+#printArea{display:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,24px);opacity:0;background:var(--ink);color:#fff;padding:11px 17px;border-radius:12px;font-weight:600;z-index:300;transition:.25s;pointer-events:none;max-width:calc(100% - 30px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mnav{display:none}
+.note{font-size:12.5px;color:var(--mut);background:var(--bg);border-radius:10px;padding:10px 12px;line-height:1.5}
+.empty{text-align:center;color:var(--mut);padding:40px 12px}
+@media print{
+  body>*{display:none!important}
+  #printArea{display:block!important}
+  #printArea .rcpt{border:0;width:72mm;padding:0}
+}
+@media(max-width:1180px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pos{grid-template-columns:minmax(0,1fr) 340px}
+}
+@media(max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--side);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .mnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:#9fb0c7;font-size:10.5px;font-weight:600;padding:5px 0}
+  .mnav button svg{width:21px;height:21px}
+  .mnav button.on{color:#fff}
+  .mnav button.on svg{color:#8ab4f8}
+  .g2,.g11,.kh,.pos{grid-template-columns:minmax(0,1fr)}
+  .bill{position:static;max-height:none}
+  .mbill{display:flex;position:fixed;left:12px;right:12px;bottom:72px;z-index:45;background:var(--acc);color:#fff;border-radius:13px;padding:13px 16px;font-weight:700;align-items:center;gap:10px;box-shadow:0 12px 28px -8px rgba(26,115,232,.6)}
+  .mbill span{margin-left:auto;font-family:'IBM Plex Mono',monospace}
+  .who span{display:none}
+}
+@media(max-width:640px){
+  .tb{padding:12px 14px;gap:10px}
+  .tb h1{font-size:18px}
+  #biz{margin-left:0;width:100%;order:3}
+  #biz button{flex:1;padding:7px 6px}
+  .who{margin-left:auto}
+  #view{padding:16px 14px 110px}
+  .g4{gap:10px}
+  .kpi b{font-size:20px}
+  .card{padding:14px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f3{grid-template-columns:1fr 1fr}
+  .hbar{grid-template-columns:90px 1fr auto}
+  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:92%}
+  .hide-m{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-dash" viewBox="0 0 24 24"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pos" viewBox="0 0 24 24"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21zM9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9zM3 7.5 12 12l9-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div class="demo">Demo software by SolvNext. All data is sample data. <a href="../../">Get a system like this for your shop →</a></div>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><i><svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 9h16l-1.5 11h-13zM8 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg></i><span>ShopDesk<small>by SolvNext</small></span></div>
+    <button class="nav" data-v="dash"><svg><use href="#i-dash"/></svg>Dashboard</button>
+    <button class="nav" data-v="pos"><svg><use href="#i-pos"/></svg>POS billing<kbd>F2</kbd></button>
+    <button class="nav" data-v="stock"><svg><use href="#i-box"/></svg>Stock</button>
+    <button class="nav" data-v="khata"><svg><use href="#i-book"/></svg>Khata</button>
+    <button class="nav" data-v="reports"><svg><use href="#i-chart"/></svg>Reports</button>
+    <button class="nav" data-v="settings"><svg><use href="#i-gear"/></svg>Settings</button>
+    <div class="plan"><b>Monthly plan active</b><div class="meter"><span style="width:20%"></span></div><p>28 days left. Works offline. Your data stays on this computer.</p></div>
+  </aside>
+  <div class="main">
+    <header class="tb">
+      <div><h1 id="title">Dashboard</h1><small id="sub"></small></div>
+      <div class="seg" id="biz" role="tablist" aria-label="Business type">
+        <button data-b="store">General store</button><button data-b="pharmacy">Pharmacy</button><button data-b="clothing">Clothing</button>
+      </div>
+      <div class="who"><div class="av" id="av">AM</div><span><b id="shopName"></b><small>Owner</small></span></div>
+    </header>
+    <div id="view"></div>
+  </div>
+</div>
+<nav class="mnav">
+  <button data-v="dash"><svg><use href="#i-dash"/></svg>Home</button>
+  <button data-v="pos"><svg><use href="#i-pos"/></svg>POS</button>
+  <button data-v="stock"><svg><use href="#i-box"/></svg>Stock</button>
+  <button data-v="khata"><svg><use href="#i-book"/></svg>Khata</button>
+  <button data-v="reports"><svg><use href="#i-chart"/></svg>Reports</button>
+  <button data-v="settings"><svg><use href="#i-gear"/></svg>More</button>
+</nav>
+<dialog id="dlg"></dialog>
+<div id="tip"></div>
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rs = n => 'Rs ' + Math.round(n).toLocaleString('en-PK');
+const n0 = n => Math.round(n).toLocaleString('en-PK');
+const DAY = 864e5;
+const sod = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const fdt = t => new Date(t).toLocaleDateString('en-PK', { day: 'numeric', month: 'short' });
+const ftm = t => new Date(t).toLocaleTimeString('en-PK', { hour: 'numeric', minute: '2-digit' });
+const fdate = t => new Date(t).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' });
+const initials = s => s.split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+
+/* ---------- business templates ---------- */
+const NAMES = ['Muhammad Asif', 'Rabia Khan', 'Imran Butt', 'Saima Javed', 'Bilal Chaudhry', 'Nadia Hussain', 'Kashif Mehmood'];
+const PH = i => '0301 555 01' + String(20 + i * 7).padStart(2, '0');
+const T = {
+  store: {
+    label: 'General store', shop: { name: 'Al-Madina Mart', addr: 'Shop 12, Main Boulevard, Johar Town, Lahore', ph: '0300 1234567', foot: 'Thank you for shopping with us!' },
+    cats: ['Grocery', 'Beverages', 'Dairy', 'Snacks', 'Household', 'Personal care'],
+    p: [
+      ['Basmati Rice 5kg', 'Grocery', 'RIC5', 1650, 1850, 24, 8, 'bag'], ['Sugar 1kg', 'Grocery', 'SUG1', 150, 165, 60, 20, 'pack'], ['Cooking Oil 5L', 'Grocery', 'OIL5', 2550, 2790, 14, 6, 'tin'],
+      ['Flour (Atta) 10kg', 'Grocery', 'ATT10', 1150, 1290, 18, 6, 'bag'], ['Daal Chana 1kg', 'Grocery', 'DCH1', 290, 330, 22, 8, 'pack'], ['Red Chilli Powder 200g', 'Grocery', 'RCP2', 190, 230, 30, 10, 'pack'],
+      ['Tea 950g', 'Beverages', 'TEA9', 1550, 1720, 12, 5, 'pack'], ['Cola 1.5L', 'Beverages', 'COL15', 170, 200, 48, 12, 'bottle'], ['Mineral Water 1.5L', 'Beverages', 'WAT15', 80, 100, 60, 20, 'bottle'],
+      ['Mango Juice 1L', 'Beverages', 'JUI1', 230, 270, 4, 10, 'pack'], ['Milk 1L (UHT)', 'Dairy', 'MLK1', 260, 290, 40, 15, 'pack'], ['Yogurt 500g', 'Dairy', 'YOG5', 170, 200, 6, 10, 'tub'],
+      ['Butter 200g', 'Dairy', 'BUT2', 480, 540, 10, 5, 'pack'], ['Eggs (Dozen)', 'Dairy', 'EGG12', 340, 380, 15, 8, 'tray'], ['Potato Chips (Large)', 'Snacks', 'CHP', 90, 110, 55, 15, 'pack'],
+      ['Biscuits Family Pack', 'Snacks', 'BIS', 170, 200, 32, 10, 'pack'], ['Chocolate Bar', 'Snacks', 'CHO', 140, 170, 0, 10, 'pc'], ['Dishwash Liquid 500ml', 'Household', 'DWL', 260, 299, 20, 6, 'bottle'],
+      ['Washing Powder 1kg', 'Household', 'WPD1', 420, 480, 16, 6, 'pack'], ['Tissue Box', 'Household', 'TIS', 140, 170, 25, 8, 'box'], ['Bath Soap', 'Personal care', 'SOP', 95, 115, 70, 20, 'pc'],
+      ['Shampoo 360ml', 'Personal care', 'SHM', 620, 699, 9, 6, 'bottle'], ['Toothpaste 150g', 'Personal care', 'TPT', 260, 299, 3, 8, 'pc']
+    ]
+  },
+  pharmacy: {
+    label: 'Pharmacy', shop: { name: 'CarePlus Pharmacy', addr: '45-B, Commercial Area, Model Town, Lahore', ph: '0300 7654321', foot: 'Medicines once sold can be returned within 7 days with receipt.' },
+    cats: ['Pain relief', 'Antibiotics', 'Vitamins', 'Syrups', 'Baby & family', 'First aid'],
+    p: [
+      ['Paracetamol 500mg (10 tabs)', 'Pain relief', 'PCM500', 28, 40, 180, 40, 'strip', 'B2311', 14], ['Ibuprofen 400mg (10 tabs)', 'Pain relief', 'IBU400', 45, 65, 90, 30, 'strip', 'B2402', 9],
+      ['Diclofenac Gel 50g', 'Pain relief', 'DCG50', 210, 260, 18, 8, 'tube', 'G118', 1.2], ['Amoxicillin 500mg (10 caps)', 'Antibiotics', 'AMX500', 140, 185, 60, 20, 'strip', 'A771', 11, 1],
+      ['Azithromycin 500mg (3 tabs)', 'Antibiotics', 'AZI500', 260, 330, 25, 10, 'strip', 'A802', 0.8, 1], ['Cefixime 400mg (5 caps)', 'Antibiotics', 'CFX400', 380, 460, 6, 10, 'strip', 'C219', 8, 1],
+      ['Vitamin C 500mg (30 tabs)', 'Vitamins', 'VTC500', 290, 360, 40, 10, 'bottle', 'V555', 18], ['Multivitamin (30 tabs)', 'Vitamins', 'MLV30', 650, 790, 22, 8, 'bottle', 'V610', 20],
+      ['Calcium + D3 (30 tabs)', 'Vitamins', 'CAD30', 480, 580, 15, 8, 'bottle', 'V702', 1.8], ['Cough Syrup 120ml', 'Syrups', 'CSY120', 150, 195, 35, 12, 'bottle', 'S330', 10],
+      ['Antacid Syrup 120ml', 'Syrups', 'ANT120', 170, 215, 4, 10, 'bottle', 'S412', 12], ['Paracetamol Syrup 60ml', 'Syrups', 'PCS60', 75, 100, 30, 10, 'bottle', 'S455', 1.5],
+      ['ORS Sachet', 'Baby & family', 'ORS', 18, 25, 150, 40, 'sachet', 'O901', 16], ['Baby Wipes (80)', 'Baby & family', 'BWP80', 330, 399, 20, 8, 'pack', 'W220', 24],
+      ['Diaper Pack (Medium)', 'Baby & family', 'DPM', 1850, 2150, 10, 5, 'pack', 'D118', 30], ['Bandage Roll', 'First aid', 'BND', 60, 85, 45, 15, 'roll', 'F11', 36],
+      ['Antiseptic Liquid 100ml', 'First aid', 'ANS100', 190, 240, 0, 8, 'bottle', 'F44', 22], ['Digital Thermometer', 'First aid', 'THM', 380, 499, 12, 5, 'pc', 'E01', 48],
+      ['BP Monitor (Digital)', 'First aid', 'BPM', 4200, 5200, 5, 2, 'pc', 'E07', 48]
+    ]
+  },
+  clothing: {
+    label: 'Clothing', shop: { name: 'Threadline Clothing', addr: 'Shop 8, Liberty Market, Gulberg III, Lahore', ph: '0300 1122334', foot: 'Exchange within 7 days with receipt and tags.' },
+    cats: ['Men', 'Women', 'Kids', 'Accessories'],
+    p: [
+      ['Cotton Kurta', 'Men', 'MK01', 1800, 3200, ['S', 'M', 'L', 'XL'], ['White', 'Navy']], ['Slim Fit Jeans', 'Men', 'MJ02', 1900, 3490, ['30', '32', '34', '36'], ['Blue', 'Black']],
+      ['Polo Shirt', 'Men', 'MP03', 1100, 2190, ['M', 'L', 'XL'], ['Black', 'Maroon']], ['Waistcoat', 'Men', 'MW04', 2600, 4990, ['M', 'L', 'XL'], ['Charcoal']],
+      ['Lawn 3-Piece Suit', 'Women', 'WL01', 3200, 5990, ['S', 'M', 'L'], ['Rose', 'Mint']], ['Embroidered Kurti', 'Women', 'WK02', 1700, 3290, ['S', 'M', 'L'], ['Black', 'Teal']],
+      ['Chiffon Dupatta', 'Women', 'WD03', 700, 1490, ['Free'], ['Peach', 'Ivory', 'Black']], ['Kids T-Shirt', 'Kids', 'KT01', 450, 990, ['2-3Y', '4-5Y', '6-7Y'], ['Yellow', 'Sky']],
+      ['Kids Shalwar Kameez', 'Kids', 'KS02', 1100, 2290, ['4-5Y', '6-7Y', '8-9Y'], ['White']], ['Leather Belt', 'Accessories', 'AB01', 650, 1490, ['32', '34', '36'], ['Brown', 'Black']],
+      ['Leather Wallet', 'Accessories', 'AW02', 800, 1790, ['Free'], ['Brown']], ['Peshawari Chappal', 'Accessories', 'AC03', 2200, 3990, ['40', '41', '42', '43'], ['Brown']]
+    ]
+  }
+};
+const AB_COL = ['#e8f0fe:#1a73e8', '#fde8e7:#c5221f', '#fff3dc:#b26a00', '#e3f5ea:#0f8a4a', '#f3e8fd:#7b3fc4', '#e0f4f7:#0b7a8a'];
+
+/* ---------- seeding ---------- */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function seed(biz) {
+  const t = T[biz], R = rng({ store: 11, pharmacy: 22, clothing: 33 }[biz]);
+  const now = Date.now(), today = sod(now);
+  const pick = a => a[Math.floor(R() * a.length)];
+  const products = t.p.map((a, i) => {
+    const p = { id: i + 1, n: a[0], cat: a[1], sku: a[2], cost: a[3], price: a[4] };
+    if (biz === 'clothing') {
+      p.unit = 'pc'; p.min = 2;
+      p.vars = a[5].flatMap(s => a[6].map(c => ({ k: s === 'Free' ? c : s + ' · ' + c, s: Math.floor(R() * 7) })));
+      if (i === 3) p.vars.forEach(v => v.s = v.s % 2);
+    } else {
+      p.stock = a[5]; p.min = a[6]; p.unit = a[7];
+      if (biz === 'pharmacy') { p.batch = a[8]; p.exp = today + Math.round(a[9] * 30.4) * DAY; p.rx = !!a[10]; }
+    }
+    return p;
+  });
+  const customers = NAMES.slice(0, biz === 'clothing' ? 5 : 7).map((n, i) => ({ id: i + 1, n, ph: PH(i), led: [] }));
+  const sales = []; let no = 1001;
+  for (let d = 29; d >= 0; d--) {
+    const day = today - d * DAY;
+    const wk = new Date(day).getDay();
+    let cnt = Math.round((biz === 'clothing' ? 6 : 14) * (0.75 + R() * 0.6) * (wk === 5 || wk === 6 ? 1.25 : 1));
+    let start = day + 10 * 36e5, end = day + 22 * 36e5;
+    if (d === 0) { end = now; start = Math.max(day + 1e3, Math.min(start, now - 6 * 36e5)); cnt = Math.max(3, Math.round(cnt * Math.min(1, (now - day) / (22 * 36e5)))); }
+    const times = Array.from({ length: cnt }, () => start + R() * (end - start)).sort((a, b) => a - b);
+    times.forEach(tm => {
+      const lines = []; const k = 1 + Math.floor(R() * (biz === 'clothing' ? 2 : 4));
+      for (let j = 0; j < k; j++) {
+        const p = pick(products); if (lines.some(l => l.pid === p.id)) continue;
+        const v = p.vars ? pick(p.vars).k : '';
+        lines.push({ pid: p.id, n: p.n, v, q: 1 + Math.floor(R() * (biz === 'clothing' ? 1.3 : 3)), p: p.price, c: p.cost, cat: p.cat });
+      }
+      const sub = lines.reduce((a, l) => a + l.p * l.q, 0);
+      const disc = R() < 0.15 ? Math.round(sub * 0.05 / 10) * 10 : 0;
+      const r = R(); const pay = r < 0.68 ? 'cash' : r < 0.87 ? 'card' : 'udhaar';
+      const cust = pay === 'udhaar' ? pick(customers) : (R() < 0.15 ? pick(customers) : null);
+      const total = sub - disc;
+      const s = { no: no++, t: tm, lines, sub, disc, total, pay, cust: cust ? cust.id : null, recv: pay === 'cash' ? Math.ceil(total / 500) * 500 : total };
+      sales.push(s);
+      if (pay === 'udhaar') cust.led.push({ t: tm, d: 'Bill #' + s.no, dr: total, cr: 0 });
+    });
+  }
+  customers.forEach(c => {
+    c.led.sort((a, b) => a.t - b.t);
+    let bal = 0; const out = [];
+    c.led.forEach((e, i) => { out.push(e); bal += e.dr; if (i % 3 === 2 && bal > 0) { const amt = Math.round(bal * (0.5 + R() * 0.4) / 100) * 100; if (amt > 0) { out.push({ t: e.t + DAY * (1 + Math.floor(R() * 2)), d: 'Cash received', dr: 0, cr: amt }); bal -= amt; } } });
+    c.led = out.filter(e => e.t <= now).sort((a, b) => a.t - b.t);
+  });
+  return { biz, shop: { ...t.shop }, products, customers, sales, purchases: [], no, pid: products.length + 1, cid: customers.length + 1 };
+}
+
+/* ---------- state ---------- */
+let BIZ = 'store'; try { BIZ = localStorage.getItem('shopdesk-biz') || 'store'; } catch (e) {}
+if (!T[BIZ]) BIZ = 'store';
+let D;
+const key = () => 'shopdesk-v1-' + BIZ;
+function load() { D = null; try { D = JSON.parse(localStorage.getItem(key())); } catch (e) {} if (!D || !D.products) { D = seed(BIZ); save(); } }
+function save() { try { localStorage.setItem(key(), JSON.stringify(D)); localStorage.setItem('shopdesk-biz', BIZ); } catch (e) {} }
+const stockOf = p => p.vars ? p.vars.reduce((a, v) => a + v.s, 0) : p.stock;
+const stState = p => { const s = stockOf(p); return s <= 0 ? 'out' : s <= p.min ? 'low' : 'ok'; };
+const stTag = p => { const s = stState(p); return `<span class="tag t-${s}">${s === 'out' ? 'Out of stock' : s === 'low' ? 'Low stock' : 'In stock'}</span>`; };
+const balOf = c => c.led.reduce((a, e) => a + e.dr - e.cr, 0);
+const custName = id => { const c = D.customers.find(x => x.id === id); return c ? c.n : 'Walk-in customer'; };
+const profitOf = s => s.lines.reduce((a, l) => a + (l.p - l.c) * l.q, 0) - s.disc;
+const expSoon = p => p.exp && p.exp - Date.now() < 60 * DAY;
+const abCol = cat => { const i = T[BIZ].cats.indexOf(cat); return (AB_COL[i < 0 ? 0 : i % AB_COL.length]).split(':'); };
+
+const toastEl = $('#toast'); let tt;
+function toast(m) { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 2300); }
+const tip = $('#tip');
+document.addEventListener('mouseover', e => { const el = e.target.closest('[data-tip]'); if (!el) { tip.style.opacity = 0; return; } tip.innerHTML = el.dataset.tip; tip.style.opacity = 1; });
+document.addEventListener('mousemove', e => { if (tip.style.opacity === '1') { const w = tip.offsetWidth; tip.style.left = Math.min(innerWidth - w - 8, e.clientX + 14) + 'px'; tip.style.top = (e.clientY - 44) + 'px'; } });
+
+/* ---------- chart ---------- */
+function barChart(data, h = 220) {
+  // data: [{l: label, v: value, tip: html}]
+  const W = innerWidth < 640 ? 380 : 720, H = innerWidth < 640 ? Math.round(h * 0.75) : h, pl = 54, pb = 26, pt = 10, pr = 6;
+  const max = Math.max(1, ...data.map(d => d.v));
+  const step = Math.pow(10, Math.floor(Math.log10(max))); const nice = Math.ceil(max / step) * step;
+  const iw = W - pl - pr, ih = H - pb - pt, bw = iw / data.length;
+  const bar = Math.max(4, Math.min(34, bw * 0.62));
+  const y = v => pt + ih - v / nice * ih;
+  const ticks = [0, nice / 2, nice];
+  const every = Math.ceil(data.length / (W < 500 ? 5 : 10));
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img">
+    ${ticks.map(t => `<line class="gl" x1="${pl}" x2="${W - pr}" y1="${y(t)}" y2="${y(t)}"/><text x="${pl - 8}" y="${y(t) + 4}" text-anchor="end">${t >= 1000 ? (t / 1000).toLocaleString('en-PK') + 'k' : t}</text>`).join('')}
+    ${data.map((d, i) => { const x = pl + i * bw + (bw - bar) / 2, bh = Math.max(d.v ? 2 : 0, ih - (y(d.v) - pt)); const r = Math.min(4, bar / 2, bh);
+      return `<g data-tip="${esc(d.tip)}"><rect class="hit" x="${pl + i * bw}" y="${pt}" width="${bw}" height="${ih}"/>${d.v ? `<path class="bar" d="M${x} ${pt + ih}V${pt + ih - bh + r}q0 -${r} ${r} -${r}h${bar - 2 * r}q${r} 0 ${r} ${r}V${pt + ih}z"/>` : ''}
+      ${i % every === 0 ? `<text x="${pl + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle">${esc(d.l)}</text>` : ''}</g>`; }).join('')}
+    <line x1="${pl}" x2="${W - pr}" y1="${pt + ih}" y2="${pt + ih}" stroke="#c9d1dc"/>
+  </svg></div>`;
+}
+function hbars(rows) {
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  return rows.map(r => `<div class="hbar"><span class="nm" title="${esc(r[0])}">${esc(r[0])}</span><div class="tr"><span style="width:${r[1] / max * 100}%"></span></div><b>${rs(r[1])}</b></div>`).join('') || '<p class="empty">No sales in this period</p>';
+}
+
+/* ---------- views ---------- */
+const view = $('#view');
+let V = 'dash';
+const TITLES = { dash: 'Dashboard', pos: 'POS billing', stock: 'Stock', khata: 'Customer khata', reports: 'Reports', settings: 'Settings' };
+
+function salesIn(from, to) { return D.sales.filter(s => s.t >= from && s.t < to); }
+function sum(a, f) { return a.reduce((x, y) => x + f(y), 0); }
+
+function vDash() {
+  const today = sod(Date.now());
+  const st = salesIn(today, today + DAY), sy = salesIn(today - DAY, today - DAY + (Date.now() - today));
+  const ts = sum(st, s => s.total), ys = sum(sy, s => s.total);
+  const ch = ys ? Math.round((ts - ys) / ys * 100) : 0;
+  const recv = sum(D.customers, balOf), owing = D.customers.filter(c => balOf(c) > 0).length;
+  const days = Array.from({ length: 14 }, (_, i) => today - (13 - i) * DAY).map(d => { const ss = salesIn(d, d + DAY); const v = sum(ss, s => s.total); return { l: fdt(d), v, tip: `${new Date(d).toLocaleDateString('en-PK', { weekday: 'short', day: 'numeric', month: 'short' })}<br><b>${rs(v)}</b> · ${ss.length} bills` }; });
+  const low = D.products.filter(p => stState(p) !== 'ok').sort((a, b) => stockOf(a) - stockOf(b));
+  const exp = BIZ === 'pharmacy' ? D.products.filter(expSoon).sort((a, b) => a.exp - b.exp) : [];
+  const top = topProducts(salesIn(today - 6 * DAY, today + DAY)).slice(0, 5);
+  view.innerHTML = `
+  <div class="grid g4">
+    <div class="card kpi"><small>Today's sales</small><b>${rs(ts)}</b><span class="${ch >= 0 ? 'up' : 'down'}">${ch >= 0 ? '▲' : '▼'} ${Math.abs(ch)}%</span> <span>vs same time yesterday</span></div>
+    <div class="card kpi"><small>Bills today</small><b>${st.length}</b><span>Average bill ${rs(st.length ? ts / st.length : 0)}</span></div>
+    <div class="card kpi"><small>Gross profit today</small><b>${rs(sum(st, profitOf))}</b><span>Margin ${ts ? Math.round(sum(st, profitOf) / ts * 100) : 0}%</span></div>
+    <div class="card kpi"><small>Khata receivable</small><b>${rs(recv)}</b><span>${owing} customers owe you</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Sales, last 14 days <small>Hover a bar for details</small></h2>${barChart(days)}</div>
+    <div class="card"><h2>${BIZ === 'pharmacy' ? 'Expiring within 60 days' : 'Low stock alerts'} <button class="lnk" data-go="stock">View stock →</button></h2><div class="list">
+      ${(BIZ === 'pharmacy' ? exp : low).slice(0, 6).map(p => `<div class="li"><div class="tx"><b>${esc(p.n)}</b><small>${BIZ === 'pharmacy' ? `Batch ${esc(p.batch)} · expires ${fdate(p.exp)}` : `${stockOf(p)} ${esc(p.unit)} left · reorder at ${p.min}`}</small></div>${BIZ === 'pharmacy' ? `<span class="tag ${p.exp < Date.now() + 30 * DAY ? 't-out' : 't-low'}">${Math.max(0, Math.round((p.exp - Date.now()) / DAY))} days</span>` : stTag(p)}</div>`).join('') || '<p class="empty">All good. Nothing to show.</p>'}
+    </div></div>
+  </div>
+  <div class="grid g11" style="margin-top:16px">
+    <div class="card"><h2>Top products <small>Last 7 days</small></h2>${hbars(top.map(t => [t.n, t.s]))}</div>
+    <div class="card"><h2>Recent bills <button class="lnk" data-go="reports">All reports →</button></h2><div class="list">
+      ${D.sales.slice(-6).reverse().map(s => `<button class="li" style="width:100%;text-align:left" data-bill="${s.no}"><div class="tx"><b>#${s.no} · ${esc(custName(s.cust))}</b><small>${fdt(s.t)}, ${ftm(s.t)} · ${s.lines.length} items</small></div><span class="tag t-plain ${s.pay === 'udhaar' ? 't-low' : 't-info'}">${payLabel(s.pay)}</span><b class="num">${rs(s.total)}</b></button>`).join('')}
+    </div></div>
+  </div>
+  ${BIZ === 'pharmacy' && low.length ? `<div class="card" style="margin-top:16px"><h2>Low stock alerts</h2><div class="list">${low.slice(0, 5).map(p => `<div class="li"><div class="tx"><b>${esc(p.n)}</b><small>${stockOf(p)} ${esc(p.unit)} left · reorder at ${p.min}</small></div>${stTag(p)}<button class="btn sm sec" data-in="${p.id}">Stock in</button></div>`).join('')}</div></div>` : ''}`;
+}
+const payLabel = p => ({ cash: 'Cash', card: 'Card', udhaar: 'Udhaar' }[p]);
+function topProducts(ss) {
+  const m = {};
+  ss.forEach(s => s.lines.forEach(l => { const o = m[l.pid] || (m[l.pid] = { n: l.n, q: 0, s: 0, pr: 0, cat: l.cat }); o.q += l.q; o.s += l.p * l.q; o.pr += (l.p - l.c) * l.q; }));
+  return Object.values(m).sort((a, b) => b.s - a.s);
+}
+
+/* POS */
+let cart = { lines: [], cust: null, disc: 0, dtype: 'rs', pay: 'cash', recv: '', rxok: false };
+let posCat = 'All', posQ = '';
+function vPos() {
+  view.innerHTML = `<div class="pos"><div>
+    <div class="tools"><label class="search"><svg width="18" height="18" style="color:var(--mut)"><use href="#i-search"/></svg><input id="pq" placeholder="Search name or scan barcode / SKU, then press Enter" value="${esc(posQ)}" autocomplete="off"></label></div>
+    <div class="chips" id="pcats">${['All', ...T[BIZ].cats].map(c => `<button data-c="${esc(c)}" class="${posCat === c ? 'on' : ''}">${esc(c)}</button>`).join('')}</div>
+    <div class="tiles" id="tiles"></div></div>
+    <div class="bill" id="bill"></div></div>
+    <button class="mbill" id="mbill" type="button"></button>`;
+  drawTiles(); drawBill();
+  const q = $('#pq');
+  q.addEventListener('input', () => { posQ = q.value; drawTiles(); });
+  q.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const v = q.value.trim().toUpperCase(); const p = D.products.find(x => x.sku === v) || posList()[0]; if (p) { pickProduct(p.id); q.value = ''; posQ = ''; drawTiles(); } });
+  $('#pcats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; posCat = b.dataset.c; $$('#pcats button').forEach(x => x.classList.toggle('on', x === b)); drawTiles(); };
+  $('#mbill').onclick = () => $('#bill').scrollIntoView({ behavior: 'smooth' });
+  if (matchMedia('(min-width:981px)').matches) q.focus();
+}
+function posList() { const qq = posQ.trim().toLowerCase(); return D.products.filter(p => (posCat === 'All' || p.cat === posCat) && (!qq || p.n.toLowerCase().includes(qq) || p.sku.toLowerCase().includes(qq))); }
+function inCart(pid, v) { return cart.lines.filter(l => l.pid === pid && (v === undefined || l.v === v)).reduce((a, l) => a + l.q, 0); }
+function drawTiles() {
+  const list = posList();
+  $('#tiles').innerHTML = list.map(p => { const s = stockOf(p) - inCart(p.id); const c = abCol(p.cat);
+    return `<button class="tile" data-p="${p.id}"${s <= 0 ? ' disabled' : ''}>${p.rx ? '<span class="rx">Rx</span>' : ''}<span class="ab" style="background:${c[0]};color:${c[1]}">${esc(initials(p.n))}</span><b>${esc(p.n)}</b><small class="mono">${esc(p.sku)}${p.vars ? ' · ' + p.vars.length + ' variants' : ''}</small><div class="pr"><span>${rs(p.price)}</span><small>${s <= 0 ? 'Out' : s + ' left'}</small></div></button>`; }).join('') || '<p class="empty" style="grid-column:1/-1">No products match your search.</p>';
+}
+function pickProduct(id) {
+  const p = D.products.find(x => x.id === id); if (!p) return;
+  if (p.vars) return variantDialog(p);
+  addToCart(p, '');
+}
+function addToCart(p, v) {
+  const avail = p.vars ? p.vars.find(x => x.k === v).s : p.stock;
+  const l = cart.lines.find(x => x.pid === p.id && x.v === v);
+  if ((l ? l.q : 0) + 1 > avail) return toast('Not enough stock for ' + p.n);
+  if (l) l.q++; else cart.lines.push({ pid: p.id, n: p.n, v, q: 1, p: p.price, c: p.cost, cat: p.cat, rx: p.rx });
+  drawBill(); if ($('#tiles')) drawTiles(); toast(p.n + (v ? ' (' + v + ')' : '') + ' added');
+}
+function calc() {
+  const sub = cart.lines.reduce((a, l) => a + l.p * l.q, 0);
+  const dv = Math.max(0, +cart.disc || 0);
+  const disc = Math.min(sub, cart.dtype === '%' ? Math.round(sub * Math.min(dv, 100) / 100) : dv);
+  return { sub, disc, total: sub - disc, items: cart.lines.reduce((a, l) => a + l.q, 0) };
+}
+function drawBill() {
+  const k = calc(); const recv = +cart.recv || 0; const needRx = cart.lines.some(l => l.rx);
+  const canPay = k.items && (cart.pay !== 'udhaar' || cart.cust) && (cart.pay !== 'cash' || !cart.recv || recv >= k.total) && (!needRx || cart.rxok);
+  $('#bill').innerHTML = `<div class="bill-h"><div class="row"><b style="font-size:15px">Bill #${D.no}</b><span class="tag t-plain t-info" style="margin-left:auto">${new Date().toLocaleDateString('en-PK', { day: 'numeric', month: 'short' })}</span></div>
+      <div class="row"><select class="inp" id="bcust" aria-label="Customer"><option value="">Walk-in customer</option>${D.customers.map(c => `<option value="${c.id}"${cart.cust === c.id ? ' selected' : ''}>${esc(c.n)}${balOf(c) > 0 ? ' · owes ' + rs(balOf(c)) : ''}</option>`).join('')}</select><button class="btn sm sec" id="newCust" type="button">+ New</button></div></div>
+    <div class="lines">${cart.lines.length ? cart.lines.map((l, i) => `<div class="ln"><div><b>${esc(l.n)}${l.rx ? ' <span style="color:var(--bad);font-size:11px">Rx</span>' : ''}</b><small>${l.v ? esc(l.v) + ' · ' : ''}${rs(l.p)} each</small></div>
+        <div class="stp"><button data-l="${i}" data-d="-1" aria-label="Less">−</button><span>${l.q}</span><button data-l="${i}" data-d="1" aria-label="More">+</button></div><div class="amt">${n0(l.p * l.q)}</div></div>`).join('')
+      : '<div class="bempty">Tap a product or scan a barcode to start the bill.</div>'}</div>
+    <div class="bill-f">
+      <div class="cashrow"><label class="fld">Discount<div style="display:flex;gap:6px"><input class="inp" id="disc" inputmode="numeric" value="${cart.disc || ''}" placeholder="0" style="width:100%"><div class="seg" style="flex-shrink:0"><button type="button" data-dt="rs" class="${cart.dtype === 'rs' ? 'on' : ''}">Rs</button><button type="button" data-dt="%" class="${cart.dtype === '%' ? 'on' : ''}">%</button></div></div></label>
+        <div class="tot" style="align-self:end"><div><span class="mut">Items</span><span>${k.items}</span></div></div></div>
+      <div class="tot"><div><span>Subtotal</span><span>${n0(k.sub)}</span></div>${k.disc ? `<div><span>Discount</span><span class="cr">−${n0(k.disc)}</span></div>` : ''}<div class="grand"><span>Total</span><span>${rs(k.total)}</span></div></div>
+      <div class="paym">${['cash', 'card', 'udhaar'].map(p => `<button type="button" data-pay="${p}" class="${cart.pay === p ? 'on' : ''}">${payLabel(p)}</button>`).join('')}</div>
+      ${cart.pay === 'cash' ? `<div class="cashrow"><label class="fld">Cash received<input class="inp" id="recv" inputmode="numeric" placeholder="${k.total}" value="${esc(cart.recv)}"></label><div class="chg">Change<b>${recv >= k.total && recv ? rs(recv - k.total) : '—'}</b></div></div>` : ''}
+      ${cart.pay === 'udhaar' ? `<p class="note">${cart.cust ? `${rs(k.total)} will be added to <b>${esc(custName(cart.cust))}</b>'s khata.` : 'Choose a customer above to sell on udhaar.'}</p>` : ''}
+      ${needRx ? `<label class="chk"><input type="checkbox" id="rxok"${cart.rxok ? ' checked' : ''}> Prescription checked for Rx items</label>` : ''}
+      <div style="display:flex;gap:8px"><button class="btn sec" id="clr" type="button"${cart.lines.length ? '' : ' disabled'}>Clear</button><button class="btn ok lg" id="done" type="button" style="flex:1"${canPay ? '' : ' disabled'}>Complete sale · ${rs(k.total)}</button></div>
+    </div>`;
+  const mb = $('#mbill'); if (mb) { mb.style.display = k.items ? '' : 'none'; mb.innerHTML = `Bill · ${k.items} items <span>${rs(k.total)}</span>`; }
+  $('#bcust').onchange = e => { cart.cust = e.target.value ? +e.target.value : null; drawBill(); };
+  $('#newCust').onclick = () => custDialog(id => { cart.cust = id; drawBill(); });
+  const di = $('#disc'); di.oninput = () => { cart.disc = di.value.replace(/[^\d.]/g, ''); refreshTotals(); };
+  di.onchange = drawBill;
+  $$('[data-dt]').forEach(b => b.onclick = () => { cart.dtype = b.dataset.dt; drawBill(); });
+  $$('[data-pay]').forEach(b => b.onclick = () => { cart.pay = b.dataset.pay; drawBill(); });
+  const rv = $('#recv'); if (rv) { rv.oninput = () => { cart.recv = rv.value.replace(/\D/g, ''); refreshTotals(); }; rv.onchange = drawBill; rv.onkeydown = e => { if (e.key === 'Enter') { drawBill(); const d = $('#done'); if (!d.disabled) d.click(); } }; }
+  const rx = $('#rxok'); if (rx) rx.onchange = () => { cart.rxok = rx.checked; drawBill(); };
+  $('#clr').onclick = () => { resetCart(); drawBill(); drawTiles(); };
+  $('#done').onclick = completeSale;
+}
+function refreshTotals() {
+  // light refresh while typing so the input keeps focus
+  const k = calc(); const recv = +cart.recv || 0;
+  const g = $('.grand span:last-child'); if (g) g.textContent = rs(k.total);
+  const ch = $('.chg b'); if (ch) ch.textContent = recv >= k.total && recv ? rs(recv - k.total) : '—';
+  const d = $('#done'); if (d) { d.textContent = 'Complete sale · ' + rs(k.total); d.disabled = !(k.items && (cart.pay !== 'udhaar' || cart.cust) && (cart.pay !== 'cash' || !cart.recv || recv >= k.total) && (!cart.lines.some(l => l.rx) || cart.rxok)); }
+}
+function resetCart() { cart = { lines: [], cust: null, disc: 0, dtype: 'rs', pay: 'cash', recv: '', rxok: false }; }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-p]'); if (t && !t.disabled) { pickProduct(+t.dataset.p); return; }
+  const l = e.target.closest('[data-l]');
+  if (l) { const ln = cart.lines[+l.dataset.l]; const p = D.products.find(x => x.id === ln.pid); const avail = p.vars ? p.vars.find(x => x.k === ln.v).s : p.stock;
+    const nq = ln.q + +l.dataset.d; if (nq > avail) return toast('Only ' + avail + ' in stock');
+    ln.q = nq; if (ln.q <= 0) cart.lines.splice(+l.dataset.l, 1); drawBill(); drawTiles(); return; }
+  const g = e.target.closest('[data-go]'); if (g) { show(g.dataset.go); return; }
+  const b = e.target.closest('[data-bill]'); if (b) { receipt(D.sales.find(s => s.no === +b.dataset.bill)); return; }
+  const si = e.target.closest('[data-in]'); if (si) { stockInDialog(+si.dataset.in); return; }
+});
+function completeSale() {
+  const k = calc(); if (!k.items) return;
+  const s = { no: D.no++, t: Date.now(), lines: cart.lines.map(({ rx, ...l }) => l), sub: k.sub, disc: k.disc, total: k.total, pay: cart.pay, cust: cart.cust, recv: cart.pay === 'cash' ? (+cart.recv || k.total) : k.total };
+  s.lines.forEach(l => { const p = D.products.find(x => x.id === l.pid); if (p.vars) p.vars.find(v => v.k === l.v).s -= l.q; else p.stock -= l.q; });
+  if (s.pay === 'udhaar') D.customers.find(c => c.id === s.cust).led.push({ t: s.t, d: 'Bill #' + s.no, dr: s.total, cr: 0 });
+  D.sales.push(s); save(); resetCart(); drawBill(); drawTiles();
+  receipt(s, true);
+}
+
+/* receipt */
+function receiptHTML(s) {
+  const sh = D.shop;
+  return `<div class="rcpt"><h4>${esc(sh.name)}</h4><div class="c">${esc(sh.addr)}<br>Ph: ${esc(sh.ph)}</div><hr>
+    <div class="rr"><span>Bill #${s.no}</span><span>${fdate(s.t)} ${ftm(s.t)}</span></div><div>Customer: ${esc(custName(s.cust))}</div><hr>
+    ${s.lines.map(l => `<div>${esc(l.n)}${l.v ? ' (' + esc(l.v) + ')' : ''}</div><div class="rr"><span>&nbsp;${l.q} x ${n0(l.p)}</span><span>${n0(l.q * l.p)}</span></div>`).join('')}<hr>
+    <div class="rr"><span>Subtotal</span><span>${n0(s.sub)}</span></div>${s.disc ? `<div class="rr"><span>Discount</span><span>-${n0(s.disc)}</span></div>` : ''}
+    <div class="rr big"><span>TOTAL</span><span>Rs ${n0(s.total)}</span></div>
+    <div class="rr"><span>Paid by</span><span>${payLabel(s.pay)}</span></div>
+    ${s.pay === 'cash' ? `<div class="rr"><span>Cash</span><span>${n0(s.recv)}</span></div><div class="rr"><span>Change</span><span>${n0(s.recv - s.total)}</span></div>` : ''}
+    ${s.pay === 'udhaar' ? `<div class="rr"><span>Khata balance</span><span>${n0(balOf(D.customers.find(c => c.id === s.cust)))}</span></div>` : ''}
+    <hr><div class="c">${esc(sh.foot)}<br>Software: ShopDesk by SolvNext</div></div>`;
+}
+function receipt(s, fresh) {
+  if (!s) return;
+  const c = D.customers.find(x => x.id === s.cust);
+  const msg = `${D.shop.name}\nBill #${s.no} · ${fdate(s.t)}\n` + s.lines.map(l => `${l.q} x ${l.n}${l.v ? ' (' + l.v + ')' : ''}: Rs ${n0(l.q * l.p)}`).join('\n') + `\nTotal: Rs ${n0(s.total)} (${payLabel(s.pay)})\n${D.shop.foot}`;
+  const wa = 'https://wa.me/' + (c ? '92' + c.ph.replace(/\D/g, '').slice(1) : '') + '?text=' + encodeURIComponent(msg);
+  dialog(fresh ? 'Sale completed' : 'Bill #' + s.no, `<div class="db" style="background:var(--bg)">${receiptHTML(s)}</div>`,
+    `<a class="btn sec" href="${wa}" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn sec" id="prt">Print</button>${fresh ? '<button class="btn" id="nxt">New sale</button>' : '<button class="btn" data-close>Close</button>'}`);
+  $('#prt').onclick = () => { $('#printArea').innerHTML = receiptHTML(s); window.print(); };
+  const nx = $('#nxt'); if (nx) nx.onclick = () => { dlg.close(); const q = $('#pq'); if (q) q.focus(); };
+}
+
+/* dialogs */
+const dlg = $('#dlg');
+function dialog(title, body, foot) {
+  dlg.innerHTML = `<div class="dh"><h3>${esc(title)}</h3><button data-close aria-label="Close">×</button></div>${body}${foot ? `<div class="df">${foot}</div>` : ''}`;
+  $$('[data-close]', dlg).forEach(b => b.onclick = () => dlg.close());
+  dlg.showModal();
+}
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+function variantDialog(p) {
+  dialog(p.n, `<div class="db"><p class="mut">${rs(p.price)} · choose size and colour</p><div class="vars">${p.vars.map((v, i) => { const left = v.s - inCart(p.id, v.k); return `<button data-vi="${i}"${left <= 0 ? ' disabled' : ''}>${esc(v.k)}<small>${left <= 0 ? 'Out of stock' : left + ' in stock'}</small></button>`; }).join('')}</div></div>`);
+  $$('[data-vi]', dlg).forEach(b => b.onclick = () => { dlg.close(); addToCart(p, p.vars[+b.dataset.vi].k); });
+}
+function custDialog(cb) {
+  dialog('Add customer', `<form class="db" id="cf"><label class="fld">Name<input class="inp" name="n" required maxlength="40" placeholder="Customer name"></label><label class="fld">Mobile number<input class="inp" name="ph" required inputmode="tel" maxlength="13" placeholder="03XX XXXXXXX"></label><label class="fld">Opening balance (optional)<input class="inp" name="ob" inputmode="numeric" placeholder="0"></label></form>`,
+    `<button class="btn sec" data-close>Cancel</button><button class="btn" form="cf">Save customer</button>`);
+  $('#cf').onsubmit = e => { e.preventDefault(); const f = e.target; const c = { id: D.cid++, n: f.n.value.trim(), ph: f.ph.value.trim(), led: [] };
+    const ob = +f.ob.value.replace(/\D/g, ''); if (ob) c.led.push({ t: Date.now(), d: 'Opening balance', dr: ob, cr: 0 });
+    D.customers.push(c); save(); dlg.close(); toast(c.n + ' added'); cb && cb(c.id); };
+}
+function stockInDialog(id) {
+  const p = D.products.find(x => x.id === id); if (!p) return;
+  dialog('Stock in: ' + p.n, `<form class="db" id="sf">
+    ${p.vars ? `<label class="fld">Variant<select class="inp" name="v">${p.vars.map((v, i) => `<option value="${i}">${esc(v.k)} (${v.s} in stock)</option>`).join('')}</select></label>` : `<p class="note">Current stock: <b>${p.stock} ${esc(p.unit)}</b> · reorder level ${p.min}</p>`}
+    <div class="f2"><label class="fld">Quantity received<input class="inp" name="q" required inputmode="numeric" value="${Math.max(p.min * 2, 10)}"></label><label class="fld">Cost per unit (Rs)<input class="inp" name="c" required inputmode="numeric" value="${p.cost}"></label></div>
+    ${p.exp !== undefined ? `<div class="f2"><label class="fld">Batch no.<input class="inp" name="b" value="${esc(p.batch)}"></label><label class="fld">Expiry date<input class="inp" type="date" name="e" value="${new Date(Date.now() + 540 * DAY).toISOString().slice(0, 10)}"></label></div>` : ''}
+    <label class="fld">Supplier<input class="inp" name="sup" placeholder="e.g. City Distributors"></label></form>`,
+    `<button class="btn sec" data-close>Cancel</button><button class="btn ok" form="sf">Add to stock</button>`);
+  $('#sf').onsubmit = e => { e.preventDefault(); const f = e.target; const q = +f.q.value.replace(/\D/g, ''); if (!q) return toast('Enter a quantity');
+    const c = +f.c.value.replace(/[^\d.]/g, '') || p.cost;
+    if (p.vars) p.vars[+f.v.value].s += q; else p.stock += q;
+    p.cost = c; if (f.b) { p.batch = f.b.value.trim() || p.batch; if (f.e.value) p.exp = new Date(f.e.value).getTime(); }
+    D.purchases.push({ t: Date.now(), pid: p.id, n: p.n, q, c, sup: f.sup.value.trim() });
+    save(); dlg.close(); toast(q + ' added to ' + p.n); show(V); };
+}
+function productDialog(id) {
+  const p = id ? D.products.find(x => x.id === id) : null; const ph = BIZ === 'pharmacy', cl = BIZ === 'clothing';
+  dialog(p ? 'Edit product' : 'Add product', `<form class="db" id="pf">
+    <label class="fld">Product name<input class="inp" name="n" required maxlength="50" value="${esc(p ? p.n : '')}"></label>
+    <div class="f2"><label class="fld">Category<select class="inp" name="cat">${T[BIZ].cats.map(c => `<option${p && p.cat === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label><label class="fld">SKU / barcode<input class="inp mono" name="sku" required maxlength="20" value="${esc(p ? p.sku : '')}"></label></div>
+    <div class="f3"><label class="fld">Cost (Rs)<input class="inp" name="cost" required inputmode="numeric" value="${p ? p.cost : ''}"></label><label class="fld">Sale price (Rs)<input class="inp" name="price" required inputmode="numeric" value="${p ? p.price : ''}"></label><label class="fld">Reorder level<input class="inp" name="min" inputmode="numeric" value="${p ? p.min : 5}"></label></div>
+    ${!p && !cl ? `<div class="f2"><label class="fld">Opening stock<input class="inp" name="stock" inputmode="numeric" value="0"></label><label class="fld">Unit<input class="inp" name="unit" value="pc"></label></div>` : ''}
+    ${!p && cl ? `<div class="f2"><label class="fld">Sizes (comma separated)<input class="inp" name="sizes" value="S, M, L"></label><label class="fld">Colours (comma separated)<input class="inp" name="cols" value="Black"></label></div><p class="note">Variants are created for every size and colour, with 0 stock. Use Stock in to add quantities.</p>` : ''}
+    ${ph ? `<div class="f2"><label class="fld">Batch no.<input class="inp" name="batch" value="${esc(p ? p.batch : '')}"></label><label class="fld">Expiry date<input class="inp" type="date" name="exp" value="${p ? new Date(p.exp).toISOString().slice(0, 10) : ''}"></label></div><label class="chk"><input type="checkbox" name="rx"${p && p.rx ? ' checked' : ''}> Needs prescription (Rx)</label>` : ''}
+  </form>`, `<button class="btn sec" data-close>Cancel</button><button class="btn" form="pf">${p ? 'Save changes' : 'Add product'}</button>`);
+  $('#pf').onsubmit = e => { e.preventDefault(); const f = e.target; const num = x => +String(x).replace(/[^\d.]/g, '') || 0;
+    const sku = f.sku.value.trim().toUpperCase();
+    if (D.products.some(x => x.sku === sku && x !== p)) return toast('This SKU is already used');
+    const o = p || { id: D.pid++ };
+    Object.assign(o, { n: f.n.value.trim(), cat: f.cat.value, sku, cost: num(f.cost.value), price: num(f.price.value), min: num(f.min.value) });
+    if (!p) { if (cl) { o.unit = 'pc'; const sz = f.sizes.value.split(',').map(s => s.trim()).filter(Boolean), cs = f.cols.value.split(',').map(s => s.trim()).filter(Boolean); o.vars = (sz.length ? sz : ['Free']).flatMap(s => (cs.length ? cs : ['Default']).map(c => ({ k: s === 'Free' ? c : s + ' · ' + c, s: 0 }))); } else { o.stock = num(f.stock.value); o.unit = f.unit.value.trim() || 'pc'; } }
+    if (ph) { o.batch = f.batch.value.trim(); o.exp = f.exp.value ? new Date(f.exp.value).getTime() : Date.now() + 365 * DAY; o.rx = f.rx.checked; }
+    if (!p) D.products.push(o);
+    save(); dlg.close(); toast(p ? 'Product updated' : 'Product added'); show('stock'); };
+}
+
+/* stock */
+let stQ = '', stCat = '', stLow = false;
+function vStock() {
+  const val = sum(D.products, p => stockOf(p) * p.cost);
+  const low = D.products.filter(p => stState(p) !== 'ok').length;
+  const ph = BIZ === 'pharmacy', cl = BIZ === 'clothing';
+  view.innerHTML = `<div class="grid g4" style="margin-bottom:16px">
+    <div class="card kpi"><small>Products</small><b>${D.products.length}</b><span>${T[BIZ].cats.length} categories</span></div>
+    <div class="card kpi"><small>Stock value (at cost)</small><b>${rs(val)}</b><span>${n0(sum(D.products, stockOf))} units</span></div>
+    <div class="card kpi"><small>Low or out of stock</small><b class="${low ? 'down' : ''}">${low}</b><span>Need reorder</span></div>
+    <div class="card kpi"><small>${ph ? 'Expiring in 60 days' : 'Purchases this month'}</small><b>${ph ? D.products.filter(expSoon).length : D.purchases.filter(x => x.t >= sod(Date.now()) - 30 * DAY).length}</b><span>${ph ? 'Check and return to supplier' : 'Stock-in entries'}</span></div></div>
+  <div class="tools"><label class="search"><svg width="18" height="18" style="color:var(--mut)"><use href="#i-search"/></svg><input id="sq" placeholder="Search by name or SKU" value="${esc(stQ)}"></label>
+    <select class="inp" id="scat"><option value="">All categories</option>${T[BIZ].cats.map(c => `<option${stCat === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
+    <label class="chk"><input type="checkbox" id="slow"${stLow ? ' checked' : ''}> Low stock only</label>
+    <button class="btn" id="addP">+ Add product</button></div>
+  <div class="tblwrap"><table><thead><tr><th>Product</th><th class="hide-m">SKU</th><th class="hide-m">Category</th>${ph ? '<th class="hide-m">Batch · Expiry</th>' : ''}${cl ? '<th class="hide-m">Variants</th>' : ''}<th class="r hide-m">Cost</th><th class="r">Price</th><th class="r hide-m">Margin</th><th class="r">Stock</th><th>Status</th><th></th></tr></thead><tbody id="stb"></tbody></table></div>`;
+  const draw = () => {
+    const qq = stQ.toLowerCase();
+    const list = D.products.filter(p => (!stCat || p.cat === stCat) && (!stLow || stState(p) !== 'ok') && (!qq || p.n.toLowerCase().includes(qq) || p.sku.toLowerCase().includes(qq)));
+    $('#stb').innerHTML = list.map(p => `<tr><td><b style="font-weight:600">${esc(p.n)}</b>${p.rx ? ' <span class="tag t-out t-plain" style="padding:1px 5px">Rx</span>' : ''}</td><td class="mono hide-m">${esc(p.sku)}</td><td class="hide-m">${esc(p.cat)}</td>
+      ${ph ? `<td class="hide-m"><span class="mono">${esc(p.batch)}</span> · <span class="${expSoon(p) ? 'down' : ''}">${fdate(p.exp)}</span></td>` : ''}
+      ${cl ? `<td class="hide-m" style="max-width:260px;font-size:12.5px;color:var(--mut)">${p.vars.map(v => `${esc(v.k)}: <b style="color:${v.s ? 'var(--ink)' : 'var(--bad)'}">${v.s}</b>`).join(', ')}</td>` : ''}
+      <td class="r num hide-m">${n0(p.cost)}</td><td class="r num">${n0(p.price)}</td><td class="r num hide-m">${p.price ? Math.round((p.price - p.cost) / p.price * 100) : 0}%</td>
+      <td class="r num"><b>${stockOf(p)}</b> <small class="mut">${esc(p.unit)}</small></td><td>${stTag(p)}</td>
+      <td style="white-space:nowrap"><button class="btn sm sec" data-in="${p.id}">Stock in</button> <button class="btn sm sec" data-edit="${p.id}">Edit</button></td></tr>`).join('') || `<tr><td colspan="11" class="empty">No products found.</td></tr>`;
+    $$('[data-edit]').forEach(b => b.onclick = () => productDialog(+b.dataset.edit));
+  };
+  draw();
+  $('#sq').oninput = e => { stQ = e.target.value; draw(); };
+  $('#scat').onchange = e => { stCat = e.target.value; draw(); };
+  $('#slow').onchange = e => { stLow = e.target.checked; draw(); };
+  $('#addP').onclick = () => productDialog();
+}
+
+/* khata */
+let khSel = null, khQ = '';
+function vKhata() {
+  const recv = sum(D.customers, balOf);
+  if (!D.customers.find(c => c.id === khSel)) { const owe = D.customers.slice().sort((a, b) => balOf(b) - balOf(a))[0]; khSel = owe ? owe.id : null; }
+  view.innerHTML = `<div class="kh"><div class="card" style="padding:14px">
+      <div class="kpi" style="padding:4px 6px 12px"><small>Total receivable</small><b>${rs(recv)}</b><span>${D.customers.filter(c => balOf(c) > 0).length} of ${D.customers.length} customers owe you</span></div>
+      <div class="tools" style="margin-bottom:8px"><label class="search" style="min-width:0"><svg width="16" height="16" style="color:var(--mut)"><use href="#i-search"/></svg><input id="kq" placeholder="Search customers" value="${esc(khQ)}"></label><button class="btn sm" id="addC">+ Add</button></div>
+      <div id="clist"></div></div>
+    <div class="card" id="ledger"></div></div>`;
+  const drawList = () => { const qq = khQ.toLowerCase();
+    $('#clist').innerHTML = D.customers.filter(c => !qq || c.n.toLowerCase().includes(qq) || c.ph.includes(qq)).sort((a, b) => balOf(b) - balOf(a)).map(c => { const b = balOf(c); const last = c.led[c.led.length - 1];
+      return `<button class="cust${c.id === khSel ? ' on' : ''}" data-cust="${c.id}"><span class="av">${esc(initials(c.n))}</span><span class="tx"><b>${esc(c.n)}</b><small>${last ? 'Last: ' + fdt(last.t) : 'No entries yet'}</small></span><span class="bal ${b > 0 ? 'dr' : 'cr'}">${b > 0 ? n0(b) : b < 0 ? 'Adv ' + n0(-b) : 'Clear'}</span></button>`; }).join('') || '<p class="empty">No customers found</p>';
+    $$('[data-cust]').forEach(b => b.onclick = () => { khSel = +b.dataset.cust; drawList(); drawLedger(); if (innerWidth < 981) $('#ledger').scrollIntoView({ behavior: 'smooth' }); }); };
+  const drawLedger = () => {
+    const c = D.customers.find(x => x.id === khSel);
+    if (!c) { $('#ledger').innerHTML = '<p class="empty">Add your first customer to start a khata.</p>'; return; }
+    const b = balOf(c); let run = 0;
+    const rows = c.led.map(e => { run += e.dr - e.cr; return { ...e, run }; }).reverse();
+    const msg = `Assalam o Alaikum ${c.n},\nYour balance at ${D.shop.name} is Rs ${n0(b)}.\nPlease clear it at your convenience. Thank you!`;
+    $('#ledger').innerHTML = `<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px"><div style="flex:1;min-width:180px"><h2 style="margin:0;font-size:19px">${esc(c.n)}</h2><p class="mut mono" style="margin-top:3px">${esc(c.ph)}</p></div>
+      <div class="kpi" style="text-align:right"><small>${b >= 0 ? 'Balance due' : 'Advance'}</small><b class="${b > 0 ? 'dr' : 'cr'}" style="margin:2px 0 0">${rs(Math.abs(b))}</b></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><button class="btn ok" id="recvBtn">Receive payment</button><button class="btn sec" id="saleBtn">New udhaar sale</button>${b > 0 ? `<a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/92${c.ph.replace(/\D/g, '').slice(1)}?text=${encodeURIComponent(msg)}">Send WhatsApp reminder</a>` : ''}</div>
+      <div class="tblwrap"><table><thead><tr><th>Date</th><th>Details</th><th class="r">Udhaar</th><th class="r">Received</th><th class="r">Balance</th></tr></thead><tbody>
+      ${rows.map(e => `<tr><td style="white-space:nowrap">${fdt(e.t)}<small class="mut" style="display:block">${ftm(e.t)}</small></td><td>${e.d.startsWith('Bill #') ? `<button class="lnk" data-bill="${e.d.slice(6)}">${esc(e.d)}</button>` : esc(e.d)}</td><td class="r num dr">${e.dr ? n0(e.dr) : ''}</td><td class="r num cr">${e.cr ? n0(e.cr) : ''}</td><td class="r num"><b>${n0(e.run)}</b></td></tr>`).join('') || '<tr><td colspan="5" class="empty">No entries yet.</td></tr>'}
+      </tbody></table></div>`;
+    $('#recvBtn').onclick = () => {
+      dialog('Receive payment from ' + c.n, `<form class="db" id="rf"><p class="note">Balance due: <b>${rs(b)}</b></p><label class="fld">Amount received (Rs)<input class="inp" name="a" required inputmode="numeric" value="${b > 0 ? b : ''}"></label><label class="fld">Method<select class="inp" name="m"><option>Cash received</option><option>Bank transfer received</option><option>JazzCash / Easypaisa received</option></select></label></form>`,
+        `<button class="btn sec" data-close>Cancel</button><button class="btn ok" form="rf">Save payment</button>`);
+      $('#rf').onsubmit = e => { e.preventDefault(); const a = +e.target.a.value.replace(/\D/g, ''); if (!a) return toast('Enter an amount'); c.led.push({ t: Date.now(), d: e.target.m.value, dr: 0, cr: a }); save(); dlg.close(); toast(rs(a) + ' received from ' + c.n); vKhata(); };
+    };
+    $('#saleBtn').onclick = () => { resetCart(); cart.cust = c.id; cart.pay = 'udhaar'; show('pos'); };
+  };
+  drawList(); drawLedger();
+  $('#kq').oninput = e => { khQ = e.target.value; drawList(); };
+  $('#addC').onclick = () => custDialog(id => { khSel = id; vKhata(); });
+}
+
+/* reports */
+let rpR = 7;
+function vReports() {
+  const now = Date.now(), today = sod(now);
+  const from = rpR === 1 ? today : today - (rpR - 1) * DAY;
+  const ss = salesIn(from, today + DAY);
+  const tot = sum(ss, s => s.total), pr = sum(ss, profitOf);
+  const udh = sum(ss.filter(s => s.pay === 'udhaar'), s => s.total);
+  const got = sum(D.customers.flatMap(c => c.led).filter(e => e.t >= from && e.cr), e => e.cr);
+  let series;
+  if (rpR === 1) series = Array.from({ length: 13 }, (_, i) => 10 + i).map(h => { const a = today + h * 36e5; const x = salesIn(a, a + 36e5); const v = sum(x, s => s.total); const lb = (h % 12 || 12) + (h < 12 ? 'am' : 'pm'); return { l: lb, v, tip: `${lb}<br><b>${rs(v)}</b> · ${x.length} bills` }; });
+  else series = Array.from({ length: rpR }, (_, i) => from + i * DAY).map(d => { const x = salesIn(d, d + DAY); const v = sum(x, s => s.total); return { l: fdt(d), v, tip: `${new Date(d).toLocaleDateString('en-PK', { weekday: 'short', day: 'numeric', month: 'short' })}<br><b>${rs(v)}</b> · ${x.length} bills` }; });
+  const bycat = {}; ss.forEach(s => s.lines.forEach(l => { bycat[l.cat] = (bycat[l.cat] || 0) + l.p * l.q; }));
+  const bypay = ['cash', 'card', 'udhaar'].map(p => [payLabel(p), sum(ss.filter(s => s.pay === p), s => s.total)]);
+  const top = topProducts(ss).slice(0, 8);
+  view.innerHTML = `<div class="tools"><div class="seg" id="rng">${[[1, 'Today'], [7, 'Last 7 days'], [30, 'Last 30 days']].map(r => `<button data-r="${r[0]}" class="${rpR === r[0] ? 'on' : ''}">${r[1]}</button>`).join('')}</div>
+      <span class="mut">${fdate(from)} to ${fdate(now)}</span><button class="btn sec" id="csv" style="margin-left:auto">Export CSV</button></div>
+    <div class="grid g4">
+      <div class="card kpi"><small>Sales</small><b>${rs(tot)}</b><span>${ss.length} bills</span></div>
+      <div class="card kpi"><small>Gross profit</small><b>${rs(pr)}</b><span>Margin ${tot ? Math.round(pr / tot * 100) : 0}%</span></div>
+      <div class="card kpi"><small>Average bill</small><b>${rs(ss.length ? tot / ss.length : 0)}</b><span>${n0(sum(ss, s => s.lines.reduce((a, l) => a + l.q, 0)))} items sold</span></div>
+      <div class="card kpi"><small>Udhaar given / received</small><b style="font-size:19px;margin:11px 0 9px"><span class="dr">${n0(udh)}</span> / <span class="cr">${n0(got)}</span></b><span>Khata movement</span></div></div>
+    <div class="grid g2" style="margin-top:16px"><div class="card"><h2>${rpR === 1 ? 'Sales by hour' : 'Sales by day'} <small>Hover a bar for details</small></h2>${barChart(series)}</div>
+      <div class="card"><h2>Sales by category</h2>${hbars(Object.entries(bycat).sort((a, b) => b[1] - a[1]))}<h2 style="margin-top:20px">Payment methods</h2>${hbars(bypay)}</div></div>
+    <div class="grid g11" style="margin-top:16px">
+      <div class="card"><h2>Top products</h2><div class="tblwrap"><table><thead><tr><th>Product</th><th class="r">Qty</th><th class="r">Sales</th><th class="r">Profit</th></tr></thead><tbody>${top.map(t => `<tr><td>${esc(t.n)}</td><td class="r num">${t.q}</td><td class="r num">${n0(t.s)}</td><td class="r num">${n0(t.pr)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">No sales</td></tr>'}</tbody></table></div></div>
+      <div class="card"><h2>Bills <small>${ss.length} in period</small></h2><div class="tblwrap" style="max-height:420px;overflow:auto"><table><thead><tr><th>Bill</th><th>Time</th><th class="hide-m">Customer</th><th>Paid</th><th class="r">Total</th></tr></thead><tbody>${ss.slice().reverse().slice(0, 80).map(s => `<tr><td><button class="lnk" data-bill="${s.no}">#${s.no}</button></td><td style="white-space:nowrap">${fdt(s.t)}, ${ftm(s.t)}</td><td class="hide-m">${esc(custName(s.cust))}</td><td>${payLabel(s.pay)}</td><td class="r num">${n0(s.total)}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+  $$('[data-r]').forEach(b => b.onclick = () => { rpR = +b.dataset.r; vReports(); });
+  $('#csv').onclick = () => {
+    const rows = [['Bill', 'Date', 'Time', 'Customer', 'Payment', 'Items', 'Subtotal', 'Discount', 'Total', 'Profit']].concat(ss.map(s => [s.no, fdate(s.t), ftm(s.t), custName(s.cust), payLabel(s.pay), s.lines.map(l => l.q + ' x ' + l.n + (l.v ? ' (' + l.v + ')' : '')).join('; '), s.sub, s.disc, s.total, profitOf(s)]));
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `${D.shop.name.replace(/\W+/g, '-')}-sales-${rpR}d.csv`; a.click(); toast('CSV downloaded');
+  };
+}
+
+/* settings */
+function vSettings() {
+  const sh = D.shop;
+  view.innerHTML = `<div class="grid g11"><form class="card" id="setf"><h2>Shop details <small>Printed on every receipt</small></h2><div class="db" style="padding:0">
+      <label class="fld">Shop name<input class="inp" name="name" value="${esc(sh.name)}" maxlength="40"></label>
+      <label class="fld">Address<input class="inp" name="addr" value="${esc(sh.addr)}" maxlength="90"></label>
+      <label class="fld">Phone<input class="inp" name="ph" value="${esc(sh.ph)}" maxlength="20"></label>
+      <label class="fld">Receipt footer<input class="inp" name="foot" value="${esc(sh.foot)}" maxlength="90"></label>
+      <div><button class="btn">Save</button></div></div></form>
+    <div class="grid" style="align-content:start">
+      <div class="card"><h2>Subscription</h2><p><b>Monthly plan</b> · active</p><p class="mut" style="margin:4px 0 10px">28 days left. ShopDesk reminds you before renewal and locks only after the grace period ends.</p><div style="height:8px;border-radius:4px;background:var(--bg);overflow:hidden"><span style="display:block;width:20%;height:100%;background:var(--good)"></span></div></div>
+      <div class="card"><h2>Business type</h2><p class="mut" style="margin-bottom:10px">This demo comes with three ready setups. Each one keeps its own products, customers and sales.</p><div class="seg">${Object.keys(T).map(b => `<button type="button" data-b2="${b}" class="${b === BIZ ? 'on' : ''}">${T[b].label}</button>`).join('')}</div></div>
+      <div class="card"><h2>Demo data</h2><p class="mut" style="margin-bottom:10px">Changes you make are saved in this browser. Reset to start fresh.</p><button class="btn sec" id="reset" style="color:var(--bad)">Reset ${esc(T[BIZ].label.toLowerCase())} demo data</button></div>
+    </div></div>`;
+  $('#setf').onsubmit = e => { e.preventDefault(); const f = e.target; ['name', 'addr', 'ph', 'foot'].forEach(k => sh[k] = f[k].value.trim() || sh[k]); save(); head(); toast('Shop details saved'); };
+  $$('[data-b2]').forEach(b => b.onclick = () => setBiz(b.dataset.b2));
+  $('#reset').onclick = () => { D = seed(BIZ); save(); resetCart(); head(); toast('Demo data reset'); show('settings'); };
+}
+
+/* ---------- shell ---------- */
+function head() {
+  $('#shopName').textContent = D.shop.name; $('#av').textContent = initials(D.shop.name);
+  $('#sub').textContent = D.shop.name + ' · ' + new Date().toLocaleDateString('en-PK', { weekday: 'long', day: 'numeric', month: 'long' });
+  $$('#biz button').forEach(b => b.classList.toggle('on', b.dataset.b === BIZ));
+}
+function show(v) {
+  V = v; if (dlg.open) dlg.close();
+  $('#title').textContent = TITLES[v];
+  $$('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  ({ dash: vDash, pos: vPos, stock: vStock, khata: vKhata, reports: vReports, settings: vSettings }[v] || vDash)();
+  try { history.replaceState(null, '', '#' + v); } catch (e) {}
+  window.scrollTo(0, 0);
+}
+function setBiz(b) { if (!T[b]) return; BIZ = b; load(); resetCart(); posCat = 'All'; posQ = ''; stQ = ''; stCat = ''; khSel = null; save(); head(); show(V); toast(T[b].label + ' demo loaded'); }
+$$('[data-v]').forEach(b => b.onclick = () => show(b.dataset.v));
+$$('#biz button').forEach(b => b.onclick = () => setBiz(b.dataset.b));
+document.addEventListener('keydown', e => { if (e.key === 'F2') { e.preventDefault(); show('pos'); } if (e.key === 'F9' && V === 'pos') { e.preventDefault(); const d = $('#done'); if (d && !d.disabled) d.click(); } });
+load(); head();
+const h = location.hash.slice(1); show(TITLES[h] ? h : 'dash');
+})();
+</script>
+</body>
+</html>

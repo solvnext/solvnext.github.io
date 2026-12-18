@@ -125,8 +125,8 @@ nav .btn{min-height:40px;padding:0 16px;font-size:14px}
 .bc:hover{transform:translateY(-6px);border-color:var(--c)}
 .bc .vis{position:relative;height:300px;display:grid;place-items:center;margin:-8px -8px 6px}
 .halo{position:absolute;left:50%;top:50%;width:0;height:0}
-.halo i{position:absolute;border-radius:50%;animation:tw 4s ease-in-out infinite}
-@keyframes tw{50%{opacity:.15;transform:translateY(-6px)}}
+.halo i{position:absolute;border-radius:50%;animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{33%{transform:translate(7px,-10px)}66%{opacity:.2;transform:translate(-6px,-4px)}}
 .mock{position:relative;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .bc:hover .mock{transform:rotate(0deg) scale(1.04)!important}
 .bc .mono{color:var(--c2)}
@@ -481,14 +481,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
       pts: ['Bug fixes and small changes', 'Updates and backups', 'Hosting and domain help', 'Monthly support plans'], who: 'Any business with a website, app or system already running.' }
   ];
   const TEMPLATES = [
-    { cat: 'web', t: 'Restaurant website', d: 'Menu, deals, gallery and WhatsApp ordering.', k: 'br', col: '#c0392b', bg: '#fdecea' },
-    { cat: 'web', t: 'Clinic & salon website', d: 'Services, team, timings and appointment booking.', k: 'br', col: '#0f9d8a', bg: '#e3f6f2' },
-    { cat: 'web', t: 'Real estate website', d: 'Projects, plots, prices and enquiry forms.', k: 'br', col: '#1a73e8', bg: '#e8f0fe' },
+    { cat: 'web', t: 'Restaurant website', d: 'Saffron House: menu, chef deals, table booking and WhatsApp ordering.', k: 'br', col: '#b8862f', bg: '#f6ecd9', demo: 'demos/saffron-house/' },
+    { cat: 'web', t: 'Fast food website', d: 'Crunch Burger Co.: combo deals, menu, cart and WhatsApp ordering.', k: 'br', col: '#e2231a', bg: '#fff1cc', demo: 'demos/crunch-burger/' },
+    { cat: 'web', t: 'Grocery store website', d: 'FreshCart: categories, bundles, basket, delivery slots and WhatsApp orders.', k: 'br', col: '#1d8a4b', bg: '#e2f5d4', demo: 'demos/freshcart/' },
+    { cat: 'web', t: 'Clinic website', d: 'MediNest: services, doctors, timings and appointment booking.', k: 'br', col: '#0e8f8a', bg: '#e3f6f2', demo: 'demos/medinest-clinic/' },
+    { cat: 'web', t: 'Beauty parlour website', d: 'Velvet Beauty: services menu, bridal packages and multi-service booking.', k: 'br', col: '#5b1f45', bg: '#f6dde2', demo: 'demos/velvet-beauty/' },
+    { cat: 'web', t: 'Real estate website', d: 'Skyline Estates: property search, saved listings, details, installment calculator and enquiries.', k: 'br', col: '#0f1d36', bg: '#efe6d3', demo: 'demos/skyline-estates/' },
     { cat: 'web', t: 'Business landing page', d: 'One fast page that explains your offer and collects leads.', k: 'br', col: '#202124', bg: '#eceef1' },
-    { cat: 'app', t: 'Food ordering app', d: 'Menu, cart, order tracking and customer accounts.', k: 'ph', col: '#ea4335', bg: '#fdecea' },
+    { cat: 'app', t: 'Food delivery app', d: 'Biteway: restaurants, menus with options, vouchers, checkout and live order tracking.', k: 'ph', col: '#ff5a1f', bg: '#fff0e8', demo: 'demos/biteway-app/' },
     { cat: 'app', t: 'Task & team app', d: 'Boards, tasks, deadlines and team updates on the phone.', k: 'ph', col: '#1a73e8', bg: '#e8f0fe' },
     { cat: 'app', t: 'Habit & tracker app', d: 'Daily goals, streaks and progress charts.', k: 'ph', col: '#34a853', bg: '#e6f4ea' },
-    { cat: 'software', t: 'Shop ERP & POS', d: 'Billing, stock, purchases, expenses and profit reports.', k: 'ds', col: '#34a853', bg: '#e6f4ea' },
+    { cat: 'software', t: 'Shop ERP & POS', d: 'ShopDesk: POS billing, stock, customer khata and reports for general stores, pharmacies and clothing shops.', k: 'ds', col: '#1a73e8', bg: '#e8f0fe', demo: 'demos/shopdesk-erp/' },
     { cat: 'software', t: 'Inventory & distribution system', d: 'Stock levels, orders, deliveries and supplier payments.', k: 'ds', col: '#1a73e8', bg: '#e8f0fe' },
     { cat: 'software', t: 'Real estate & construction system', d: 'Bookings, installments, site expenses and dealers.', k: 'ds', col: '#c79100', bg: '#fef7e0' },
     { cat: 'tools', t: 'Review QR card maker', d: 'Free tool: a print-ready card that links to your Google reviews.', k: 'qr', col: '#202124', bg: '#fef7e0', live: 'tools/review-qr/', liveLbl: 'Open free tool' },
@@ -516,10 +519,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
     filt.innerHTML = FILTERS.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join('');
     gal.innerHTML = TEMPLATES.filter(x => filter === 'all' || x.cat === filter).map((x, i) => {
       const on = tsel.has(x.t);
+      const addBtn = `<button type="button" class="add" data-t="${x.t}" aria-pressed="${on}">${on ? 'Added to quote ✓' : '+ Add to my quote'}</button>`;
       const btn = x.live
         ? `<a class="add" href="${x.live}" ${/^https?:/.test(x.live) ? 'target="_blank" rel="noopener"' : ''}>${x.liveLbl} →</a>`
-        : `<button type="button" class="add" data-t="${x.t}" aria-pressed="${on}">${on ? 'Added to quote ✓' : '+ Add to my quote'}</button>`;
-      return `<article class="tpl" style="--bgc:${x.bg};animation-delay:${i * 50}ms"><div class="shot">${shot(x)}</div><div class="body"><div class="meta"><span class="tg${x.live ? ' live' : ''}">${x.live ? 'Live' : 'Sample design'}</span></div><h3>${x.t}</h3><p>${x.d}</p>${btn}</div></article>`;
+        : x.demo ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto"><a class="add" href="${x.demo}" target="_blank" rel="noopener" style="background:var(--ink);color:var(--bg);border-color:var(--ink)">View live demo →</a>${addBtn}</div>` : addBtn;
+      const tag = x.live ? 'Live' : x.demo ? 'Live demo' : 'Sample design';
+      return `<article class="tpl" style="--bgc:${x.bg};animation-delay:${i * 50}ms"><div class="shot">${shot(x)}</div><div class="body"><div class="meta"><span class="tg${x.live || x.demo ? ' live' : ''}">${tag}</span></div><h3>${x.t}</h3><p>${x.d}</p>${btn}</div></article>`;
     }).join('');
   };
 
@@ -627,7 +632,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
       const t = Math.random() * Math.PI * 2, R = 120 + Math.sqrt(Math.random()) * 95;
       const x = Math.cos(t) * R * rx, y = Math.sin(t) * R * ry * 1.4, sz = 1.5 + Math.random() * 3.2;
       const c = Math.random() < 0.2 ? '#ffffff' : (Math.random() < 0.5 ? c2 : c1);
-      out += `<i style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;background:${c};opacity:${(0.25 + Math.random() * 0.7).toFixed(2)};box-shadow:0 0 ${(sz * 2.5).toFixed(0)}px ${c};animation-delay:${(-Math.random() * 4).toFixed(2)}s"></i>`;
+      out += `<i style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;background:${c};opacity:${(0.25 + Math.random() * 0.7).toFixed(2)};box-shadow:0 0 ${(sz * 2.5).toFixed(0)}px ${c};animation-delay:${(-Math.random() * 2.6).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 1.2).toFixed(2)}s"></i>`;
     }
     h.innerHTML = out;
   });

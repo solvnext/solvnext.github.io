@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline Estates — Property in Lahore</title>
+<meta name="claude:search" content="A demo real estate website for a fictional agency called Skyline Estates in Lahore. Navy and gold design with an illustrated city skyline, a property search with buy or rent, area, type and budget filters, listing cards with saved favourites, a property detail window with WhatsApp enquiry, and an installment calculator. Built by SolvNext as a sample design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#0f1d36;--navy2:#172a4d;--bg:#f7f4ee;--card:#ffffff;--ink:#121a2b;--mute:#5d6577;--gold:#c79b3b;--gold2:#e6c070;--line:#e6dfd2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.03em;font-weight:600}
+h2{font-size:clamp(30px,4.2vw,46px)}p{margin:0}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}section{padding:84px 0}
+.eyebrow{color:var(--gold);font-weight:600;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;font:600 15px Sora,sans-serif;text-decoration:none;cursor:pointer;border:0;background:var(--gold);color:var(--navy);transition:background .2s,transform .2s}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}.btn.n{background:var(--navy);color:#fff}.btn.n:hover{background:var(--navy2)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--gold);color:var(--navy);font-size:13px;font-weight:600;text-align:center;padding:8px 14px}
+nav{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:22px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.links{display:flex;gap:24px;margin-left:auto;font-size:14px;color:#c9d2e3}.links a{text-decoration:none}.links a:hover{color:#fff}
+.favbtn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #2b3d63;background:transparent;color:#fff;font:600 14px Sora,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer}
+.favbtn b{min-width:22px;height:22px;border-radius:99px;background:var(--gold);color:var(--navy);font-size:12px;display:grid;place-items:center;padding:0 6px}
+@media(max-width:860px){.links{display:none}.favbtn{margin-left:auto}}
+</style>
+<div class="demo">Demo website by SolvNext. <a href="../../">Get one for your agency →</a></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="12" width="8" height="17" fill="#c79b3b"/><rect x="12" y="4" width="8" height="25" fill="#e6c070"/><rect x="21" y="9" width="8" height="20" fill="#c79b3b"/></svg>Skyline Estates</a>
+  <div class="links"><a href="#listings">Properties</a><a href="#calc">Installments</a><a href="#why">Why us</a><a href="#contact">Contact</a></div>
+  <button class="favbtn" id="favBtn" type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11Z"/></svg>Saved <b id="favCount">0</b></button>
+</div></nav>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding:60px 0 0;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(40px,6vw,74px);max-width:13ch}
+.hero h1 span{color:var(--gold2)}
+.hero p{color:#c9d2e3;font-size:17px;max-width:520px;margin-top:18px}
+.sky{display:block;width:100%;height:clamp(170px,20vw,260px);margin-top:30px}
+.sky .w{animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+.finder{position:relative;z-index:2;margin-top:-44px;background:var(--card);border-radius:22px;box-shadow:0 30px 60px -30px rgba(15,29,54,.5);padding:18px;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px}
+.seg button{min-height:42px;padding:0 18px;border-radius:9px;border:0;background:none;font:600 14px Sora,sans-serif;color:var(--mute);cursor:pointer}.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.finder label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mute)}
+.finder select{font:15px Sora,sans-serif;min-height:46px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+@media(max-width:900px){.finder{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.finder .seg,.finder .btn,.finder label:nth-of-type(3){grid-column:1/-1}.seg button{flex:1}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Buy · Rent · Invest in Lahore</p>
+    <h1 style="margin-top:14px">Find a home that <span>fits your life.</span></h1>
+    <p>Verified houses, apartments and plots in DHA, Bahria Town, Gulberg and Johar Town, with honest advice and easy installment plans.</p>
+  </div>
+  <svg class="sky" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="sky"></svg>
+</header>
+<div class="wrap">
+  <form class="finder" id="finder" aria-label="Search properties">
+    <div class="seg" role="group" aria-label="Buy or rent"><button type="button" data-mode="Buy" aria-pressed="true">Buy</button><button type="button" data-mode="Rent" aria-pressed="false">Rent</button></div>
+    <label>Area<select id="fArea"><option value="">All areas</option></select></label>
+    <label>Type<select id="fType"><option value="">All types</option></select></label>
+    <label>Budget<select id="fMax"></select></label>
+    <button class="btn n" type="submit">Search</button>
+  </form>
+</div>
+
+<style>
+.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(15,29,54,.5)}
+.pc .img{height:190px;position:relative;display:grid;place-items:end center;overflow:hidden}
+.pc .img .tag{position:absolute;left:14px;top:14px;background:var(--navy);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
+.heart{position:absolute;right:12px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer}
+.heart[aria-pressed=true] svg{fill:#e11d48;stroke:#e11d48}
+.pc .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc .price{font-size:22px;font-weight:700;color:var(--navy)}.pc .price small{font-size:14px;color:var(--mute);font-weight:500}
+.pc h3{font-size:17px;font-weight:600}.pc .loc{color:var(--mute);font-size:14px}
+.specs{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);padding-top:10px;margin-top:auto;border-top:1px solid var(--line)}
+.specs b{color:var(--ink)}
+.pc .more{min-height:44px;margin-top:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:600 14px Sora,sans-serif;color:var(--navy);cursor:pointer}
+.pc .more:hover{background:var(--navy);color:#fff}
+.empty{padding:40px 0;color:var(--mute)}
+@media(max-width:980px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="listings"><div class="wrap">
+  <div class="lhead"><div><p class="eyebrow" id="resCount"></p><h2 style="margin-top:8px" id="resTitle">Properties for sale</h2></div><p style="color:var(--mute);font-size:13px">Listings and prices are sample content.</p></div>
+  <div class="lgrid" id="list"></div>
+</div></section>
+
+<style>
+#calc{background:var(--navy);color:#fff}
+#calc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+#calc p.l{color:#c9d2e3;margin-top:14px;max-width:440px}
+.cbox{background:var(--navy2);border:1px solid #2b3d63;border-radius:24px;padding:26px;display:grid;gap:18px}
+.cbox label{display:grid;gap:8px;font-size:14px;color:#c9d2e3}
+.cbox .v{display:flex;justify-content:space-between}.cbox .v b{color:#fff}
+.cbox input[type=range]{width:100%;accent-color:var(--gold);min-height:28px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.res div{background:#0f1d36;border-radius:16px;padding:16px}.res span{font-size:13px;color:#9fb0cf}.res b{display:block;font-size:24px;color:var(--gold2);margin-top:4px}
+@media(max-width:860px){#calc .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="calc"><div class="wrap">
+  <div><p class="eyebrow">Installment calculator</p><h2 style="margin-top:10px">See your monthly plan</h2><p class="l">Many of our projects offer easy installments. Move the sliders to see a rough monthly amount before you visit.</p></div>
+  <div class="cbox">
+    <label><span class="v">Property price<b id="cPriceT"></b></span><input type="range" id="cPrice" min="5000000" max="100000000" step="500000" value="25000000"></label>
+    <label><span class="v">Down payment<b id="cDownT"></b></span><input type="range" id="cDown" min="10" max="60" step="5" value="25"></label>
+    <label><span class="v">Plan length<b id="cYearsT"></b></span><input type="range" id="cYears" min="1" max="5" step="1" value="3"></label>
+    <div class="res"><div><span>Pay now</span><b id="cNow"></b></div><div><span>Every month</span><b id="cMonth"></b></div></div>
+    <p style="font-size:12px;color:#9fb0cf">Rough estimate with no markup. Each project's real plan may differ.</p>
+  </div>
+</div></section>
+
+<style>
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.wy{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}.wy b{display:block;font-size:30px;color:var(--navy);letter-spacing:-.03em}.wy span{color:var(--mute);font-size:14px}
+#contact{background:var(--card);border-top:1px solid var(--line)}
+#contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+footer{padding:26px 0;color:var(--mute);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="why"><div class="wrap">
+  <p class="eyebrow">Why Skyline</p><h2 style="margin-top:8px">Property, without the stress</h2>
+  <div class="why"><div class="wy"><b>Verified</b><span>Every file and title checked before listing</span></div><div class="wy"><b>Site visits</b><span>We take you to see it, free of charge</span></div><div class="wy"><b>Fair price</b><span>Advice based on recent sales nearby</span></div><div class="wy"><b>Paperwork</b><span>Transfer and documents handled for you</span></div></div>
+</div></section>
+<section id="contact"><div class="wrap">
+  <div><h2>Looking for something specific?</h2><p style="color:var(--mute);margin-top:10px">Tell us your budget and area. We'll send matching options on WhatsApp.</p></div>
+  <a class="btn n" id="waGeneral" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a>
+</div></section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Skyline Estates. All listings are sample content.</span><span>Website by <a href="../../">SolvNext</a></span></div></footer>
+
+<style>
+dialog{border:0;padding:0;border-radius:26px;width:min(760px,calc(100% - 24px));max-height:calc(100% - 40px);overflow:auto;box-shadow:0 40px 100px -30px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(15,29,54,.6)}
+.dimg{height:240px;display:grid;place-items:end center;position:relative}
+.dx{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer}
+.db{padding:24px;display:grid;gap:14px}
+.db .price{font-size:28px;font-weight:700;color:var(--navy)}
+.feat{display:flex;flex-wrap:wrap;gap:8px}.feat span{background:var(--bg);border-radius:99px;padding:6px 12px;font-size:13px}
+.db .acts{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<dialog id="dlg" aria-label="Property details"><div id="dlgBody"></div></dialog>
+
+<script>
+{
+  const WHATSAPP = '923154280937'; // demo: enquiries go to SolvNext
+  const $ = id => document.getElementById(id);
+  const trim = v => v.includes('.') ? v.replace(/0+$/, '').replace(/\.$/, '') : v;
+  const fmt = n => n >= 1e7 ? trim((n / 1e7).toFixed(2)) + ' Crore' : n >= 1e5 ? trim((n / 1e5).toFixed(1)) + ' Lakh' : n.toLocaleString('en-PK');
+  const ART = {
+    House: (a, b) => `<svg viewBox="0 0 320 170" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="0" y="150" width="320" height="20" fill="#8fbf6a"/><rect x="70" y="70" width="180" height="82" fill="${a}"/><path d="M58 74 160 18l102 56Z" fill="${b}"/><rect x="146" y="104" width="28" height="48" fill="#5b3a1f"/><g fill="#fff6d6"><rect x="88" y="90" width="38" height="28" rx="3"/><rect x="194" y="90" width="38" height="28" rx="3"/></g><circle cx="40" cy="120" r="26" fill="#5e9e48"/><rect x="37" y="130" width="6" height="22" fill="#5b3a1f"/></svg>`,
+    Apartment: (a, b) => `<svg viewBox="0 0 320 170" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="0" y="155" width="320" height="15" fill="#c9c3b6"/><rect x="96" y="14" width="128" height="142" fill="${a}"/><rect x="96" y="14" width="128" height="10" fill="${b}"/><g fill="#fff6d6">${Array.from({ length: 12 }, (_, i) => `<rect x="${110 + (i % 3) * 38}" y="${34 + Math.floor(i / 3) * 30}" width="24" height="18" rx="2" opacity="${i % 4 ? 1 : .55}"/>`).join('')}</g><rect x="40" y="80" width="50" height="76" fill="${b}" opacity=".55"/><rect x="232" y="64" width="54" height="92" fill="${b}" opacity=".55"/></svg>`,
+    Plot: (a, b) => `<svg viewBox="0 0 320 170" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M20 160 90 80h170l40 80Z" fill="#b9d58f"/><path d="M90 80h170l40 80H20Z" fill="none" stroke="${b}" stroke-width="4" stroke-dasharray="10 8"/><rect x="150" y="40" width="6" height="70" fill="#5b3a1f"/><path d="M156 42h46l-10 12 10 12h-46Z" fill="${a}"/></svg>`,
+    Commercial: (a, b) => `<svg viewBox="0 0 320 170" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="0" y="155" width="320" height="15" fill="#c9c3b6"/><rect x="60" y="40" width="200" height="116" fill="${a}"/><rect x="60" y="40" width="200" height="22" fill="${b}"/><g fill="#d8ecff"><rect x="74" y="74" width="80" height="36"/><rect x="166" y="74" width="80" height="36"/><rect x="74" y="118" width="172" height="38"/></g><path d="M74 118h172" stroke="${b}" stroke-width="3"/></svg>`
+  };
+  const BG = ['#e9f0fb', '#f7ecd9', '#e6f2e6', '#f3e8ee'];
+  const L = [
+    { id: 'p1', mode: 'Buy', type: 'House', area: 'DHA Phase 6', title: '1 Kanal modern house', price: 120000000, beds: 5, baths: 6, size: '1 Kanal', tag: 'New', a: '#e7dcc8', b: '#0f1d36', feats: ['Basement', 'Solar ready', 'Servant quarter', 'Near park'] },
+    { id: 'p2', mode: 'Buy', type: 'House', area: 'Bahria Town', title: '10 Marla family house', price: 42500000, beds: 4, baths: 5, size: '10 Marla', a: '#f3efe7', b: '#8b5a2b', feats: ['Corner', 'Gated community', 'Near mosque'] },
+    { id: 'p3', mode: 'Buy', type: 'Apartment', area: 'Gulberg', title: '2-bed luxury apartment', price: 32000000, beds: 2, baths: 2, size: '1,250 sq ft', tag: 'Hot', a: '#21365e', b: '#c79b3b', feats: ['Lift', 'Backup power', 'Gym', 'Parking'] },
+    { id: 'p4', mode: 'Buy', type: 'Plot', area: 'DHA Phase 9', title: '1 Kanal residential plot', price: 38000000, beds: 0, baths: 0, size: '1 Kanal', tag: 'Installments', a: '#c79b3b', b: '#0f1d36', feats: ['Possession', 'Main boulevard', 'Installment plan'] },
+    { id: 'p5', mode: 'Buy', type: 'Commercial', area: 'Johar Town', title: 'Ground floor shop', price: 18500000, beds: 0, baths: 1, size: '450 sq ft', a: '#e7dcc8', b: '#a3391f', feats: ['Main road', 'Rented out', 'Good returns'] },
+    { id: 'p6', mode: 'Buy', type: 'Plot', area: 'Bahria Town', title: '5 Marla plot on easy plan', price: 9500000, beds: 0, baths: 0, size: '5 Marla', tag: 'Installments', a: '#2f7d4a', b: '#0f1d36', feats: ['3-year plan', 'Near school', 'Developed block'] },
+    { id: 'r1', mode: 'Rent', type: 'House', area: 'DHA Phase 5', title: '1 Kanal upper portion', price: 180000, beds: 3, baths: 3, size: '1 Kanal', a: '#f3efe7', b: '#0f1d36', feats: ['Separate gate', 'Gas & electricity', 'Family only'] },
+    { id: 'r2', mode: 'Rent', type: 'Apartment', area: 'Gulberg', title: 'Furnished 1-bed apartment', price: 95000, beds: 1, baths: 1, size: '750 sq ft', tag: 'Furnished', a: '#21365e', b: '#e6c070', feats: ['Fully furnished', 'Security', 'Lift'] },
+    { id: 'r3', mode: 'Rent', type: 'House', area: 'Johar Town', title: '7 Marla full house', price: 120000, beds: 4, baths: 4, size: '7 Marla', a: '#e7dcc8', b: '#8b5a2b', feats: ['Near market', 'Car porch', 'Lawn'] },
+    { id: 'r4', mode: 'Rent', type: 'Commercial', area: 'Gulberg', title: 'Office floor on MM Alam Road', price: 450000, beds: 0, baths: 2, size: '2,400 sq ft', a: '#d8ecff', b: '#0f1d36', feats: ['Open plan', 'Generator', 'Parking'] }
+  ];
+  const BUDGET = { Buy: [['', 'Any budget'], [1e7, 'Up to 1 Crore'], [3e7, 'Up to 3 Crore'], [5e7, 'Up to 5 Crore'], [15e7, 'Up to 15 Crore']], Rent: [['', 'Any budget'], [1e5, 'Up to 1 Lakh / month'], [2e5, 'Up to 2 Lakh / month'], [5e5, 'Up to 5 Lakh / month']] };
+  let mode = 'Buy', fav = []; try { fav = JSON.parse(localStorage.getItem('skyline-fav') || '[]') || []; } catch (e) {}
+  let favOnly = false;
+  const saveFav = () => { try { localStorage.setItem('skyline-fav', JSON.stringify(fav)); } catch (e) {} };
+  $('fArea').innerHTML += [...new Set(L.map(x => x.area))].sort().map(a => `<option>${a}</option>`).join('');
+  $('fType').innerHTML += [...new Set(L.map(x => x.type))].map(a => `<option>${a}</option>`).join('');
+  const setBudget = () => { $('fMax').innerHTML = BUDGET[mode].map(([v, l]) => `<option value="${v}">${l}</option>`).join(''); };
+  const priceTxt = x => `Rs ${fmt(x.price)}` + (x.mode === 'Rent' ? ' <small>/ month</small>' : '');
+  const specs = x => (x.beds ? `<span><b>${x.beds}</b> beds</span><span><b>${x.baths}</b> baths</span>` : x.baths ? `<span><b>${x.baths}</b> wash</span>` : '') + `<span><b>${x.size}</b></span><span>${x.type}</span>`;
+  const render = () => {
+    const area = $('fArea').value, type = $('fType').value, max = +$('fMax').value || Infinity;
+    const list = L.filter(x => favOnly ? fav.includes(x.id) : x.mode === mode && (!area || x.area === area) && (!type || x.type === type) && x.price <= max);
+    $('resTitle').textContent = favOnly ? 'Your saved properties' : mode === 'Buy' ? 'Properties for sale' : 'Properties for rent';
+    $('resCount').textContent = list.length + (list.length === 1 ? ' property found' : ' properties found');
+    $('list').innerHTML = list.length ? list.map((x, i) => `<article class="pc"><div class="img" style="background:${BG[i % 4]}">${ART[x.type](x.a, x.b)}${x.tag ? `<span class="tag">${x.tag}</span>` : ''}<button class="heart" type="button" data-fav="${x.id}" aria-pressed="${fav.includes(x.id)}" aria-label="Save property"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f1d36" stroke-width="2"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11Z"/></svg></button></div><div class="b"><div class="price">${priceTxt(x)}</div><h3>${x.title}</h3><span class="loc">${x.area}, Lahore</span><div class="specs">${specs(x)}</div><button class="more" type="button" data-open="${x.id}">View details</button></div></article>`).join('') : `<p class="empty">${favOnly ? 'No saved properties yet. Tap the heart on any listing.' : 'No properties match these filters. Try a different area or budget.'}</p>`;
+    $('favCount').textContent = fav.length; $('favBtn').setAttribute('aria-pressed', favOnly);
+  };
+  const wa = msg => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+  const open = id => {
+    const x = L.find(p => p.id === id), i = L.indexOf(x);
+    $('dlgBody').innerHTML = `<div class="dimg" style="background:${BG[i % 4]}">${ART[x.type](x.a, x.b)}<button class="dx" type="button" data-close aria-label="Close">×</button></div><div class="db"><div class="price">${priceTxt(x)}</div><h3 style="font-size:24px">${x.title}</h3><span style="color:var(--mute)">${x.area}, Lahore · ${x.mode === 'Buy' ? 'For sale' : 'For rent'}</span><div class="specs" style="border:0;padding:0">${specs(x)}</div><div class="feat">${x.feats.map(f => `<span>${f}</span>`).join('')}</div><div class="acts"><a class="btn n" target="_blank" rel="noopener" href="${wa(`Hi Skyline Estates, I'm interested in: ${x.title}, ${x.area} (Rs ${fmt(x.price)}${x.mode === 'Rent' ? ' / month' : ''}). Please share more details.`)}">Enquire on WhatsApp</a><a class="btn" target="_blank" rel="noopener" href="${wa(`Hi Skyline Estates, I'd like to book a site visit for: ${x.title}, ${x.area}. My preferred day/time: `)}">Book a site visit</a></div></div>`;
+    $('dlg').showModal();
+  };
+  document.addEventListener('click', e => {
+    const m = e.target.closest('[data-mode]'), f = e.target.closest('[data-fav]'), o = e.target.closest('[data-open]'), c = e.target.closest('[data-close]');
+    if (m) { mode = m.dataset.mode; favOnly = false; document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b === m)); setBudget(); render(); }
+    if (f) { const k = f.dataset.fav; fav = fav.includes(k) ? fav.filter(x => x !== k) : [...fav, k]; saveFav(); render(); }
+    if (o) open(o.dataset.open);
+    if (c) $('dlg').close();
+  });
+  $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+  $('favBtn').addEventListener('click', () => { favOnly = !favOnly; render(); document.getElementById('listings').scrollIntoView({ behavior: 'smooth' }); });
+  ['fArea', 'fType', 'fMax'].forEach(id => $(id).addEventListener('change', () => { favOnly = false; render(); }));
+  $('finder').addEventListener('submit', e => { e.preventDefault(); favOnly = false; render(); document.getElementById('listings').scrollIntoView({ behavior: 'smooth' }); });
+
+  // Installment calculator
+  const calc = () => {
+    const p = +$('cPrice').value, d = +$('cDown').value, y = +$('cYears').value, now = p * d / 100, mon = (p - now) / (y * 12);
+    $('cPriceT').textContent = 'Rs ' + fmt(p); $('cDownT').textContent = d + '%'; $('cYearsT').textContent = y + (y > 1 ? ' years' : ' year');
+    $('cNow').textContent = 'Rs ' + fmt(Math.round(now)); $('cMonth').textContent = 'Rs ' + Math.round(mon).toLocaleString('en-PK');
+  };
+  ['cPrice', 'cDown', 'cYears'].forEach(id => $(id).addEventListener('input', calc));
+
+  // City skyline with twinkling windows
+  let s = 3; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  let out = '', x = 0;
+  while (x < 1440) { const w = 50 + r() * 70, h = 60 + r() * 170, y = 260 - h; out += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${r() < .5 ? '#172a4d' : '#1c3260'}"/>`; for (let wy = y + 14; wy < 240; wy += 22) for (let wx = x + 10; wx < x + w - 14; wx += 18) if (r() < .45) out += `<rect class="w" x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="8" height="10" fill="#e6c070" opacity=".85" style="animation-delay:${(-r() * 4).toFixed(1)}s"/>`; x += w + 4; }
+  $('sky').innerHTML = out + '<rect x="0" y="250" width="1440" height="10" fill="#f7f4ee"/>';
+
+  $('waGeneral').href = wa("Hi Skyline Estates, I'm looking for a property. My budget is ___ and preferred area is ___.");
+  $('yr').textContent = new Date().getFullYear();
+  setBudget(); render(); calc();
+}
+</script>
+</body>
+</html>
