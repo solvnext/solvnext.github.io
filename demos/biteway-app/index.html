@@ -260,6 +260,25 @@ footer a{color:var(--o);font-weight:700}
   main{padding-top:16px}
 }
 @media(max-width:420px){.logo span{display:none}.loc{max-width:none;flex:1}}
+
+/* motion */
+@keyframes mIn{from{opacity:0;transform:translateY(22px)}}
+@keyframes mPop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+@keyframes mBump{35%{transform:scale(1.45)}70%{transform:scale(.9)}}
+@keyframes heart{0%{transform:scale(1)}30%{transform:scale(1.45)}60%{transform:scale(.85)}100%{transform:scale(1)}}
+.m-li{animation:mIn .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*50ms)}
+.m-bump{animation:mBump .5s cubic-bezier(.3,1.6,.5,1)}
+.fav.pop svg{animation:heart .45s cubic-bezier(.3,1.6,.5,1)}
+dialog[open]{animation:mPop .35s cubic-bezier(.2,.7,.2,1)}
+.btn:active,.cartbtn:active,.cat:active,.fchip:active,.item:active{scale:.97}
+.rcard .cover svg.big{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.rcard:hover .cover svg.big{transform:scale(1.12) rotate(-6deg)}
+.item .thumb svg{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.item:hover .thumb svg{transform:scale(1.12) rotate(-6deg)}
+.promo svg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.promo:hover svg{transform:rotate(0) scale(1.08)}
+.mdot{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--o);z-index:98;pointer-events:none;box-shadow:0 4px 12px rgba(255,90,31,.5)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -428,6 +447,20 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const allAddr = () => ADDRS.concat(S.extraAddr);
 const curAddr = () => allAddr()[S.addr] || ADDRS[0];
 
+
+const NOMO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stagger(root, sel) { if (NOMO) return; let i = 0; $$(sel, root).forEach(el => { el.classList.remove('m-li'); void el.offsetWidth; el.style.setProperty('--i', Math.min(i++, 14)); el.classList.add('m-li'); }); }
+function bump(el) { if (!el || NOMO) return; el.classList.remove('m-bump'); void el.offsetWidth; el.classList.add('m-bump'); }
+let lastPt = null;
+document.addEventListener('pointerdown', e => { lastPt = { x: e.clientX, y: e.clientY, t: performance.now() }; }, true);
+function flyToCart() {
+  if (NOMO || !lastPt || performance.now() - lastPt.t > 1500) return;
+  const target = [$('#cCount'), $('#bCount'), $('#vbar')].find(el => el && el.offsetParent !== null && el.getBoundingClientRect().width);
+  if (!target) return;
+  const r = target.getBoundingClientRect(), tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+  const d = document.createElement('div'); d.className = 'mdot'; document.body.appendChild(d);
+  d.animate([{ transform: `translate(${lastPt.x}px,${lastPt.y}px)` }, { transform: `translate(${(lastPt.x + tx) / 2}px,${Math.min(lastPt.y, ty) - 100}px) scale(1.2)`, offset: .5 }, { transform: `translate(${tx}px,${ty}px) scale(.4)`, opacity: .5 }], { duration: 650, easing: 'cubic-bezier(.45,0,.3,1)' }).onfinish = () => d.remove();
+}
 const toastEl = $('#toast'); let tt;
 function toast(m) { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 2200); }
 
@@ -449,7 +482,7 @@ function qtyOf(id) { return S.cart ? S.cart.items.filter(l => l.id === id).reduc
 
 function syncBadges() {
   const n = S.cart ? S.cart.items.reduce((a, l) => a + l.q, 0) : 0;
-  $('#cCount').textContent = n;
+  if ($('#cCount').textContent !== String(n)) { $('#cCount').textContent = n; bump($('#cCount')); bump($('#bCount')); }
   const b = $('#bCount'); b.textContent = n; b.hidden = !n;
   $('#locTxt').textContent = curAddr().k + ' · ' + curAddr().a.split(',').slice(-2, -1)[0].trim();
 }
@@ -540,6 +573,7 @@ function drawList() {
   const hits = dishHits();
   $('#dishSec').innerHTML = hits.length ? `<div class="sec-h"><h2>Dishes matching “${esc(homeState.q.trim())}”</h2></div><div class="dishes">${hits.map(m => itemRow(m, true)).join('')}</div>` : '';
   $('#dishSec').style.display = hits.length ? '' : 'none';
+  stagger($('#rlist'), '.rcard, .empty'); stagger($('#dishSec'), '.item');
   const cat = CATS.find(c => c[0] === homeState.cat);
   $('#listTitle').textContent = homeState.cat === 'all' ? `Restaurants near you (${list.length})` : `${cat[1]} near you (${list.length})`;
 }
@@ -631,7 +665,7 @@ function addLine(r, line) {
     if (!S.cart || S.cart.rid !== r.id) S.cart = { rid: r.id, items: [] };
     const same = S.cart.items.find(l => l.id === line.id && l.x === line.x && l.u === line.u);
     if (same) same.q += line.q; else S.cart.items.push(line);
-    save(); refreshCartUI(); toast(`${ITEM[line.id].n} added`);
+    save(); flyToCart(); refreshCartUI(); toast(`${ITEM[line.id].n} added`);
   };
   if (S.cart && S.cart.items.length && S.cart.rid !== r.id) {
     setTimeout(() => confirmBox('Start a new cart?', `Your cart has items from ${RM[S.cart.rid].n}. Adding this will clear them.`, 'Start new cart', doAdd), 50);
@@ -806,7 +840,7 @@ function viewFavs() {
 /* ---------- global events ---------- */
 document.addEventListener('click', e => {
   const fav = e.target.closest('[data-fav]');
-  if (fav) { e.preventDefault(); e.stopPropagation(); const id = fav.dataset.fav; const i = S.favs.indexOf(id); if (i > -1) S.favs.splice(i, 1); else S.favs.push(id); save(); fav.classList.toggle('on', i < 0); toast(i < 0 ? 'Saved to favourites' : 'Removed from favourites'); if (route().p === 'favs') viewFavs(); return; }
+  if (fav) { e.preventDefault(); e.stopPropagation(); const id = fav.dataset.fav; const i = S.favs.indexOf(id); if (i > -1) S.favs.splice(i, 1); else S.favs.push(id); save(); fav.classList.toggle('on', i < 0); fav.classList.remove('pop'); void fav.offsetWidth; fav.classList.add('pop'); toast(i < 0 ? 'Saved to favourites' : 'Removed from favourites'); if (route().p === 'favs') viewFavs(); return; }
   const it = e.target.closest('[data-item]'); if (it) { openItem(it.dataset.item); return; }
   const qb = e.target.closest('[data-q]');
   if (qb && S.cart) { const l = S.cart.items[+qb.dataset.q]; if (!l) return; l.q += +qb.dataset.d; if (l.q <= 0) S.cart.items.splice(+qb.dataset.q, 1); if (!S.cart.items.length) S.cart = null; save(); refreshCartUI(); }
@@ -832,6 +866,7 @@ function render() {
   else viewHome(p === 'search');
   syncBadges();
   window.scrollTo(0, 0);
+  stagger(app, ':scope > .back, :scope > h1, .page > *, .hero, .hero h1, .hero p, .hero .search, .plate .disc, .cat, .promo, .sec-h, .filters, .rhero, .rinfo .stat, .msec .item, aside.cart, .map, .tlay > div > .box, .orow, .grid > .rcard');
 }
 window.addEventListener('hashchange', render);
 render();

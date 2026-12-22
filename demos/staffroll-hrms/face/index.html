@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>StaffRoll face scan attendance demo by SolvNext</title>
+<meta name="description" content="Face scan attendance for a branch tablet or phone. Every scan goes straight into the StaffRoll register.">
+<meta name="theme-color" content="#5b1b28">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cover:#5b1b28;--cover2:#74293a;--accent:#8c2a3e;--ink:#221a1c;--mut:#655c5e;--ground:#edf0ea;--rule:#d9dfd5;--margin:#d8717d;--ok:#1c6e46;--late:#8d4e00}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--cover);color:#fff;font-size:16px;line-height:1.45;min-height:100vh;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:6px}
+.demo{background:var(--ink);font-size:13.5px;text-align:center;padding:8px 14px}.demo a{font-weight:600;color:#fff}
+header{display:flex;align-items:center;gap:10px 22px;padding:14px 24px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-right:auto}
+.brand span{font-weight:500;font-size:15px;color:#e7cbd0;letter-spacing:0;margin-left:10px}
+.top{min-height:44px;display:inline-flex;align-items:center;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:24px;padding:6px 24px 32px;max-width:1260px;margin:0 auto;align-items:start}
+.cam{position:relative;background:#2d0d14;border-radius:14px;overflow:hidden;aspect-ratio:4/3.4}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.oval{position:absolute;left:50%;top:45%;width:min(44%,300px);aspect-ratio:3/4;transform:translate(-50%,-50%);border-radius:50%;border:5px solid rgba(255,255,255,.75);transition:border-color .2s;pointer-events:none}
+.oval.go{border-color:#ffd27a}.oval.ok{border-color:#63d694}.oval.no{border-color:#ff9aa2}
+.say{position:absolute;left:0;right:0;bottom:0;background:rgba(34,20,24,.88);padding:18px 22px;min-height:104px}
+.say b{display:block;font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.say span{display:block;color:#f0dfe2;margin-top:3px}
+.say.ok{background:var(--ok)}.say.late{background:var(--late)}
+.arrow{position:absolute;top:45%;transform:translateY(-50%);font-size:0;display:none}
+.arrow svg{width:64px;height:64px}
+.arrow.l{left:5%;display:block}.arrow.r{right:5%;display:block}
+.start{position:absolute;inset:0;background:#2d0d14;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:32px;gap:14px;overflow:auto}
+.start h1{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1;max-width:13em}
+.start p{max-width:34em;color:#f0dfe2}
+.btn{min-height:50px;padding:0 22px;border-radius:8px;font-weight:700;background:var(--accent);color:#fff}
+.btn.w{background:#fff;color:var(--cover)}.btn.o{background:#fff;color:var(--ink);border:1px solid #b9c1b4}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.sheet{background:#fff;color:var(--ink);border-radius:8px;padding:20px 22px}
+.sheet :focus-visible{outline-color:#2b579c}
+.sheet+.sheet{margin-top:18px}
+h2{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.time{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.mut{color:var(--mut)}
+.row{display:flex;gap:14px;align-items:center;min-height:52px;border-top:1px solid var(--rule)}
+.row time{width:76px;color:var(--mut);border-right:2px solid var(--margin);align-self:stretch;display:flex;align-items:center;flex-shrink:0}
+.row b{font-weight:600;flex:1}
+.row button{min-height:44px;font-weight:700;color:var(--accent)}
+label.f{display:grid;gap:6px;font-weight:600;margin-top:14px}
+select{min-height:48px;border:1px solid #b9c1b4;border-radius:8px;background:#fff;padding:0 10px;width:100%}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:14px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ok);flex-shrink:0;margin-top:1px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding:0 14px 28px;gap:16px}header{padding:10px 16px}.brand span{display:none}.cam{aspect-ratio:3/4;max-height:72vh;width:100%}.start{padding:24px}.start h1{font-size:28px}.say b{font-size:23px}.oval{width:58%}.time{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Demo software by SolvNext. Sample staff, real face matching. <a href="../../../#software">Get this for your branches</a></div>
+<header><div class="brand">StaffRoll<span>Face scan</span></div><a class="top" href="../#register" target="_blank" rel="noopener">See it in the register</a></header>
+<main>
+  <section class="cam" aria-label="Camera">
+    <video id="v" playsinline muted></video>
+    <div class="oval" id="oval"></div>
+    <div class="arrow" id="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd27a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div>
+    <div class="say" id="say" role="status" aria-live="polite" hidden><b></b><span></span></div>
+    <div class="start" id="start"><h1>Attendance with one look</h1><p id="smsg">Register your face as one of the sample staff, then scan to check in. Your camera picture stays on this device and no photo is saved.</p><button class="btn w" id="go">Turn on camera</button></div>
+  </section>
+  <div>
+    <section class="sheet" id="scanBox">
+      <div class="time" id="clock"></div><p class="mut" id="dt"></p>
+      <button class="btn" id="toReg" style="margin-top:16px" disabled>Register a face</button>
+    </section>
+    <section class="sheet" id="regBox" hidden>
+      <h2>Register a face</h2>
+      <label class="f">Staff member<select id="who"></select></label>
+      <label class="chk"><input type="checkbox" id="agree"><span>This person agrees to use their face for attendance. Only face measurements are kept, and they can be deleted here at any time.</span></label>
+      <div class="acts"><button class="btn" id="take" disabled>Register now</button><button class="btn o" id="back">Back to scanning</button></div>
+    </section>
+    <section class="sheet"><h2>Scanned today</h2><div id="log" style="margin-top:10px"></div></section>
+    <section class="sheet"><h2>Registered faces</h2><div id="faces" style="margin-top:10px"></div></section>
+  </div>
+</main>
+<script src="../data.js"></script>
+<script src="face-api.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const MATCH = .5, MARGIN = .04, SAME = .6, FRONT = .16, TURN = .24, SAMPLES = 5;
+// shortcut: a head turn stops a printed photo, not a video or mask. Add a depth camera or a trained liveness model before high-risk use.
+const v = $('#v'), clock = () => { if (key(new Date()) !== TODAY) location.reload(); $('#clock').textContent = hm(nowMin()); };
+$('#dt').textContent = fmt(TODAY, { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + COMPANY;
+clock(); setInterval(clock, 5000);
+
+let F = faces(), mode = 'scan', cand = null, hold = 0, take = null;
+const saveFaces = () => { try { localStorage.setItem('staffroll-faces', JSON.stringify(F)); return true; } catch (e) { return false; } };
+const say = (b, s = '', cls = '', oval = '') => { const e = $('#say'); e.className = 'say ' + cls; if (e.children[0].textContent !== b) e.children[0].textContent = b; if (e.children[1].textContent !== s) e.children[1].textContent = s; $('#oval').className = 'oval ' + oval; };
+const arrow = d => { $('#arrow').className = 'arrow ' + (d || ''); $('#arrow svg').style.transform = d === 'r' ? 'scaleX(-1)' : ''; };
+const dist = (a, b) => { let n = 0; for (let i = 0; i < a.length; i++) n += (a[i] - b[i]) ** 2; return Math.sqrt(n); };
+
+/* closest registered person, or null when nobody is close enough or two people are too alike */
+function match(d, all = F) {
+  const r = Object.entries(all).map(([id, L]) => [+id, Math.min(...L.map(x => dist(x, d)))]).sort((a, b) => a[1] - b[1]);
+  return r[0] && r[0][1] < MATCH && (!r[1] || r[1][1] - r[0][1] > MARGIN) ? r[0][0] : null;
+}
+/* -1 to 1: 0 faces the camera, above 0 is the person's own left */
+const yaw = p => { const a = p[30].x - p[0].x, b = p[16].x - p[30].x; return (a - b) / (a + b); };
+
+function draw() {
+  F = faces();
+  const L = Object.entries(D.rec[TODAY] || {}).filter(([, r]) => r.via === 'face').sort((a, b) => (b[1].out ?? b[1].in) - (a[1].out ?? a[1].in));
+  $('#log').innerHTML = L.map(([id, r]) => `<div class="row"><time>${hm(r.out ?? r.in)}</time><b>${esc(emp(id).n)}</b><span class="mut">${r.out != null ? 'Checked out' : r.s === 'L' ? 'Late' : 'On time'}</span></div>`).join('') || '<p class="mut">Nobody yet. The first scan of the day checks in, the next one checks out.</p>';
+  $('#faces').innerHTML = Object.keys(F).filter(id => emp(id)).map(id => `<div class="row"><b>${esc(emp(id).n)}</b><button data-del="${id}" aria-label="Delete face of ${esc(emp(id).n)}">Delete</button></div>`).join('') || '<p class="mut">No faces registered on this device.</p>';
+}
+function setMode(m) {
+  mode = m; cand = take = null; arrow(); $('#scanBox').hidden = m !== 'scan'; $('#regBox').hidden = m === 'scan';
+  if (m === 'reg') { const c = $('#who').value || ME; $('#who').innerHTML = D.emps.map(e => `<option value="${e.id}"${e.id == c ? ' selected' : ''}>${esc(e.n)}, ${BR[e.br].n}</option>`).join(''); $('#agree').checked = false; $('#take').disabled = true; say('Look straight at the camera', 'Choose the staff member, then register.'); }
+}
+function scan(d, y) {
+  const id = match(d), now = Date.now();
+  if (cand?.turn) {
+    const e = emp(cand.id), right = cand.turn === 'r' ? -y : y;
+    if (now > cand.until) { cand = null; arrow(); return say('Please try again', 'Look straight, then follow the arrow.', '', 'no'); }
+    // the same face must stay in view while it turns
+    if (Math.min(...F[cand.id].map(x => dist(x, d))) > SAME) { cand = null; arrow(); return say('Stay in front of the camera', 'Only one person at a time.', '', 'no'); }
+    if (right < TURN) return say(`${e.n.split(' ')[0]}, turn your face`, 'Follow the arrow, slowly.', '', 'go');
+    const r = punch(cand.id, 'face'), n = e.n; cand = null; arrow(); hold = now + 4500; draw();
+    if (r.what === 'in') return r.s === 'L' ? say(`${n}, checked in`, `${hm(r.at)}. Marked late, ${BR[e.br].n} starts at ${hm(BR[e.br].start)}.`, 'late', 'ok') : say(`${n}, checked in`, `${hm(r.at)}. On time.`, 'ok', 'ok');
+    if (r.what === 'out') return say(`${n}, checked out`, `${hm(r.at)}. See you soon.`, 'ok', 'ok');
+    if (r.what === 'again') return say(`${n}, already marked`, `Last scan at ${hm(r.at)}. Scan again when you leave.`, '', 'ok');
+    return say(n, r.what === 'off' ? 'Today is a weekly holiday, so nothing was marked.' : 'You are on leave today. Ask HR to change it.');
+  }
+  if (id == null) { cand = null; return say(Object.keys(F).length ? 'Face not recognised' : 'No faces registered yet', Object.keys(F).length ? 'Look straight at the camera, or register your face.' : 'Press Register a face to begin.', '', Object.keys(F).length ? 'no' : ''); }
+  if (Math.abs(y) > FRONT) return say('Look straight at the camera');
+  if (cand?.id !== id) { cand = { id, n: 1 }; return say('Hold still'); }
+  if (++cand.n >= 3) { cand.turn = Math.random() < .5 ? 'l' : 'r'; cand.until = now + 10000; arrow(cand.turn); say(`${emp(id).n.split(' ')[0]}, turn your face`, 'Follow the arrow, slowly.', '', 'go'); }
+}
+function register(d, y) {
+  if (!take) return;
+  if (Math.abs(y) > FRONT) return say('Look straight at the camera', `${take.length} of ${SAMPLES} done`, '', 'go');
+  const id = +$('#who').value, other = match(d, Object.fromEntries(Object.entries(F).filter(([k]) => +k !== id)));
+  if (other) { take = null; $('#take').disabled = !$('#agree').checked; return say('This face is already registered', `It belongs to ${emp(other).n}. Delete that one first.`, '', 'no'); }
+  if (take.length && dist(take[0], d) > MATCH) { take = []; return say('Keep the same person in view', 'Starting again.', '', 'no'); }
+  take.push([...d].map(n => +n.toFixed(4))); say('Hold still', `${take.length} of ${SAMPLES} done`, '', 'go');
+  if (take.length < SAMPLES) return;
+  F[id] = take; const ok = saveFaces(); draw(); setMode('scan'); hold = Date.now() + 3500;
+  say(ok ? `${emp(id).n} is registered` : 'Could not save on this device', ok ? 'Now look at the camera to check in.' : 'Allow site data in the browser settings and try again.', ok ? 'ok' : '', ok ? 'ok' : 'no');
+}
+const opt = () => new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: .5 });
+async function loop() {
+  if (Date.now() > hold && v.readyState >= 2 && !document.hidden) {
+    try {
+      const all = (await faceapi.detectAllFaces(v, opt()).withFaceLandmarks().withFaceDescriptors()).sort((a, b) => b.detection.box.width - a.detection.box.width), w = i => all[i]?.detection.box.width || 0;
+      if (!all.length) { if (!cand?.turn || Date.now() > cand.until) { cand = null; arrow(); if (mode === 'scan' || take) say('Stand in front of the camera', 'Remove sunglasses or a mask.'); } }
+      else if (w(1) > w(0) * .65) { // people further back are ignored
+         cand = null; arrow(); say('One person at a time', 'Ask others to step back.', '', 'no'); }
+      else if (w(0) < v.videoWidth * .13) say('Come a little closer');
+      else (mode === 'scan' ? scan : register)(all[0].descriptor, yaw(all[0].landmarks.positions));
+    } catch (e) { console.error(e); say('Scanning stopped', 'Reload the page to start again.', '', 'no'); return; }
+  }
+  setTimeout(loop, 120);
+}
+async function start() {
+  const b = $('#go'), m = $('#smsg'); b.disabled = true; b.textContent = 'Starting';
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw { name: 'none' };
+    v.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 960 } } }); await v.play();
+    m.textContent = 'Loading face matching. The first time takes a few seconds.';
+    await Promise.all(['tinyFaceDetector', 'faceLandmark68Net', 'faceRecognitionNet'].map(n => faceapi.nets[n].loadFromUri('models')));
+    $('#start').hidden = true; $('#say').hidden = false; $('#toReg').disabled = false; setMode('scan'); say('Look straight at the camera'); loop();
+  } catch (e) {
+    v.srcObject?.getTracks().forEach(t => t.stop()); b.disabled = false; b.textContent = 'Try again';
+    m.textContent = { NotAllowedError: 'The camera is blocked. Allow it from the lock icon next to the web address, then try again.', NotFoundError: 'No camera was found on this device.', NotReadableError: 'Another app is using the camera. Close it and try again.', none: 'This page cannot use a camera here. Open it on solvnext.com in Chrome or Safari.' }[e.name] || 'Face matching could not load. Check the internet connection and try again.';
+  }
+}
+$('#go').onclick = start;
+$('#toReg').onclick = () => { hold = 0; setMode('reg'); };
+$('#back').onclick = () => setMode('scan');
+$('#agree').onchange = e => { $('#take').disabled = !e.target.checked; };
+$('#take').onclick = () => { if ($('#agree').checked) { take = []; $('#take').disabled = true; say('Look straight at the camera', `0 of ${SAMPLES} done`, '', 'go'); } };
+$('#faces').onclick = e => { const id = e.target.dataset.del; if (id) { delete F[id]; cand = null; arrow(); saveFaces(); draw(); say('Face deleted', `${emp(id).n} can be registered again.`); } };
+addEventListener('storage', e => { if (e.key === STORE && e.newValue) { D = JSON.parse(e.newValue); draw(); } });
+draw();
+</script>
+</body>
+</html>

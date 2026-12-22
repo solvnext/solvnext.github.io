@@ -230,6 +230,29 @@ dialog::backdrop{background:rgba(9,18,32,.5)}
   dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:92%}
   .hide-m{display:none}
 }
+
+/* motion */
+@keyframes mIn{from{opacity:0;transform:translateY(18px)}}
+@keyframes mPop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes flash{0%{background:var(--acc2)}100%{background:transparent}}
+@keyframes ok{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.m-li{animation:mIn .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*40ms)}
+.chart .bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*35ms + .15s)}
+.hbar .tr span{transform-origin:0 50%;animation:growX .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:.2s}
+.plan .meter span{transform-origin:0 50%;animation:growX 1.2s cubic-bezier(.2,.7,.2,1) backwards .3s}
+.ln.new{animation:flash 1.2s ease-out}
+.ln.new .amt{animation:mIn .35s cubic-bezier(.2,.7,.2,1)}
+dialog[open]{animation:mPop .3s cubic-bezier(.2,.7,.2,1)}
+.tile{transition:.15s,translate .25s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.tile:hover:not(:disabled),.card.kpi:hover{translate:0 -3px}}
+.card.kpi{transition:translate .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.card.kpi:hover{box-shadow:0 14px 30px -16px rgba(15,27,45,.25)}
+.btn:active,.tile:active:not(:disabled),.paym button:active,.nav:active{scale:.97}
+.okmark{width:54px;height:54px;border-radius:50%;background:var(--good);display:grid;place-items:center;margin:0 auto 12px;animation:ok .55s cubic-bezier(.3,1.6,.5,1) backwards .1s}
+.nav{transition:background .2s,color .2s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -412,6 +435,21 @@ const profitOf = s => s.lines.reduce((a, l) => a + (l.p - l.c) * l.q, 0) - s.dis
 const expSoon = p => p.exp && p.exp - Date.now() < 60 * DAY;
 const abCol = cat => { const i = T[BIZ].cats.indexOf(cat); return (AB_COL[i < 0 ? 0 : i % AB_COL.length]).split(':'); };
 
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stagger(root, sel, max = 14) { if (RM || !root) return; let i = 0; $$(sel, root).forEach(el => { el.classList.remove('m-li'); void el.offsetWidth; el.style.setProperty('--i', Math.min(i++, max)); el.classList.add('m-li'); }); }
+function countUps(root) {
+  if (RM) return;
+  $$('.kpi b', root).forEach(el => {
+    if (el.children.length) return;
+    const m = el.textContent.match(/^(\D*)([\d,]+)(.*)$/); if (!m) return;
+    const end = +m[2].replace(/,/g, ''); if (!end) return;
+    const t0 = performance.now();
+    const step = now => { const p = Math.min(1, (now - t0) / 900); el.textContent = m[1] + Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString('en-PK') + m[3]; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+let lastAdded = '';
 const toastEl = $('#toast'); let tt;
 function toast(m) { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 2300); }
 const tip = $('#tip');
@@ -432,7 +470,7 @@ function barChart(data, h = 220) {
   return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img">
     ${ticks.map(t => `<line class="gl" x1="${pl}" x2="${W - pr}" y1="${y(t)}" y2="${y(t)}"/><text x="${pl - 8}" y="${y(t) + 4}" text-anchor="end">${t >= 1000 ? (t / 1000).toLocaleString('en-PK') + 'k' : t}</text>`).join('')}
     ${data.map((d, i) => { const x = pl + i * bw + (bw - bar) / 2, bh = Math.max(d.v ? 2 : 0, ih - (y(d.v) - pt)); const r = Math.min(4, bar / 2, bh);
-      return `<g data-tip="${esc(d.tip)}"><rect class="hit" x="${pl + i * bw}" y="${pt}" width="${bw}" height="${ih}"/>${d.v ? `<path class="bar" d="M${x} ${pt + ih}V${pt + ih - bh + r}q0 -${r} ${r} -${r}h${bar - 2 * r}q${r} 0 ${r} ${r}V${pt + ih}z"/>` : ''}
+      return `<g data-tip="${esc(d.tip)}" style="--i:${i}"><rect class="hit" x="${pl + i * bw}" y="${pt}" width="${bw}" height="${ih}"/>${d.v ? `<path class="bar" d="M${x} ${pt + ih}V${pt + ih - bh + r}q0 -${r} ${r} -${r}h${bar - 2 * r}q${r} 0 ${r} ${r}V${pt + ih}z"/>` : ''}
       ${i % every === 0 ? `<text x="${pl + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle">${esc(d.l)}</text>` : ''}</g>`; }).join('')}
     <line x1="${pl}" x2="${W - pr}" y1="${pt + ih}" y2="${pt + ih}" stroke="#c9d1dc"/>
   </svg></div>`;
@@ -502,7 +540,7 @@ function vPos() {
   const q = $('#pq');
   q.addEventListener('input', () => { posQ = q.value; drawTiles(); });
   q.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const v = q.value.trim().toUpperCase(); const p = D.products.find(x => x.sku === v) || posList()[0]; if (p) { pickProduct(p.id); q.value = ''; posQ = ''; drawTiles(); } });
-  $('#pcats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; posCat = b.dataset.c; $$('#pcats button').forEach(x => x.classList.toggle('on', x === b)); drawTiles(); };
+  $('#pcats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; posCat = b.dataset.c; $$('#pcats button').forEach(x => x.classList.toggle('on', x === b)); drawTiles(); stagger($('#tiles'), '.tile'); };
   $('#mbill').onclick = () => $('#bill').scrollIntoView({ behavior: 'smooth' });
   if (matchMedia('(min-width:981px)').matches) q.focus();
 }
@@ -522,6 +560,7 @@ function addToCart(p, v) {
   const avail = p.vars ? p.vars.find(x => x.k === v).s : p.stock;
   const l = cart.lines.find(x => x.pid === p.id && x.v === v);
   if ((l ? l.q : 0) + 1 > avail) return toast('Not enough stock for ' + p.n);
+  lastAdded = p.id + '|' + v;
   if (l) l.q++; else cart.lines.push({ pid: p.id, n: p.n, v, q: 1, p: p.price, c: p.cost, cat: p.cat, rx: p.rx });
   drawBill(); if ($('#tiles')) drawTiles(); toast(p.n + (v ? ' (' + v + ')' : '') + ' added');
 }
@@ -536,7 +575,7 @@ function drawBill() {
   const canPay = k.items && (cart.pay !== 'udhaar' || cart.cust) && (cart.pay !== 'cash' || !cart.recv || recv >= k.total) && (!needRx || cart.rxok);
   $('#bill').innerHTML = `<div class="bill-h"><div class="row"><b style="font-size:15px">Bill #${D.no}</b><span class="tag t-plain t-info" style="margin-left:auto">${new Date().toLocaleDateString('en-PK', { day: 'numeric', month: 'short' })}</span></div>
       <div class="row"><select class="inp" id="bcust" aria-label="Customer"><option value="">Walk-in customer</option>${D.customers.map(c => `<option value="${c.id}"${cart.cust === c.id ? ' selected' : ''}>${esc(c.n)}${balOf(c) > 0 ? ' · owes ' + rs(balOf(c)) : ''}</option>`).join('')}</select><button class="btn sm sec" id="newCust" type="button">+ New</button></div></div>
-    <div class="lines">${cart.lines.length ? cart.lines.map((l, i) => `<div class="ln"><div><b>${esc(l.n)}${l.rx ? ' <span style="color:var(--bad);font-size:11px">Rx</span>' : ''}</b><small>${l.v ? esc(l.v) + ' · ' : ''}${rs(l.p)} each</small></div>
+    <div class="lines">${cart.lines.length ? cart.lines.map((l, i) => `<div class="ln${lastAdded === l.pid + '|' + l.v ? ' new' : ''}"><div><b>${esc(l.n)}${l.rx ? ' <span style="color:var(--bad);font-size:11px">Rx</span>' : ''}</b><small>${l.v ? esc(l.v) + ' · ' : ''}${rs(l.p)} each</small></div>
         <div class="stp"><button data-l="${i}" data-d="-1" aria-label="Less">−</button><span>${l.q}</span><button data-l="${i}" data-d="1" aria-label="More">+</button></div><div class="amt">${n0(l.p * l.q)}</div></div>`).join('')
       : '<div class="bempty">Tap a product or scan a barcode to start the bill.</div>'}</div>
     <div class="bill-f">
@@ -549,6 +588,7 @@ function drawBill() {
       ${needRx ? `<label class="chk"><input type="checkbox" id="rxok"${cart.rxok ? ' checked' : ''}> Prescription checked for Rx items</label>` : ''}
       <div style="display:flex;gap:8px"><button class="btn sec" id="clr" type="button"${cart.lines.length ? '' : ' disabled'}>Clear</button><button class="btn ok lg" id="done" type="button" style="flex:1"${canPay ? '' : ' disabled'}>Complete sale · ${rs(k.total)}</button></div>
     </div>`;
+  lastAdded = '';
   const mb = $('#mbill'); if (mb) { mb.style.display = k.items ? '' : 'none'; mb.innerHTML = `Bill · ${k.items} items <span>${rs(k.total)}</span>`; }
   $('#bcust').onchange = e => { cart.cust = e.target.value ? +e.target.value : null; drawBill(); };
   $('#newCust').onclick = () => custDialog(id => { cart.cust = id; drawBill(); });
@@ -606,7 +646,7 @@ function receipt(s, fresh) {
   const c = D.customers.find(x => x.id === s.cust);
   const msg = `${D.shop.name}\nBill #${s.no} · ${fdate(s.t)}\n` + s.lines.map(l => `${l.q} x ${l.n}${l.v ? ' (' + l.v + ')' : ''}: Rs ${n0(l.q * l.p)}`).join('\n') + `\nTotal: Rs ${n0(s.total)} (${payLabel(s.pay)})\n${D.shop.foot}`;
   const wa = 'https://wa.me/' + (c ? '92' + c.ph.replace(/\D/g, '').slice(1) : '') + '?text=' + encodeURIComponent(msg);
-  dialog(fresh ? 'Sale completed' : 'Bill #' + s.no, `<div class="db" style="background:var(--bg)">${receiptHTML(s)}</div>`,
+  dialog(fresh ? 'Sale completed' : 'Bill #' + s.no, `<div class="db" style="background:var(--bg)">${fresh ? '<div class="okmark"><svg width="28" height="28" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' : ''}${receiptHTML(s)}</div>`,
     `<a class="btn sec" href="${wa}" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn sec" id="prt">Print</button>${fresh ? '<button class="btn" id="nxt">New sale</button>' : '<button class="btn" data-close>Close</button>'}`);
   $('#prt').onclick = () => { $('#printArea').innerHTML = receiptHTML(s); window.print(); };
   const nx = $('#nxt'); if (nx) nx.onclick = () => { dlg.close(); const q = $('#pq'); if (q) q.focus(); };
@@ -766,7 +806,7 @@ function vReports() {
     <div class="grid g11" style="margin-top:16px">
       <div class="card"><h2>Top products</h2><div class="tblwrap"><table><thead><tr><th>Product</th><th class="r">Qty</th><th class="r">Sales</th><th class="r">Profit</th></tr></thead><tbody>${top.map(t => `<tr><td>${esc(t.n)}</td><td class="r num">${t.q}</td><td class="r num">${n0(t.s)}</td><td class="r num">${n0(t.pr)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">No sales</td></tr>'}</tbody></table></div></div>
       <div class="card"><h2>Bills <small>${ss.length} in period</small></h2><div class="tblwrap" style="max-height:420px;overflow:auto"><table><thead><tr><th>Bill</th><th>Time</th><th class="hide-m">Customer</th><th>Paid</th><th class="r">Total</th></tr></thead><tbody>${ss.slice().reverse().slice(0, 80).map(s => `<tr><td><button class="lnk" data-bill="${s.no}">#${s.no}</button></td><td style="white-space:nowrap">${fdt(s.t)}, ${ftm(s.t)}</td><td class="hide-m">${esc(custName(s.cust))}</td><td>${payLabel(s.pay)}</td><td class="r num">${n0(s.total)}</td></tr>`).join('')}</tbody></table></div></div></div>`;
-  $$('[data-r]').forEach(b => b.onclick = () => { rpR = +b.dataset.r; vReports(); });
+  $$('[data-r]').forEach(b => b.onclick = () => { rpR = +b.dataset.r; vReports(); stagger(view, '.card', 10); countUps(view); });
   $('#csv').onclick = () => {
     const rows = [['Bill', 'Date', 'Time', 'Customer', 'Payment', 'Items', 'Subtotal', 'Discount', 'Total', 'Profit']].concat(ss.map(s => [s.no, fdate(s.t), ftm(s.t), custName(s.cust), payLabel(s.pay), s.lines.map(l => l.q + ' x ' + l.n + (l.v ? ' (' + l.v + ')' : '')).join('; '), s.sub, s.disc, s.total, profitOf(s)]));
     const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -804,6 +844,7 @@ function show(v) {
   $('#title').textContent = TITLES[v];
   $$('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   ({ dash: vDash, pos: vPos, stock: vStock, khata: vKhata, reports: vReports, settings: vSettings }[v] || vDash)();
+  stagger(view, '.card, .tile, .tools, .chips, .bill, .tblwrap tbody tr, .cust', 18); countUps(view);
   try { history.replaceState(null, '', '#' + v); } catch (e) {}
   window.scrollTo(0, 0);
 }

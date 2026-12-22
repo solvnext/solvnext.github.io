@@ -1,0 +1,29 @@
+Photos in img/ are free stock photos (Pexels License and Unsplash License: commercial use allowed, credit not required).
+They are not photos of a real SolvNext client. For a real restaurant, replace them with its own photos.
+
+plate.webp                 https://www.pexels.com/photo/delicious-chicken-biryani-on-white-plate-39536491/
+fire.webp                  https://www.pexels.com/photo/street-chefs-cooking-karahi-in-karachi-night-scene-33617984/
+s-karahi, mutton           https://www.pexels.com/photo/28674566/
+s-tikka, angara            https://www.pexels.com/photo/chicken-tikka-on-a-silverware-6522616/
+s-kebab, kebab             https://www.pexels.com/photo/delicious-seekh-kebabs-on-silver-platter-38579058/
+s-kheer, kheer             https://www.pexels.com/photo/33430555/
+chai                       https://www.pexels.com/photo/glasses-with-hot-chocolate-drink-beside-golden-kettle-12865880/
+hall                       https://www.pexels.com/photo/elegant-wedding-hall-with-luxurious-decor-33914530/
+tikka                      https://www.pexels.com/photo/41087881/
+platter                    https://www.pexels.com/photo/delicious-pakistani-barbecue-platter-display-38762914/
+chicken                    https://www.pexels.com/photo/29685076/
+gulab                      https://www.pexels.com/photo/38579056/
+pulao                      https://www.pexels.com/photo/delicious-plate-of-biryani-with-sides-37309267/
+biryani                    https://www.pexels.com/photo/pasta-and-soup-18601877/
+fish                       https://www.pexels.com/photo/crispy-fried-fish-on-elegant-black-platter-35267272/
+pakora                     https://www.pexels.com/photo/assorted-indian-snacks-and-dessert-on-plate-40263097/
+room                       https://unsplash.com/photos/8l_RuuZrOyY
+butter                     https://unsplash.com/photos/sqcH2q7lkvo
+rogan                      https://unsplash.com/photos/ZSukCSw5VV4
+mbiryani                   https://unsplash.com/photos/0j4bisyPo3M
+jalebi                     https://unsplash.com/photos/NsFJOFvAt2I
+samosa                     https://unsplash.com/photos/8T9AVksyt7s
+naan                       https://unsplash.com/photos/WrE3ruckrwI
+garlic                     https://unsplash.com/photos/mAA2-Ti02Xs
+kulfi                      https://unsplash.com/photos/Tbs6VzWlhm8
+lassi                      https://unsplash.com/photos/KlVIYmGVRQ8

@@ -148,6 +148,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .rowt{display:flex;justify-content:space-between;color:var(--mute);font-size:15px}
 .tot{display:flex;justify-content:space-between;font-size:19px;font-weight:700}
 .note{font-size:14px;color:var(--mute)}
+/* SolvNext motion kit */
+.mprog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:9999;pointer-events:none}
+@keyframes mIn{from{opacity:0;transform:translateY(24px)}}
+@keyframes mPop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes mBump{0%{transform:scale(1)}35%{transform:scale(1.45)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+.m-in{animation:mIn .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+.mo .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.mo .rv.in{opacity:1;transform:none}
+.mo [data-mwait]>*{opacity:0}
+.m-li{animation:mIn .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*55ms)}
+.m-bump{animation:mBump .5s cubic-bezier(.3,1.6,.5,1)}
+.mlift{transition:translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+@media(hover:hover){.mlift:hover{translate:0 -5px;box-shadow:0 18px 40px -18px rgba(0,0,0,.28)}}
+.mo .btn:active,.mo .cartbtn:active,.mo .bookbtn:active,.mo .add:active{scale:.96}
+.mo dialog[open]{animation:mPop .35s cubic-bezier(.2,.7,.2,1)}
+.mdot{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;z-index:9998;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 </style>
 <footer><div class="wrap"><span>© <span id="yr"></span> FreshCart, Lahore. Products and prices are sample content.</span><span>Website by <a href="../../">SolvNext</a></span></div></footer>
 <div class="scrim" id="scrim"></div>
@@ -262,6 +278,101 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   $('yr').textContent = new Date().getFullYear();
   all();
 }
+</script>
+<script>window.MOTION = {"color": "#1d8a4b", "hero": ".hero .hbox > div:first-child > *, .hero .basket", "art": ".hero .basket", "reveal": ".perks > *, #bundles h2", "lists": "#dealList, #prodList, #lines", "lift": ".bc, .p, .perks > *", "badge": "#count", "count": ""};
+(() => {
+  const C = window.MOTION || {};
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('mo');
+  const all = s => s ? [...document.querySelectorAll(s)] : [];
+  const ease = t => 1 - Math.pow(1 - t, 3);
+
+  // scroll progress + gentle parallax on the hero art
+  const bar = document.createElement('div'); bar.className = 'mprog'; bar.style.background = C.color || '#888'; document.body.appendChild(bar);
+  const art = all(C.art); let busy = false;
+  const onScroll = () => { if (busy) return; busy = true; requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    const y = Math.min(scrollY, 900); art.forEach(a => { a.style.translate = `0 ${(y * 0.12).toFixed(1)}px`; });
+    busy = false; }); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // count-up for numbers such as "35 min" or "6 days"
+  const counted = new WeakSet();
+  const countUp = el => {
+    if (counted.has(el) || el.children.length) return; counted.add(el);
+    const m = el.textContent.match(/^(\D*)(\d[\d,]*)([\s\S]*)$/); if (!m) return;
+    const end = +m[2].replace(/,/g, ''); if (!end || end > 1e6) return;
+    const t0 = performance.now(), dur = 1100;
+    const step = now => { const p = Math.min(1, (now - t0) / dur); el.textContent = m[1] + Math.round(end * ease(p)).toLocaleString('en-PK') + m[3]; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const countIn = root => all(C.count).filter(el => root.contains(el)).forEach(countUp);
+
+  // staggered list items: only new items animate, so +/- buttons don't replay everything
+  const keyOf = c => ((c.querySelector('h3,h4') || c.firstElementChild || c).textContent || '').trim().slice(0, 60) + '|' + c.className.replace(/\bm-li\b|\bmlift\b/g, '');
+  const stag = list => {
+    const prev = list._mkeys || new Set(), next = new Set(); let i = 0;
+    [...list.children].forEach(c => {
+      const k = keyOf(c); next.add(k);
+      if (C.lift && c.matches(C.lift)) c.classList.add('mlift');
+      if (prev.has(k)) return;
+      c.classList.remove('m-li'); void c.offsetWidth;
+      c.style.setProperty('--i', Math.min(i++, 12)); c.classList.add('m-li');
+    });
+    list._mkeys = next;
+  };
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; const t = e.target; io.unobserve(t);
+    if (t.hasAttribute('data-mwait')) { t.removeAttribute('data-mwait'); stag(t); countIn(t); }
+    else { t.classList.add('in'); setTimeout(() => countIn(t), 200); }
+  }), { rootMargin: '0px 0px -40px 0px', threshold: 0.04 });
+
+  // hero entrance
+  all(C.hero).forEach((el, i) => { el.classList.add('m-in'); el.style.setProperty('--d', (0.06 + i * 0.09).toFixed(2) + 's'); });
+  setTimeout(() => all(C.count).filter(el => el.closest('.m-in')).forEach(countUp), 500);
+
+  // lists
+  all(C.lists).forEach(list => {
+    if (list.getBoundingClientRect().top < innerHeight) stag(list);
+    else { list.setAttribute('data-mwait', ''); io.observe(list); }
+    new MutationObserver(() => { if (!list.hasAttribute('data-mwait')) stag(list); }).observe(list, { childList: true });
+  });
+
+  // reveal on scroll
+  all(C.reveal).forEach(el => {
+    if (el.closest('.rv,.m-in,[data-mwait]') || (C.lists && el.closest(C.lists))) return;
+    el.classList.add('rv');
+    const sib = [...el.parentElement.children].filter(x => x.classList.contains('rv'));
+    el.style.setProperty('--d', (Math.min(sib.indexOf(el), 5) * 0.08).toFixed(2) + 's');
+    io.observe(el);
+  });
+  all(C.lift).forEach(el => el.classList.add('mlift'));
+
+  // cart badge: bump + a dot that flies from the tapped button
+  let lastClick = { t: 0 };
+  document.addEventListener('pointerdown', e => { lastClick = { t: performance.now(), x: e.clientX, y: e.clientY }; }, true);
+  all(C.badge).forEach(b => {
+    let last = +b.textContent || 0;
+    new MutationObserver(() => {
+      const v = +b.textContent || 0; if (v === last) return;
+      const up = v > last; last = v;
+      const go = () => { b.classList.remove('m-bump'); void b.offsetWidth; b.classList.add('m-bump'); };
+      const r = b.getBoundingClientRect();
+      if (up && performance.now() - lastClick.t < 900 && r.width && lastClick.x !== undefined) {
+        const d = document.createElement('div'); d.className = 'mdot'; d.style.background = C.color || '#888'; document.body.appendChild(d);
+        const tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+        const a = d.animate([
+          { transform: `translate(${lastClick.x}px,${lastClick.y}px) scale(1)`, opacity: 1 },
+          { transform: `translate(${(lastClick.x + tx) / 2}px,${Math.min(lastClick.y, ty) - 90}px) scale(1.15)`, opacity: 1, offset: 0.5 },
+          { transform: `translate(${tx}px,${ty}px) scale(.4)`, opacity: .6 }
+        ], { duration: 650, easing: 'cubic-bezier(.45,0,.3,1)' });
+        a.onfinish = () => { d.remove(); go(); };
+      } else go();
+    }).observe(b, { childList: true, characterData: true, subtree: true });
+  });
+})();
 </script>
 </body>
 </html>

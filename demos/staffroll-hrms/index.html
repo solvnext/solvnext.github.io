@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>StaffRoll HRMS demo by SolvNext</title>
+<meta name="description" content="StaffRoll is a demo HRMS by SolvNext: attendance register, employee records, leave approvals, documents and reports for businesses with one branch or many.">
+<meta name="theme-color" content="#5b1b28">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cover:#5b1b28;--cover2:#74293a;--accent:#8c2a3e;--ink:#221a1c;--mut:#655c5e;--ground:#edf0ea;--paper:#fff;--rule:#d9dfd5;--margin:#d8717d;
+--ok:#1c6e46;--ok2:#dff0e5;--late:#8d4e00;--late2:#fcebcf;--leave:#2b579c;--leave2:#e2eaf7;--abs:#b3202a;--abs2:#fbe1e2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--ground);color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;text-align:inherit}
+:focus-visible{outline:3px solid var(--leave);outline-offset:2px;border-radius:6px}
+h1{font-size:27px;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.mut{color:var(--mut)}
+.demo{background:var(--ink);color:#e8e1e2;font-size:13.5px;text-align:center;padding:8px 14px}
+.demo a{color:#fff;font-weight:600}
+.shell{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:100vh}
+.side{background:var(--cover);color:#f0dfe2;padding:22px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:3px}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.03em;color:#fff;padding:0 12px}
+.co{font-size:13.5px;color:#dcbcc2;padding:2px 12px 20px}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-weight:600;width:100%}
+.nav svg{width:20px;height:20px;flex-shrink:0}
+.nav:hover{background:var(--cover2)}
+.nav.on{background:var(--paper);color:var(--cover)}
+.nav b{margin-left:auto;background:#fff;color:var(--cover);border-radius:10px;font-size:12.5px;min-width:22px;text-align:center;padding:1px 6px}
+.nav.on b{background:var(--cover);color:#fff}
+.role{margin-top:auto;padding:12px}
+.role label{display:block;font-size:13.5px;color:#dcbcc2;margin-bottom:6px}
+.role select,.rolem select{width:100%;min-height:44px;border-radius:8px;border:1px solid #a3606d;background:var(--cover2);color:#fff;padding:0 10px;font-weight:600}
+.rolem{display:none}
+main{padding:28px 32px 80px;min-width:0}
+.head{display:flex;gap:14px 20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:22px}
+.head>div:first-child{margin-right:auto}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.inp{min-height:44px;border:1px solid #b9c1b4;border-radius:8px;background:var(--paper);padding:0 12px;min-width:0}
+textarea.inp{padding:10px 12px;min-height:76px;width:100%}
+.btn{min-height:44px;padding:0 17px;border-radius:8px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none;color:inherit}
+.btn.p{background:var(--accent);color:#fff}.btn.p:hover{background:var(--cover)}
+.btn.s{background:var(--paper);border:1px solid #b9c1b4}.btn.s:hover{border-color:var(--ink)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sheet{background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+.pad{padding:20px 22px}
+/* arrivals */
+.count{display:flex;gap:10px 30px;flex-wrap:wrap;margin-bottom:18px}
+.count div{font-size:15px;color:var(--mut)}
+.count b{font-size:25px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-right:7px}
+.arr{display:grid;grid-template-columns:142px minmax(0,1fr)}
+.arr .br{padding:14px 12px 14px 0;border-top:1px solid var(--rule);border-right:2px solid var(--margin)}
+.arr .br b{display:block;font-weight:700}
+.arr .br span{font-size:13.5px;color:var(--mut)}
+.lane{position:relative;border-top:1px solid var(--rule);min-height:78px}
+.lane .gr{position:absolute;top:0;bottom:0;background:var(--ok2)}
+.lane .tk{position:absolute;top:0;bottom:0;width:1px;background:var(--rule)}
+.pin{position:absolute;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--ok);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
+.pin.P{background:var(--ok);color:#fff}.pin.L{background:var(--late);color:#fff;border-radius:7px}
+.pin:hover,.pin:focus-visible{z-index:3}
+.axis{position:relative;height:28px;font-size:13px;color:var(--mut)}
+.axis span{position:absolute;transform:translateX(-50%);top:5px}
+.key{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:13.5px;color:var(--mut);margin-top:12px}
+.key span{display:flex;align-items:center;gap:7px}
+.key i{width:14px;height:14px;border-radius:50%;background:var(--ok);display:inline-block}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:18px}
+.cols>section{padding:18px 22px;border-left:1px solid var(--rule)}
+.cols>section:first-child{border-left:0}
+.row{display:flex;align-items:center;gap:12px;min-height:56px;border-top:1px solid var(--rule);padding:7px 0}
+h2+.row{margin-top:10px}
+.row>div{flex:1;min-width:0}
+.row b{display:block;font-weight:600}
+.row span.d{font-size:13.5px;color:var(--mut);display:block}
+.none{color:var(--mut);padding-top:10px}
+.link{font-weight:700;color:var(--accent);min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.link:hover{text-decoration:underline}
+.tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:5px;white-space:nowrap}
+.P{background:var(--ok2);color:var(--ok)}.L{background:var(--late2);color:var(--late)}.V{background:var(--leave2);color:var(--leave)}.A{background:var(--abs2);color:var(--abs)}.N{background:#ecebe8;color:#57504f}
+/* register */
+.rwrap{overflow:auto;max-height:calc(100vh - 210px)}
+.reg{border-collapse:separate;border-spacing:0;font-size:13.5px}
+.reg th,.reg td{border-bottom:1px solid var(--rule);padding:0;height:40px;text-align:center}
+.reg thead th{position:sticky;top:0;background:var(--paper);z-index:2;font-weight:600;color:var(--mut);height:46px;line-height:1.15}
+.reg thead small{display:block;font-size:12px;font-weight:500}
+.reg .nm{position:sticky;left:0;background:var(--paper);z-index:1;text-align:left;padding:0 14px;border-right:2px solid var(--margin);min-width:176px;font-weight:600;white-space:nowrap}
+.reg thead .nm{z-index:3}
+.reg .grp td{background:#f6f8f4;font-weight:700;text-align:left;height:36px}
+.reg .grp .nm{background:#f6f8f4;font-weight:700}
+.reg thead th:not(.nm){min-width:32px}
+.reg .c{width:32px;height:39px;display:grid;place-items:center;font-weight:700}
+.reg button.c:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.reg .off{background:repeating-linear-gradient(135deg,transparent 0 4px,#e9ede6 4px 5px);width:32px;height:39px}
+.reg .now{background:#fdf3f4}
+.reg .t{padding:0 9px;font-weight:700;border-left:1px solid var(--rule);min-width:42px}
+/* tables */
+.tw{overflow-x:auto}
+.tb{width:100%;border-collapse:collapse}
+.tb th{text-align:left;font-size:13.5px;font-weight:600;color:var(--mut);padding:12px 14px;white-space:nowrap}
+.tb td{border-top:1px solid var(--rule);padding:9px 14px;height:54px}
+.tb .n{text-align:right}
+.bar{height:12px;background:#e7ebe3;border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.brs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:18px}
+.brs strong{float:right}
+/* employee */
+.me{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.clock{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.clockbtn{width:100%;min-height:60px;font-size:18px;margin-top:20px}
+.bal{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 18px}
+.bal div{border-left:2px solid var(--margin);padding-left:12px;font-size:14px;color:var(--mut)}
+.bal b{display:block;font-size:26px;font-weight:800;color:var(--ink);line-height:1.1}
+.mine{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}
+.mine>*{text-align:center;padding:7px 0;border-radius:5px;font-weight:600;font-size:14px}
+.mine small{display:block;font-size:12px;font-weight:600}
+.mine .h{color:var(--mut);font-size:13px}
+/* dialog */
+dialog{border:0;border-radius:10px;width:min(520px,calc(100% - 24px));max-height:calc(100% - 32px);margin:auto;padding:24px;color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:rgba(34,20,24,.55)}
+dialog h2{font-size:21px;margin-bottom:4px}
+.f{display:grid;gap:6px;font-weight:600;font-size:14.5px;margin-top:14px}
+.f .inp{font-weight:400;width:100%}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+.err{color:var(--abs);font-weight:600;margin-top:12px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:16px 0}
+.dl dt{color:var(--mut)}
+.chk{display:flex;align-items:center;gap:11px;min-height:44px;border-top:1px solid var(--rule);cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--ok)}
+.chk span{margin-left:auto;font-size:13.5px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:600;padding:12px 18px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;z-index:50;max-width:calc(100% - 28px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.cols,.me{grid-template-columns:1fr}.cols>section{border-left:0;border-top:1px solid var(--rule)}.cols>section:first-child{border-top:0}.brs{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){
+.shell{grid-template-columns:1fr}
+.side{position:fixed;inset:auto 0 0 0;height:auto;z-index:20;flex-direction:row;padding:5px 4px calc(5px + env(safe-area-inset-bottom));gap:2px}
+.side .brand,.side .co,.side .role{display:none}
+.side.emp{display:none}
+.nav{flex-direction:column;gap:2px;font-size:12.5px;justify-content:center;padding:5px 0;position:relative;min-height:50px}
+.nav b{position:absolute;top:1px;left:calc(50% + 7px)}
+.rolem{display:flex;align-items:center;gap:12px;background:var(--cover);color:#fff;padding:9px 16px}
+.rolem .brand{padding:0;margin-right:auto;font-size:20px}
+.rolem select{width:auto;max-width:190px}
+main{padding:20px 16px 110px}
+h1{font-size:24px}
+.pad{padding:16px}
+.arr{grid-template-columns:96px minmax(0,1fr)}
+.pin{width:26px;height:26px;margin-left:-13px;font-size:10.5px}
+.axis span:nth-child(even){display:none}
+.reg .nm{min-width:122px;max-width:122px;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+.rwrap{max-height:none}
+.hm{display:none}
+.tb td,.tb th{padding-left:12px;padding-right:12px}
+.lr>div{flex-basis:100%}
+#toast{bottom:86px}
+}
+.tot{border-top:2px solid var(--margin)}.tot div,.tot b{font-size:19px;font-weight:800}
+.f[hidden],[hidden]{display:none!important}
+@media print{body>*:not(dialog){display:none!important}dialog{position:static;width:100%;max-width:100%;max-height:none;padding:0}.acts,#sf{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="register" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4M12 16h4"/></symbol>
+<symbol id="employees" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.6M18 14.5a6 6 0 0 1 3.5 5.5"/></symbol>
+<symbol id="leaves" viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10.5h16M8.5 3v5M15.5 3v5M9 16l2 2 4-4"/></symbol>
+<symbol id="salary" viewBox="0 0 24 24"><path d="M3 6h18v13H3zM3 10h18M7 15h4"/></symbol>
+<symbol id="reports" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8.5 16v-4M12.5 16V8M16.5 16v-6"/></symbol>
+</defs></svg>
+<div class="demo">Demo software by SolvNext. All names and records are samples. <a href="../../#software">Get an HRMS for your team</a></div>
+<div class="rolem"><span class="brand">StaffRoll</span><select id="role2" aria-label="View as"></select></div>
+<div class="shell">
+  <nav class="side" id="side" aria-label="Main"></nav>
+  <main id="main"></main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script>
+'use strict';
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const statusOn = (k, e) => rec(k, e.id)?.s || (k === TODAY && !isOff(k) && k >= e.joined ? 'N' : '');
+const used = (id, type) => D.leaves.filter(l => l.emp === id && l.type === type && l.status === 'approved' && l.from.slice(0, 4) === TODAY.slice(0, 4)).reduce((n, l) => n + range(l.from, l.to).length, 0);
+const pending = () => D.leaves.filter(l => l.status === 'pending');
+const ini = n => n.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const span = l => (l.from === l.to ? fmt(l.from) : `${fmt(l.from)} to ${fmt(l.to)}`) + `, ${range(l.from, l.to).length} day${range(l.from, l.to).length === 1 ? '' : 's'}`;
+/* returns an error message, or '' when the request is valid */
+function leaveError(id, type, from, to) {
+  if (!from || !to) return 'Choose both dates.';
+  if (to < from) return 'The last day is before the first day.';
+  const n = range(from, to).length, left = TYPES[type] - used(id, type);
+  if (!n) return 'These dates are weekly holidays already.';
+  if (n > left) return `Only ${left} ${type.toLowerCase()} days are left this year. You asked for ${n}.`;
+  if (D.leaves.some(l => l.emp === id && l.status !== 'rejected' && l.from <= to && l.to >= from)) return 'There is already a request for these dates.';
+  return '';
+}
+function decide(id, ok) {
+  const l = D.leaves.find(x => x.id === id), e = emp(l.emp);
+  if (ok && range(l.from, l.to).length > TYPES[l.type] - used(l.emp, l.type)) return toast(`${e.n} does not have enough ${l.type.toLowerCase()} leave left`);
+  l.status = ok ? 'approved' : 'rejected';
+  if (ok) range(l.from, l.to).forEach(k => setRec(k, l.emp, { s: 'V' }));
+  save(); render(); toast(`${e.n}\u2019s leave ${l.status}`);
+}
+let tt; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); };
+const csv = (name, rows) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/^[=+@-]/, "'$&").replace(/"/g, '""')}"`).join(',')).join('\n')], { type: 'text/csv' })); a.download = name; a.click(); URL.revokeObjectURL(a.href); toast('CSV downloaded'); };
+
+/* views */
+let role = 'hr', view = ['#register', '#salary'].includes(location.hash) ? location.hash.slice(1) : 'today', pm = firstMonth().slice(0, 7), day = lastWork(), month = day.slice(0, 7), br = '', q = '', lt = 'pending';
+const brSel = () => `<select class="inp" id="br" aria-label="Branch"><option value="">All branches</option>${Object.entries(BR).map(([k, b]) => `<option value="${k}"${br === k ? ' selected' : ''}>${b.n}</option>`).join('')}</select>`;
+const monthSel = () => { const a = [TODAY.slice(0, 7), firstMonth().slice(0, 7)]; return `<select class="inp" id="mon" aria-label="Month">${a.map(m => `<option value="${m}"${m === month ? ' selected' : ''}>${fmt(m + '-01', { month: 'long', year: 'numeric' })}</option>`).join('')}</select>`; };
+const staff = () => D.emps.filter(e => !br || e.br === br);
+const head = (h, sub, tools = '') => `<div class="head"><div><h1>${h}</h1><p class="mut">${sub}</p></div><div class="tools">${tools}</div></div>`;
+const person = (e, d, right = '') => `<div class="row"><div><b>${esc(e.n)}</b><span class="d">${esc(d)}</span></div>${right}</div>`;
+
+const VIEWS = {
+  today() {
+    const S = D.emps.map(e => [e, statusOn(day, e), rec(day, e.id)]), by = s => S.filter(x => x[1] === s);
+    const T0 = 510, T1 = 750, x = m => Math.max(1.5, Math.min(98.5, (m - T0) / (T1 - T0) * 100));
+    const lanes = Object.entries(BR).map(([k, b]) => {
+      const P = S.filter(s => s[0].br === k && s[2]?.in != null).sort((a, c) => a[2].in - c[2].in), rows = [];
+      const pins = P.map(([e, s, r]) => { const px = x(r.in); let i = rows.findIndex(v => px - v >= (innerWidth < 820 ? 12 : 4.5)); if (i < 0) i = rows.length; rows[i] = px; return `<button class="pin ${s}" style="left:${px}%;top:${9 + i * 31}px" data-emp="${e.id}" title="${esc(e.n)}, ${hm(r.in)}" aria-label="${esc(e.n)}, ${ST[s]}, ${hm(r.in)}">${esc(ini(e.n))}</button>`; }).join('');
+      return `<div class="br"><b>${b.n}</b><span>Starts ${hm(b.start)}</span></div><div class="lane" style="height:${Math.max(78, rows.length * 31 + 18)}px"><div class="gr" style="left:0;width:${x(b.start + GRACE)}%"></div>${[540, 600, 660, 720].map(m => `<div class="tk" style="left:${x(m)}%"></div>`).join('')}${pins}</div>`;
+    }).join('');
+    const msg = (e, t) => `<a class="link" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}" aria-label="Message ${esc(e.n)} on WhatsApp">Message</a>`;
+    const miss = D.emps.filter(e => e.docs.includes(false));
+    const people = (t, a, f, m) => `<section><h2>${t}</h2>${a.map(([e, s, r]) => person(e, f(e, r), m ? msg(e, m(e)) : '')).join('') || '<p class="none">Nobody on this day.</p>'}</section>`;
+    return head(fmt(day, { weekday: 'long', day: 'numeric', month: 'long' }), isOff(day) ? 'Weekly holiday' : `${COMPANY}, ${D.emps.length} employees in 4 branches`,
+      `<button class="btn s" data-day="-1" aria-label="Previous day">Earlier</button><input class="inp" type="date" id="day" aria-label="Date" value="${day}" min="${firstMonth()}" max="${TODAY}"><button class="btn s" data-day="1" aria-label="Next day"${day >= TODAY ? ' disabled' : ''}>Later</button>`)
+      + `<div class="sheet pad"><div class="count">${['P', 'L', 'V', 'A', 'N'].filter(s => s !== 'N' || by('N').length).map(s => `<div><b>${by(s).length}</b>${ST[s].toLowerCase()}</div>`).join('')}</div>
+      <div class="arr">${lanes}<div></div><div class="axis">${[540, 600, 660, 720].map(m => `<span style="left:${x(m)}%">${hm(m).replace(':00', '')}</span>`).join('')}</div></div>
+      <div class="key"><span><i></i>On time</span><span><i style="background:var(--late);border-radius:4px"></i>Late</span><span><i style="background:var(--ok2);border-radius:0"></i>Up to ${GRACE} minutes after opening</span></div></div>
+      <div class="sheet cols">${people('Late', by('L'), (e, r) => `${hm(r.in)}, ${BR[e.br].n}`, e => `Hi ${e.n.split(' ')[0]}, you were marked late on ${fmt(day)}. Is everything okay?`)}${people('Absent', by('A'), e => `${e.job}, ${BR[e.br].n}`, e => `Hi ${e.n.split(' ')[0]}, you were marked absent on ${fmt(day)}. Please let us know the reason.`)}
+      <section><h2>Needs your attention</h2>${pending().length ? `<div class="row"><div><b>${pending().length} leave request${pending().length === 1 ? "" : "s"}</b><span class="d">Waiting for approval</span></div><button class="link" data-v="leaves">Review</button></div>` : ''}${miss.length ? `<div class="row"><div><b>${miss.length} incomplete file${miss.length === 1 ? "" : "s"}</b><span class="d">Employees with missing documents</span></div><button class="link" data-v="employees" data-miss="1">Open</button></div>` : ''}${by('V').map(([e]) => person(e, `On leave, ${BR[e.br].n}`)).join('')}${pending().length + miss.length + by('V').length ? '' : '<p class="none">Everything is up to date.</p>'}</section></div>`;
+  },
+  register() {
+    const [y, m] = month.split('-').map(Number), days = Array.from({ length: new Date(y, m, 0).getDate() }, (_, i) => `${month}-${String(i + 1).padStart(2, '0')}`);
+    const cnt = (e, s) => days.filter(k => rec(k, e.id)?.s === s).length;
+    const body = Object.entries(BR).filter(([k]) => !br || k === br).map(([k, b]) => `<tr class="grp"><td class="nm">${b.n}</td><td colspan="${days.length + 4}"></td></tr>` + D.emps.filter(e => e.br === k).map(e => `<tr><th scope="row" class="nm"><button data-emp="${e.id}">${esc(e.n)}</button></th>${days.map(d => {
+      const r = rec(d, e.id);
+      if (isOff(d)) return '<td><div class="off"></div></td>';
+      if (!r && (d > TODAY || d < e.joined)) return '<td></td>';
+      return `<td${d === TODAY ? ' class="now"' : ''}><button class="c ${r ? r.s : ''}" data-cell="${d}|${e.id}" aria-label="${esc(e.n)}, ${fmt(d)}, ${r ? ST[r.s] : 'not marked'}">${r ? { P: 'P', L: 'L', V: 'V', A: 'A' }[r.s] : '\u2013'}</button></td>`;
+    }).join('')}${['P', 'L', 'V', 'A'].map(s => `<td class="t">${s === 'P' ? cnt(e, 'P') + cnt(e, 'L') : cnt(e, s)}</td>`).join('')}</tr>`).join('')).join('');
+    return head('Attendance register', 'Tap any mark to correct it. Face scans appear here by themselves.', '<a class="btn p" href="face/" target="_blank" rel="noopener">Open face scan</a>' + brSel() + monthSel() + '<button class="btn s" id="regcsv">Export CSV</button>')
+      + `<div class="sheet"><div class="rwrap" tabindex="0" role="region" aria-label="Monthly register"><table class="reg"><thead><tr><th class="nm">Employee</th>${days.map(d => `<th${d === TODAY ? ' class="now"' : ''}>${+d.slice(8)}<small>${fmt(d, { weekday: 'narrow' })}</small></th>`).join('')}<th class="t">Days in</th><th class="t">Late</th><th class="t">Leave</th><th class="t">Absent</th></tr></thead><tbody>${body}</tbody></table></div></div>
+      <div class="key"><span><b class="tag P">P</b>On time</span><span><b class="tag L">L</b>Late</span><span><b class="tag V">V</b>On leave</span><span><b class="tag A">A</b>Absent</span></div>`;
+  },
+  employees() {
+    return head('Staff', 'Open a file to see records, pay and documents.', `<input class="inp" id="q" type="search" placeholder="Search name or job" aria-label="Search employees" value="${esc(q)}">${brSel()}<button class="btn p" id="addEmp">Add employee</button>`)
+      + `<div class="sheet tw"><table class="tb"><thead><tr><th>Name</th><th class="hm">Job</th><th class="hm">Branch</th><th class="hm">Joined</th><th>Documents</th><th></th></tr></thead><tbody id="erows"></tbody></table></div>`;
+  },
+  leaves() {
+    const list = D.leaves.filter(l => lt === 'all' || l.status === lt).sort((a, b) => b.from.localeCompare(a.from));
+    return head('Leaves', 'Approved leave is marked in the register automatically.', `<select class="inp" id="lt" aria-label="Show requests">${[['pending', 'Waiting for approval'], ['approved', 'Approved'], ['rejected', 'Rejected'], ['all', 'All requests']].map(o => `<option value="${o[0]}"${lt === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select><button class="btn p" id="newLeave">Add leave</button>`)
+      + `<div class="sheet pad">${list.map((l, i) => { const e = emp(l.emp); return `<div class="row lr" style="flex-wrap:wrap;padding:14px 0${i ? '' : ';border-top:0'}"><div style="min-width:220px"><b>${esc(e.n)}</b><span class="d">${l.type} leave, ${span(l)}. ${TYPES[l.type] - used(e.id, l.type)} of ${TYPES[l.type]} left.</span><span class="d">${esc(l.reason)}</span></div>${l.status === 'pending' ? `<button class="btn s" data-no="${l.id}">Reject</button><button class="btn ok" data-yes="${l.id}">Approve</button>` : `<span class="tag ${l.status === 'approved' ? 'P' : 'A'}">${l.status === 'approved' ? 'Approved' : 'Rejected'}</span>`}</div>`; }).join('') || '<p class="mut">No requests here. New ones appear as soon as an employee applies.</p>'}</div>`;
+  },
+  salary() {
+    const open = pm === TODAY.slice(0, 7), R = staff().map(e => [e, salaryOf(e, pm)]), sum = f => R.reduce((n, [e, x]) => n + f(e, x), 0), paid = e => !!D.paid[pm]?.[e.id];
+    const months = [firstMonth().slice(0, 7), TODAY.slice(0, 7)];
+    return head('Salary', open ? 'This month is still running, so these are amounts earned so far.' : 'Worked out from the attendance register.', brSel() + `<select class="inp" id="pm" aria-label="Month">${months.map(m => `<option value="${m}"${m === pm ? ' selected' : ''}>${fmt(m + '-01', { month: 'long', year: 'numeric' })}</option>`).join('')}</select><button class="btn s" id="rules">Salary rules</button><button class="btn s" id="advance">Give advance</button><button class="btn s" id="paycsv">Export CSV</button>`)
+      + `<div class="sheet pad" style="margin-bottom:18px"><div class="count" style="margin:0"><div><b>${rs(sum((e, x) => x.net))}</b>${open ? 'earned so far' : 'total salaries'}</div><div><b>${rs(sum((e, x) => paid(e) ? 0 : x.net))}</b>still to pay</div><div><b>${rs(sum((e, x) => x.cuts))}</b>deducted</div></div></div>
+      <div class="sheet tw"><table class="tb"><thead><tr><th>Name</th><th class="hm">Pay type</th><th class="hm">Counted</th><th class="n hm">Earned</th><th class="n hm">Deducted</th><th class="n">To pay</th><th></th></tr></thead><tbody>${R.map(([e, x]) => `<tr><td><b>${esc(e.n)}</b>${x.noOut || x.blank ? `<span class="tag L" style="margin-left:8px">${x.noOut + x.blank} to check</span>` : ''}</td><td class="hm">${PAY[e.pay.t]}</td><td class="hm">${x.basis}</td><td class="n hm">${rs(x.earned)}</td><td class="n hm">${x.cuts ? rs(x.cuts) : ''}</td><td class="n"><b>${rs(x.net)}</b></td><td class="n" style="white-space:nowrap">${paid(e) ? '<span class="tag P" style="margin-right:10px">Paid</span>' : ''}<button class="link" data-slip="${e.id}" aria-label="Salary slip for ${esc(e.n)}">Slip</button></td></tr>`).join('')}</tbody></table></div>`;
+  },
+  reports() {
+    const R = summary();
+    const rate = a => { const p = a.reduce((n, r) => n + r.P, 0), t = a.reduce((n, r) => n + r.P + r.L, 0); return t ? Math.round(p / t * 100) : 0; };
+    return head('Reports', 'Punctuality and attendance for the month.', brSel() + monthSel() + '<button class="btn s" id="repcsv">Export CSV</button>')
+      + `<div class="sheet pad" style="margin-bottom:18px"><h2 style="margin-bottom:14px">Arrived on time</h2><div class="brs" style="margin:0">${Object.entries(BR).filter(([k]) => !br || k === br).map(([k, b]) => { const v = rate(R.filter(r => r.e.br === k)); return `<div>${b.n} <strong>${v}%</strong><div class="bar"><i style="width:${v}%"></i></div></div>`; }).join('')}</div></div>
+      <div class="sheet tw"><table class="tb"><thead><tr><th>Employee</th><th class="hm">Branch</th><th class="n">Days in</th><th class="n">Late</th><th class="n">Leave</th><th class="n">Absent</th><th class="n hm">Usual arrival</th></tr></thead><tbody>${R.sort((a, b) => b.L - a.L || b.A - a.A).map(r => `<tr><td><button class="link" style="color:inherit" data-emp="${r.e.id}">${esc(r.e.n)}</button></td><td class="hm">${BR[r.e.br].n}</td><td class="n">${r.P + r.L}</td><td class="n">${r.L}</td><td class="n">${r.V}</td><td class="n">${r.A}</td><td class="n hm">${hm(r.avg)}</td></tr>`).join('')}</tbody></table></div>`;
+  },
+  me() {
+    const e = emp(ME), r = rec(TODAY, ME), [y, m] = TODAY.split('-').map(Number), n = new Date(y, m, 0).getDate(), pad = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+    const line = isOff(TODAY) ? 'Today is a weekly holiday.' : r?.s === 'V' ? 'You are on leave today.' : r?.out != null ? `You worked from ${hm(r.in)} to ${hm(r.out)}.` : r?.in != null ? `You checked in at ${hm(r.in)}.` : `Your day starts at ${hm(BR[e.br].start)} in ${BR[e.br].n}.`;
+    const can = !isOff(TODAY) && r?.s !== 'V' && r?.out == null;
+    return head(`Assalam o Alaikum, ${e.n.split(' ')[0]}`, 'This is what your staff see on their phones.')
+      + `<div class="me"><div><div class="sheet pad"><div class="clock" id="clock">${hm(nowMin())}</div><p class="mut" style="margin-top:8px">${line}</p><button class="btn ${r?.in != null ? 's' : 'p'} clockbtn" id="punch"${can ? '' : ' disabled'}>${r?.in != null ? 'Check out' : 'Check in'}</button></div>
+      <div class="sheet pad" style="margin-top:18px"><h2>${fmt(TODAY, { month: 'long' })}</h2><div class="mine">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<span class="h">${d}</span>`).join('')}${'<span></span>'.repeat(pad)}${Array.from({ length: n }, (_, i) => { const k = `${TODAY.slice(0, 8)}${String(i + 1).padStart(2, '0')}`, s = rec(k, ME)?.s; return `<span class="${s || ''}"${s ? ` aria-label="${fmt(k)}, ${ST[s]}"` : ' style="color:var(--mut)"'}>${i + 1}${s ? `<small>${s}</small>` : ''}</span>`; }).join('')}</div></div></div>
+      <div class="sheet pad"><h2>My leave</h2><div class="bal">${Object.entries(TYPES).map(([t, v]) => `<div><b>${v - used(ME, t)}</b>${t.toLowerCase()} left</div>`).join('')}</div><button class="btn p" id="newLeave">Apply for leave</button>${D.leaves.filter(l => l.emp === ME).reverse().map(l => `<div class="row" style="margin-top:12px"><div><b>${l.type} leave</b><span class="d">${span(l)}</span></div><span class="tag ${{ pending: 'L', approved: 'P', rejected: 'A' }[l.status]}">${{ pending: 'Waiting', approved: 'Approved', rejected: 'Rejected' }[l.status]}</span></div>`).join('')}
+      <h2 style="margin-top:26px">My salary</h2><div class="row"><div><b>${rs(salaryOf(e, firstMonth().slice(0, 7)).net)}</b><span class="d">${fmt(firstMonth(), { month: 'long', year: 'numeric' })}</span></div><button class="link" data-slip="${ME}">Open slip</button></div><h2 style="margin-top:26px">My documents</h2>${DOCS.map((d, i) => `<div class="row" style="min-height:44px"><div>${d}</div><span class="tag ${e.docs[i] ? 'P' : 'L'}">${e.docs[i] ? 'Received' : 'Needed'}</span></div>`).join('')}</div></div>`;
+  }
+};
+function summary() {
+  const days = Object.keys(D.rec).filter(k => k.startsWith(month));
+  return staff().map(e => { const o = { e, P: 0, L: 0, V: 0, A: 0 }, ins = []; days.forEach(k => { const r = rec(k, e.id); if (r) { o[r.s]++; if (r.in != null) ins.push(r.in); } }); o.avg = ins.length ? Math.round(ins.reduce((a, b) => a + b, 0) / ins.length) : null; return o; });
+}
+let missOnly = false;
+function drawRows() {
+  const s = q.trim().toLowerCase(), L = staff().filter(e => (!s || (e.n + ' ' + e.job).toLowerCase().includes(s)) && (!missOnly || e.docs.includes(false)));
+  $('#erows').innerHTML = L.map(e => { const n = e.docs.filter(Boolean).length; return `<tr><td><b>${esc(e.n)}</b></td><td class="hm">${esc(e.job)}</td><td class="hm">${BR[e.br].n}</td><td class="hm">${fmt(e.joined, { day: 'numeric', month: 'short', year: 'numeric' })}</td><td><span class="tag ${n === DOCS.length ? 'P' : 'L'}">${n === DOCS.length ? 'Complete' : `${DOCS.length - n} missing`}</span></td><td class="n"><button class="link" data-emp="${e.id}" aria-label="Open file for ${esc(e.n)}">Open file</button></td></tr>`; }).join('') || '<tr><td colspan="6" class="mut">No employee matches. Try another name or branch.</td></tr>';
+}
+function render() {
+  const v = role === 'me' ? 'me' : view;
+  $('#side').className = 'side' + (role === 'me' ? ' emp' : '');
+  const opts = `<option value="hr"${role === 'hr' ? ' selected' : ''}>HR manager</option><option value="me"${role === 'me' ? ' selected' : ''}>Employee (${emp(ME).n.split(' ')[0]})</option>`;
+  $('#side').innerHTML = `<div class="brand">StaffRoll</div><div class="co">${COMPANY}</div>` + (role === 'hr' ? ['today', 'register', 'employees', 'leaves', 'salary', 'reports'].map(k => `<button class="nav${k === v ? ' on' : ''}" data-v="${k}"${k === v ? ' aria-current="page"' : ''}><svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#${k}"/></svg>${k === 'employees' ? 'Staff' : k[0].toUpperCase() + k.slice(1)}${k === 'leaves' && pending().length ? `<b aria-label="${pending().length} waiting">${pending().length}</b>` : ''}</button>`).join('') : '') + `<div class="role"><label for="role">View as</label><select id="role">${opts}</select></div>`;
+  $('#role2').innerHTML = opts;
+  const keep = $('.rwrap')?.scrollLeft;
+  $('#main').innerHTML = VIEWS[v]();
+  if (v === 'employees') drawRows();
+  const w = $('.rwrap'); if (w) w.scrollLeft = keep ?? (month === TODAY.slice(0, 7) ? Math.max(0, (+TODAY.slice(8) - 9) * 32) * (innerWidth < 1300) : 0);
+}
+const go = v => { view = v; render(); scrollTo(0, 0); };
+
+/* dialogs */
+const dlg = $('#dlg');
+const openDlg = h => { dlg.innerHTML = h; dlg.showModal(); };
+const F = (label, inner) => `<label class="f">${label}${inner}</label>`;
+const foot = ok => `<p class="err" role="alert" hidden></p><div class="acts"><button type="button" class="btn s" data-x>Cancel</button><button class="btn p">${ok}</button></div>`;
+const fail = m => { const e = $('.err', dlg); e.textContent = m; e.hidden = false; };
+function openFile(id) {
+  const e = emp(id), r = rec(day, id);
+  openDlg(`<h2>${esc(e.n)}</h2><p class="mut">${esc(e.job)}, ${BR[e.br].n}</p><dl class="dl"><dt>Phone</dt><dd>${esc(e.ph) || 'Not added'}</dd><dt>Joined</dt><dd>${fmt(e.joined, { day: 'numeric', month: 'long', year: 'numeric' })}</dd><dt>${fmt(day)}</dt><dd>${r ? ST[r.s] + (r.in != null ? `, in at ${hm(r.in)}${r.out != null ? `, out at ${hm(r.out)}` : ''}` : '') : 'Not marked'}</dd><dt>Pay</dt><dd>${PAY[e.pay.t]}, ${payText(e.pay)}</dd><dt>Face scan</dt><dd>${faces()[id] ? 'Registered' : 'Not registered'}</dd><dt>Leave left</dt><dd>${Object.entries(TYPES).map(([t, v]) => `${v - used(e.id, t)} ${t.toLowerCase()}`).join(', ')}</dd></dl><h2 style="font-size:17px;margin-bottom:8px">Documents</h2>${DOCS.map((d, i) => `<label class="chk"><input type="checkbox" data-doc="${id}|${i}"${e.docs[i] ? ' checked' : ''}>${d}<span class="mut">${e.docs[i] ? 'Received' : 'Missing'}</span></label>`).join('')}<div class="acts"><button class="btn s" data-edit="${id}">Edit details</button><button class="btn p" data-x>Done</button></div>`);
+}
+function editEmp(id) {
+  const e = id ? emp(id) : { n: '', job: '', br: 'office', ph: '', joined: TODAY, pay: { t: 'days', rate: '', pct: 2 } };
+  if (dlg.open) dlg.close();
+  openDlg(`<form id="ef"><h2>${id ? 'Edit details' : 'Add employee'}</h2>${F('Full name', `<input class="inp" name="n" required maxlength="50" value="${esc(e.n)}">`)}${F('Job', `<input class="inp" name="job" required maxlength="50" value="${esc(e.job)}">`)}<div class="f2">${F('Branch', `<select class="inp" name="br">${Object.entries(BR).map(([k, b]) => `<option value="${k}"${k === e.br ? ' selected' : ''}>${b.n}</option>`).join('')}</select>`)}${F('Joined', `<input class="inp" type="date" name="joined" required max="${TODAY}" value="${e.joined}">`)}</div>${F('Phone', `<input class="inp" name="ph" inputmode="tel" maxlength="16" value="${esc(e.ph)}">`)}${F('Pay type', `<select class="inp" name="t">${Object.entries(PAY).map(([k, t]) => `<option value="${k}"${k === e.pay.t ? ' selected' : ''}>${t}</option>`).join('')}</select>`)}<div class="f2">${F('<span id="rl"></span>', `<input class="inp" name="rate" type="number" min="1" step="any" required value="${e.pay.rate}">`)}<div id="pctw">${F('Incentive, % of sales', `<input class="inp" name="pct" type="number" min="0" max="100" step="any" value="${e.pay.pct}">`)}</div></div>${foot(id ? 'Save details' : 'Add employee')}</form>`);
+  const pt = () => { const t = $('#ef').t.value; $('#rl').textContent = { hours: 'Rate per hour (Rs)', daily: 'Rate per day (Rs)' }[t] || 'Monthly salary (Rs)'; $('#pctw').hidden = t !== 'inc'; }; pt(); $('#ef').t.onchange = pt;
+  $('#ef').onsubmit = ev => {
+    ev.preventDefault(); const v = Object.fromEntries(new FormData(ev.target)); v.n = v.n.trim(); v.job = v.job.trim(); v.pay = { t: v.t, rate: +v.rate, pct: +v.pct || 0 }; delete v.t; delete v.rate; delete v.pct;
+    if (!v.n || !v.job) return fail('Enter a name and a job.');
+    if (id) Object.assign(e, v); else D.emps.push({ id: Math.max(...D.emps.map(x => x.id)) + 1, ...v, docs: DOCS.map(() => false) });
+    save(); dlg.close(); render(); toast(id ? 'Details saved' : `${v.n} added`);
+  };
+}
+function editCell(k, id) {
+  const e = emp(id), r = rec(k, id) || {};
+  openDlg(`<form id="cf"><h2>${esc(e.n)}</h2><p class="mut">${fmt(k, { weekday: 'long', day: 'numeric', month: 'long' })}. Starts ${hm(BR[e.br].start)}.</p>${F('Mark as', `<select class="inp" name="s"><option value="P">Present</option><option value="V">On leave</option><option value="A">Absent</option></select>`)}<div class="f2" id="times">${F('Checked in', `<input class="inp" type="time" name="in" value="${toIn(r.in ?? BR[e.br].start)}">`)}${F('Checked out', `<input class="inp" type="time" name="out" value="${toIn(r.out)}">`)}</div>${foot('Save mark')}</form>`);
+  const f = $('#cf'); f.s.value = r.s === 'L' ? 'P' : r.s || 'P';
+  const t = () => { $('#times').style.display = f.s.value === 'P' ? '' : 'none'; }; t(); f.s.onchange = t;
+  f.onsubmit = ev => {
+    ev.preventDefault(); const inn = fromIn(f.in.value), out = fromIn(f.out.value);
+    if (f.s.value === 'P') { if (inn == null) return fail('Enter the check-in time.'); if (out != null && out <= inn) return fail('Check-out must be after check-in.'); setRec(k, id, { s: statusFor(e, inn), in: inn, out }); } else setRec(k, id, { s: f.s.value });
+    save(); dlg.close(); render(); toast(`${e.n} marked ${ST[rec(k, id).s].toLowerCase()}`);
+  };
+}
+function leaveForm() {
+  const mine = role === 'me';
+  openDlg(`<form id="lf"><h2>${mine ? 'Apply for leave' : 'Add leave'}</h2>${mine ? '' : F('Employee', `<select class="inp" name="emp">${D.emps.map(e => `<option value="${e.id}">${esc(e.n)}</option>`).join('')}</select>`)}${F('Type', `<select class="inp" name="type">${Object.keys(TYPES).map(t => `<option>${t}</option>`).join('')}</select>`)}<div class="f2">${F('First day', `<input class="inp" type="date" name="from" required min="${mine ? TODAY : firstMonth()}">`)}${F('Last day', `<input class="inp" type="date" name="to" required>`)}</div>${F('Reason', `<textarea class="inp" name="reason" required maxlength="140"></textarea>`)}${foot(mine ? 'Send request' : 'Add leave')}</form>`);
+  const f = $('#lf'); f.from.onchange = () => { if (!f.to.value || f.to.value < f.from.value) f.to.value = f.from.value; };
+  f.onsubmit = ev => {
+    ev.preventDefault(); const id = mine ? ME : +f.emp.value, er = leaveError(id, f.type.value, f.from.value, f.to.value); if (er) return fail(er);
+    const l = { id: D.nid++, emp: id, type: f.type.value, from: f.from.value, to: f.to.value, reason: f.reason.value.trim(), status: 'pending' };
+    D.leaves.push(l); dlg.close(); if (mine) { save(); render(); toast('Request sent to HR'); } else decide(l.id, true);
+  };
+}
+
+function slip(id) {
+  const m = role === 'me' ? firstMonth().slice(0, 7) : pm, e = emp(id), x = salaryOf(e, m), mn = fmt(m + '-01', { month: 'long', year: 'numeric' }), paid = D.paid[m]?.[id], open = m === TODAY.slice(0, 7);
+  const text = [`${COMPANY}`, `Salary slip, ${mn}`, e.n, ...x.lines.map(l => `${l[0]}: ${rs(l[1])}`), `To pay: ${rs(x.net)}`].join('\n');
+  if (dlg.open) dlg.close();
+  openDlg(`<div class="slip"><h2>${esc(e.n)}</h2><p class="mut">${esc(e.job)}, ${BR[e.br].n}. ${COMPANY}, salary for ${mn}.</p><p class="mut">${PAY[e.pay.t]}, ${payText(e.pay)}</p><div style="margin-top:14px">${x.lines.map(l => `<div class="row"><div>${esc(l[0])}</div><b${l[1] < 0 ? ' style="color:var(--abs)"' : ''}>${rs(l[1])}</b></div>`).join('') || '<div class="row"><div>Nothing earned yet</div></div>'}<div class="row tot"><div>${open ? 'Earned so far' : 'To pay'}</div><b>${rs(x.net)}</b></div></div>
+    ${x.noOut || x.blank ? `<p class="err">${[x.noOut && `${x.noOut} day${x.noOut === 1 ? '' : 's'} without a check-out`, x.blank && `${x.blank} day${x.blank === 1 ? '' : 's'} not marked`].filter(Boolean).join(' and ')}. Correct the register before paying.</p>` : ''}</div>
+    ${role === 'hr' && e.pay.t === 'inc' && !paid ? `<form id="sf" style="display:flex;gap:10px;align-items:end">${F('Sales this month (Rs)', `<input class="inp" name="s" type="number" min="0" value="${D.sales[m]?.[id] || 0}">`)}<button class="btn s">Update</button></form>` : ''}
+    <div class="acts"><button class="btn s" id="print">Print</button><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">WhatsApp</a>${role === 'hr' && !open ? `<button class="btn ${paid ? 's' : 'ok'}" data-pay="${id}">${paid ? 'Mark unpaid' : 'Mark paid'}</button>` : ''}<button class="btn p" data-x autofocus>Done</button></div>`);
+  const f = $('#sf'); if (f) f.onsubmit = ev => { ev.preventDefault(); (D.sales[m] ??= {})[id] = Math.max(0, +f.s.value || 0); save(); render(); slip(id); };
+}
+function rulesForm() {
+  const R = D.rules, sel = (n, o) => `<select class="inp" name="${n}">${o.map(([v, t]) => `<option value="${v}"${String(R[n]) === String(v) ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+  openDlg(`<form id="rf"><h2>Salary rules</h2><p class="mut">Used for every month that is not marked paid.</p>${F('One day of a monthly salary', sel('div', [['work', 'Salary divided by working days in the month'], [26, 'Salary divided by 26'], [30, 'Salary divided by 30']]))}${F('Late arrivals', sel('late', [[0, 'No deduction'], [2, 'Cut 1 day for every 2 lates'], [3, 'Cut 1 day for every 3 lates'], [4, 'Cut 1 day for every 4 lates']]))}${F('Overtime, after 30 extra minutes', sel('ot', [[0, 'Not paid'], [1, 'Normal rate'], [1.5, '1.5 times'], [2, '2 times']]))}<p class="mut" style="margin-top:14px">Fixed salaries are not changed by lates, absences or overtime.</p>${foot('Save rules')}</form>`);
+  $('#rf').onsubmit = ev => { ev.preventDefault(); const f = ev.target; D.rules = { div: f.div.value === 'work' ? 'work' : +f.div.value, late: +f.late.value, ot: +f.ot.value }; save(); dlg.close(); render(); toast('Salary rules saved'); };
+}
+function advForm() {
+  const L = D.adv.filter(a => advLeft(a) > 0);
+  openDlg(`<form id="af"><h2>Give advance</h2>${L.length ? `<p class="mut">Running: ${L.map(a => `${esc(emp(a.emp).n)}, ${rs(advLeft(a))} left`).join('; ')}</p>` : ''}${F('Name', `<select class="inp" name="emp">${D.emps.map(e => `<option value="${e.id}">${esc(e.n)}</option>`).join('')}</select>`)}<div class="f2">${F('Amount (Rs)', '<input class="inp" name="amt" type="number" min="1" required>')}${F('Cut each month (Rs)', '<input class="inp" name="per" type="number" min="1" required>')}</div>${F('Date given', `<input class="inp" name="date" type="date" required max="${TODAY}" value="${TODAY}">`)}${foot('Give advance')}</form>`);
+  $('#af').onsubmit = ev => { ev.preventDefault(); const f = ev.target, amt = Math.round(+f.amt.value), per = Math.round(+f.per.value); if (per > amt) return fail('The monthly cut is more than the advance.'); D.adv.push({ id: D.nid++, emp: +f.emp.value, date: f.date.value, amt, per }); save(); dlg.close(); render(); toast(`${rs(amt)} advance added for ${emp(f.emp.value).n}`); };
+}
+
+/* events */
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('button,[data-x]'); if (!t) return; const d = t.dataset;
+  if ('x' in d) dlg.close();
+  else if (d.v) { missOnly = !!d.miss; q = ''; go(d.v); }
+  else if (d.emp) openFile(+d.emp);
+  else if (d.edit) editEmp(+d.edit);
+  else if (d.cell) { const [k, id] = d.cell.split('|'); editCell(k, +id); }
+  else if (d.yes) decide(+d.yes, true);
+  else if (d.no) decide(+d.no, false);
+  else if (d.day) { const n = add(day, +d.day); if (n >= firstMonth() && n <= TODAY) { day = n; render(); } }
+  else if (t.id === 'addEmp') editEmp();
+  else if (t.id === 'newLeave') leaveForm();
+  else if (t.id === 'punch') { const r = punch(ME, 'phone'); render(); toast(r.what === 'again' ? 'You just checked in. Check out when you leave.' : `Checked ${r.what} at ${hm(r.at)}`); }
+  else if (d.slip) slip(+d.slip);
+  else if (d.pay) { const m = pm, id = +d.pay; if (D.paid[m]?.[id]) delete D.paid[m][id]; else (D.paid[m] ??= {})[id] = salaryOf(emp(id), m); save(); render(); dlg.close(); toast(D.paid[m][id] ? `${emp(id).n} marked paid` : `${emp(id).n} marked unpaid`); }
+  else if (t.id === 'print') print();
+  else if (t.id === 'rules') rulesForm();
+  else if (t.id === 'advance') advForm();
+  else if (t.id === 'paycsv') csv(`salary-${pm}.csv`, [['Name', 'Branch', 'Pay type', 'Counted', 'Earned', 'Deducted', 'To pay', 'Paid'], ...staff().map(e => { const x = salaryOf(e, pm); return [e.n, BR[e.br].n, PAY[e.pay.t], x.basis, x.earned, x.cuts, x.net, D.paid[pm]?.[e.id] ? 'Yes' : 'No']; })]);
+  else if (t.id === 'repcsv') csv(`staff-report-${month}.csv`, [['Employee', 'Branch', 'Days in', 'Late', 'Leave', 'Absent', 'Usual arrival'], ...summary().map(r => [r.e.n, BR[r.e.br].n, r.P + r.L, r.L, r.V, r.A, hm(r.avg)])]);
+  else if (t.id === 'regcsv') { const ds = Object.keys(D.rec).filter(k => k.startsWith(month)).sort(); csv(`register-${month}.csv`, [['Employee', 'Branch', ...ds], ...staff().map(e => [e.n, BR[e.br].n, ...ds.map(k => rec(k, e.id)?.s || '')])]); }
+});
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.id === 'role' || t.id === 'role2') { role = t.value; render(); scrollTo(0, 0); }
+  else if (t.id === 'br') { br = t.value; render(); }
+  else if (t.id === 'mon') { month = t.value; render(); }
+  else if (t.id === 'pm') { pm = t.value; render(); }
+  else if (t.id === 'lt') { lt = t.value; render(); }
+  else if (t.id === 'day' && t.value && t.value <= TODAY && t.value >= firstMonth()) { day = t.value; render(); }
+  else if (t.dataset.doc) { const [id, i] = t.dataset.doc.split('|'); emp(id).docs[i] = t.checked; $('span', t.parentElement).textContent = t.checked ? 'Received' : 'Missing'; save(); render(); }
+});
+document.addEventListener('input', ev => { if (ev.target.id === 'q') { q = ev.target.value; missOnly = false; drawRows(); } });
+dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); });
+addEventListener('storage', e => { if (e.key === STORE && e.newValue) { D = JSON.parse(e.newValue); render(); } }); // a face scan in another tab shows here at once
+setInterval(() => { const c = $('#clock'); if (c) c.textContent = hm(nowMin()); }, 5000);
+render();
+</script>
+</body>
+</html>
