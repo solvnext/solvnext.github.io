@@ -1,0 +1,23 @@
+These are free stock photos. The people shown are models or strangers, not real staff or clients of SolvNext.
+For a real business, replace them with its own photos.
+Pexels License: https://www.pexels.com/license/   Unsplash License: https://unsplash.com/license
+
+dha           https://www.pexels.com/photo/18273285/  (Pexels License)
+dusk2         https://www.pexels.com/photo/27937606/  (Pexels License)
+build         https://images.unsplash.com/photo-1541888946425-d81bb19240f5  (Unsplash License)
+int8          https://images.unsplash.com/photo-1600585154084-4e5fe7c39198  (Unsplash License)
+villa1        https://www.pexels.com/photo/23947751/  (Pexels License)
+villa2        https://images.unsplash.com/photo-1686164748327-f659bf9cdba0  (Unsplash License)
+villa4        https://www.pexels.com/photo/16240077/  (Pexels License)
+villa5        https://www.pexels.com/photo/39909213/  (Pexels License)
+villa7        https://www.pexels.com/photo/36871546/  (Pexels License)
+apt1          https://www.pexels.com/photo/14297175/  (Pexels License)
+apt2          https://www.pexels.com/photo/18559073/  (Pexels License)
+int1          https://www.pexels.com/photo/18246434/  (Pexels License)
+int2          https://www.pexels.com/photo/27822512/  (Pexels License)
+int3          https://www.pexels.com/photo/27923187/  (Pexels License)
+int4          https://www.pexels.com/photo/27822509/  (Pexels License)
+int5          https://www.pexels.com/photo/18246428/  (Pexels License)
+int6          https://images.unsplash.com/photo-1507089947368-19c1da9775ae  (Unsplash License)
+city          https://www.pexels.com/photo/12912453/  (Pexels License)
+int7          https://images.unsplash.com/photo-1613545325278-f24b0cae1224  (Unsplash License)

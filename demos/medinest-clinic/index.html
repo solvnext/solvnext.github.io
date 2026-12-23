@@ -1,340 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MediNest Family Clinic — Lahore</title>
-<meta name="claude:search" content="A demo clinic website for a fictional family clinic called MediNest in Lahore. Calm white and teal design with an animated heartbeat illustration, services, a doctors list, clinic timings, an appointment form with time slots that sends the booking on WhatsApp, and FAQs. Built by SolvNext as a sample design.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MediNest. Family clinic in DHA Lahore</title><meta name="description" content="MediNest is a clinic website demo by SolvNext: doctors, free slots and online appointments."><meta name="theme-color" content="#dcedf4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit.css">
 <style>
-:root{color-scheme:light;--bg:#f6fafb;--card:#ffffff;--ink:#0f2a33;--mute:#4f6770;--t:#0e8f8a;--t2:#0b6f6b;--soft:#e3f4f3;--line:#dce9ec;--blue:#2f6fed}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.03em;font-weight:800}
-h2{font-size:clamp(32px,4.4vw,48px)}p{margin:0}a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}section{padding:84px 0}
-.eyebrow{color:var(--t);font-weight:700;font-size:14px}
-.lead{color:var(--mute);font-size:17px;max-width:560px;margin-top:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer;border:0;background:var(--t);color:#fff;transition:background .2s,transform .2s}
-.btn:hover{background:var(--t2);transform:translateY(-2px)}.btn.o{background:var(--card);color:var(--t2);border:1.5px solid var(--line)}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-
-<style>
-.demo{background:var(--ink);color:#fff;font-size:13px;font-weight:600;text-align:center;padding:8px 14px}.demo a{color:#7fe3dc}
-nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:70px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px;font-weight:800;letter-spacing:-.03em}
-.links{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:15px;color:var(--mute)}.links a{text-decoration:none}.links a:hover{color:var(--ink)}
-nav .btn{min-height:44px;padding:0 18px;font-size:15px}
-@media(max-width:860px){.links{display:none}nav .btn{margin-left:auto}}
-</style>
-<div class="demo">Demo website by SolvNext. <a href="../../">Get one for your clinic →</a></div>
-<nav><div class="wrap">
-  <a class="logo" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#0e8f8a"/><path d="M13 8h6v5h5v6h-5v5h-6v-5H8v-6h5Z" fill="#fff"/></svg>MediNest</a>
-  <div class="links"><a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#timings">Timings</a><a href="#faq">FAQ</a></div>
-  <a class="btn" href="#book">Book appointment</a>
-</div></nav>
-
-<style>
-.hero{padding:64px 0 70px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px;align-items:center}
-.hero h1{font-size:clamp(44px,6.4vw,78px);letter-spacing:-.045em}
-.hero h1 span{color:var(--t)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.trust{display:flex;flex-wrap:wrap;gap:26px;margin-top:36px}.trust div{font-size:14px;color:var(--mute)}.trust b{display:block;font-size:26px;color:var(--ink);letter-spacing:-.03em}
-.art{position:relative;border-radius:32px;background:linear-gradient(160deg,#e3f4f3,#d6ecfb);aspect-ratio:1/1;max-width:470px;width:100%;justify-self:center;overflow:hidden}
-.art .mon{position:absolute;left:10%;right:10%;top:22%;height:42%;border-radius:22px;background:#0f2a33;padding:18px;box-shadow:0 30px 60px -30px rgba(15,42,51,.6)}
-.art .mon span{font-size:12px;color:#7fe3dc;font-weight:700}.art .mon b{position:absolute;right:18px;top:14px;color:#fff;font-size:28px}
-.pulse{position:absolute;left:18px;right:18px;bottom:22px;height:70px}
-.pulse path{stroke-dasharray:600;stroke-dashoffset:600;animation:beat 2.6s linear infinite}
-@keyframes beat{to{stroke-dashoffset:0}}
-.chip{position:absolute;background:#fff;border-radius:16px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 14px 30px -16px rgba(15,42,51,.45);display:flex;align-items:center;gap:8px;animation:fl 5s ease-in-out infinite}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--t)}
-@keyframes fl{50%{transform:translateY(-8px)}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:360px}}
-</style>
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <p class="eyebrow">Family clinic · DHA Phase 5, Lahore</p>
-    <h1 style="margin-top:14px">Care that <span>listens</span>, for your whole family.</h1>
-    <p class="lead">Experienced doctors for adults, children and women's health, with same-day appointments, an in-house lab and home sample collection.</p>
-    <div class="cta"><a class="btn" href="#book">Book an appointment</a><a class="btn o" href="#doctors">Meet our doctors</a></div>
-    <div class="trust"><div><b>6 days</b>a week, morning & evening</div><div><b>Same day</b>appointments</div><div><b>Home</b>lab sample collection</div></div>
-  </div>
-  <div class="art" aria-hidden="true">
-    <div class="mon"><span>HEART RATE</span><b>72</b>
-      <svg class="pulse" viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 40h70l12-26 16 52 14-38 10 12h60l10-20 14 34 10-16h84" fill="none" stroke="#7fe3dc" stroke-width="3" stroke-linejoin="round"/></svg></div>
-    <div class="chip" style="left:7%;top:8%"><i></i>Dr. available today</div>
-    <div class="chip" style="right:6%;bottom:16%;animation-delay:-2s"><i style="background:#2f6fed"></i>Lab report ready</div>
-    <div class="chip" style="left:12%;bottom:7%;animation-delay:-3.5s"><i style="background:#f59e0b"></i>Next slot 5:30 pm</div>
-  </div>
-</div></header>
-
-<style>
-#services{background:var(--card);border-block:1px solid var(--line)}
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
-.sv{border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:10px;transition:transform .25s,box-shadow .25s}
-.sv:hover{transform:translateY(-4px);box-shadow:0 20px 40px -26px rgba(15,42,51,.4)}
-.sv i{width:52px;height:52px;border-radius:15px;display:grid;place-items:center}
-.sv h3{font-size:20px}.sv p{color:var(--mute);font-size:15px}
-@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="services"><div class="wrap">
-  <p class="eyebrow">What we treat</p><h2 style="margin-top:10px">Services under one roof</h2>
-  <div class="svc" id="svcList"></div>
-</div></section>
-
-<style>
-.docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
-.doc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.av{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff}
-.doc h3{font-size:19px;margin-top:6px}.doc .sp{color:var(--t);font-weight:700;font-size:14px}.doc p{color:var(--mute);font-size:14px}
-.doc .fee{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}.doc .fee b{font-size:16px}
-.doc button{min-height:42px;padding:0 14px;border-radius:12px;border:0;background:var(--soft);color:var(--t2);font:700 14px Manrope,sans-serif;cursor:pointer}.doc button:hover{background:var(--t);color:#fff}
-@media(max-width:980px){.docs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.docs{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="doctors"><div class="wrap">
-  <p class="eyebrow">Our team</p><h2 style="margin-top:10px">Doctors you can trust</h2>
-  <div class="docs" id="docList"></div>
-  <p style="color:var(--mute);font-size:13px;margin-top:14px">Doctor names, timings and fees are sample content.</p>
-</div></section>
-
-<style>
-#timings{background:var(--card);border-block:1px solid var(--line)}
-#timings .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:44px;align-items:center}
-.tt{border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.tt div{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:15px}.tt div:last-child{border:0}
-.tt div.today{background:var(--soft);font-weight:700}.tt span{color:var(--mute)}.tt .closed{color:#c2410c}
-@media(max-width:860px){#timings .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="timings"><div class="wrap">
-  <div><p class="eyebrow">Opening hours</p><h2 style="margin-top:10px">When we're open</h2><p class="lead">Walk-ins are welcome, but booking ahead means no waiting. Emergencies should go straight to the nearest hospital.</p></div>
-  <div class="tt" id="tt"></div>
-</div></section>
-
-<style>
-#book .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:start}
-form{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mute)}
-input,select,textarea{font:16px Manrope,sans-serif;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%}
-textarea{min-height:84px;resize:vertical}.full{grid-column:1/-1}
-.slots{display:flex;flex-wrap:wrap;gap:8px}
-.slots button{min-height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}
-.slots button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff}
-.note{font-size:14px;color:var(--mute)}
-@media(max-width:860px){#book .wrap{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="book"><div class="wrap">
-  <div><p class="eyebrow">Appointments</p><h2 style="margin-top:10px">Book in under a minute</h2><p class="lead">Choose your doctor, a date and a time. We'll confirm your appointment on WhatsApp.</p>
-    <div class="trust"><div><b>No queue</b>Booked patients go first</div><div><b>Reminder</b>Sent a day before</div></div></div>
-  <form id="bookForm">
-    <label class="full">Doctor<select id="bDoc"></select></label>
-    <label>Date<input type="date" id="bDate" required></label>
-    <label>Patient name<input id="bName" required autocomplete="name"></label>
-    <div class="full"><span class="note" style="font-weight:600">Time</span><div class="slots" id="slots" role="group" aria-label="Time slot" style="margin-top:6px"></div></div>
-    <label>Phone<input id="bPhone" type="tel" required autocomplete="tel" placeholder="03xx xxxxxxx"></label>
-    <label>Age<input id="bAge" type="number" min="0" max="120" inputmode="numeric"></label>
-    <label class="full">Reason for visit (optional)<textarea id="bNote" placeholder="Fever, follow-up, check-up…"></textarea></label>
-    <button class="btn full" type="submit">Request appointment on WhatsApp</button>
-    <p class="note full" id="bMsg" aria-live="polite"></p>
-  </form>
-</div></section>
-
-<style>
-#faq{background:var(--card);border-top:1px solid var(--line)}
-.faq{display:grid;gap:10px;margin-top:30px;max-width:820px}
-details{border:1px solid var(--line);border-radius:16px;padding:4px 20px;background:var(--bg)}
-summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::after{content:"+";color:var(--t);font-size:22px;line-height:1}details[open] summary::after{content:"−"}
-details p{color:var(--mute);padding-bottom:16px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-/* SolvNext motion kit */
-.mprog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:9999;pointer-events:none}
-@keyframes mIn{from{opacity:0;transform:translateY(24px)}}
-@keyframes mPop{from{opacity:0;transform:translateY(14px) scale(.97)}}
-@keyframes mBump{0%{transform:scale(1)}35%{transform:scale(1.45)}70%{transform:scale(.9)}100%{transform:scale(1)}}
-.m-in{animation:mIn .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
-.mo .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.mo .rv.in{opacity:1;transform:none}
-.mo [data-mwait]>*{opacity:0}
-.m-li{animation:mIn .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*55ms)}
-.m-bump{animation:mBump .5s cubic-bezier(.3,1.6,.5,1)}
-.mlift{transition:translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-@media(hover:hover){.mlift:hover{translate:0 -5px;box-shadow:0 18px 40px -18px rgba(0,0,0,.28)}}
-.mo .btn:active,.mo .cartbtn:active,.mo .bookbtn:active,.mo .add:active{scale:.96}
-.mo dialog[open]{animation:mPop .35s cubic-bezier(.2,.7,.2,1)}
-.mdot{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;z-index:9998;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-</style>
-<section id="faq"><div class="wrap">
-  <p class="eyebrow">Questions</p><h2 style="margin-top:10px">Good to know</h2>
-  <div class="faq">
-    <details><summary>Do I need an appointment?</summary><p>Walk-ins are welcome, but patients with a booking are seen first, so booking saves you waiting time.</p></details>
-    <details><summary>Can you collect lab samples from home?</summary><p>Yes. Send us your test list on WhatsApp and our technician will visit at your chosen time. Reports are shared on WhatsApp.</p></details>
-    <details><summary>Do you see children?</summary><p>Yes, our paediatrician sees babies and children every day except Sunday.</p></details>
-    <details><summary>What should I bring?</summary><p>Your CNIC, any previous prescriptions and reports, and a list of medicines you take.</p></details>
-  </div>
-</div></section>
-<footer><div class="wrap"><span>© <span id="yr"></span> MediNest Family Clinic. All details are sample content.</span><span>Website by <a href="../../">SolvNext</a></span></div></footer>
-
-<script>
-{
-  const WHATSAPP = '923154280937'; // demo: bookings go to SolvNext
-  const $ = id => document.getElementById(id);
-  const IC = {
-    gp: '<path d="M6 3v6a6 6 0 0 0 12 0V3M12 15v3a3 3 0 0 0 6 0v-2"/><circle cx="18" cy="14" r="2"/>',
-    kid: '<circle cx="12" cy="7" r="3.5"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/>',
-    woman: '<circle cx="12" cy="8" r="4"/><path d="M12 12v9M9 18h6"/>',
-    skin: '<path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10Z"/>',
-    tooth: '<path d="M7 4c-2 0-3 2-3 4 0 4 2 5 2 9 0 2 1 4 2 4s2-3 2-5 1-2 2-2 2 0 2 2 1 5 2 5 2-2 2-4c0-4 2-5 2-9 0-2-1-4-3-4-2 0-3 1-5 1S9 4 7 4Z"/>',
-    lab: '<path d="M9 3h6M10 3v6L5 19a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-10V3"/><path d="M7 15h10"/>'
-  };
-  const SVC = [
-    ['gp', 'General physician', 'Fever, flu, blood pressure, diabetes and routine check-ups.', '#e3f4f3', '#0e8f8a'],
-    ['kid', 'Children', 'Baby check-ups, vaccinations advice and childhood illnesses.', '#e7efff', '#2f6fed'],
-    ['woman', "Women's health", 'Gynae consultations, pregnancy care and follow-ups.', '#fdecef', '#d6336c'],
-    ['skin', 'Skin', 'Acne, allergies, rashes and hair-fall consultations.', '#fff4e0', '#d97706'],
-    ['tooth', 'Dental', 'Check-ups, scaling, fillings and tooth pain.', '#eef2f7', '#475569'],
-    ['lab', 'Lab & home sampling', 'Blood tests in-house or collected from your home.', '#e8f6ee', '#15803d']
-  ];
-  $('svcList').innerHTML = SVC.map(([k, t, d, bg, c]) => `<article class="sv"><i style="background:${bg}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg></i><h3>${t}</h3><p>${d}</p></article>`).join('');
-
-  const DOCS = [
-    { id: 'd1', name: 'Dr. Ayesha Malik', sp: 'General Physician', info: 'MBBS, FCPS · 12 years', days: 'Mon–Sat, 10 am – 2 pm', fee: 2000, col: '#0e8f8a', slots: ['10:00 am', '10:30 am', '11:00 am', '11:30 am', '12:00 pm', '1:00 pm'] },
-    { id: 'd2', name: 'Dr. Hamza Qureshi', sp: 'Paediatrician', info: 'MBBS, DCH · 9 years', days: 'Mon–Sat, 5 pm – 9 pm', fee: 2500, col: '#2f6fed', slots: ['5:00 pm', '5:30 pm', '6:00 pm', '7:00 pm', '7:30 pm', '8:30 pm'] },
-    { id: 'd3', name: 'Dr. Sana Rehman', sp: 'Gynaecologist', info: 'MBBS, MCPS · 15 years', days: 'Mon, Wed, Fri · 4 pm – 8 pm', fee: 3000, col: '#d6336c', slots: ['4:00 pm', '4:30 pm', '5:30 pm', '6:00 pm', '7:00 pm'] },
-    { id: 'd4', name: 'Dr. Bilal Ahmed', sp: 'Dermatologist', info: 'MBBS, FCPS · 8 years', days: 'Tue, Thu, Sat · 6 pm – 9 pm', fee: 2500, col: '#d97706', slots: ['6:00 pm', '6:30 pm', '7:30 pm', '8:00 pm'] }
-  ];
-  const ini = n => n.replace('Dr. ', '').split(' ').map(w => w[0]).join('');
-  $('docList').innerHTML = DOCS.map(d => `<article class="doc"><div class="av" style="background:${d.col}" aria-hidden="true">${ini(d.name)}</div><h3>${d.name}</h3><span class="sp">${d.sp}</span><p>${d.info}<br>${d.days}</p><div class="fee"><b>Rs ${d.fee.toLocaleString('en-PK')}</b><button type="button" data-pick="${d.id}">Book</button></div></article>`).join('');
-  $('bDoc').innerHTML = DOCS.map(d => `<option value="${d.id}">${d.name} — ${d.sp}</option>`).join('');
-
-  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], todayIdx = new Date().getDay();
-  $('tt').innerHTML = DAYS.map((d, i) => `<div class="${i === todayIdx ? 'today' : ''}"><b>${d}${i === todayIdx ? ' (today)' : ''}</b>${i === 0 ? '<span class="closed">Closed</span>' : '<span>10 am – 2 pm · 5 pm – 9 pm</span>'}</div>`).join('');
-
-  let slot = '';
-  const renderSlots = () => { const d = DOCS.find(x => x.id === $('bDoc').value); if (!d.slots.includes(slot)) slot = ''; $('slots').innerHTML = d.slots.map(s => `<button type="button" data-slot="${s}" aria-pressed="${s === slot}">${s}</button>`).join(''); };
-  $('bDoc').addEventListener('change', renderSlots);
-  document.addEventListener('click', e => {
-    const p = e.target.closest('[data-pick]'), s = e.target.closest('[data-slot]');
-    if (p) { $('bDoc').value = p.dataset.pick; renderSlots(); document.getElementById('book').scrollIntoView({ behavior: 'smooth' }); }
-    if (s) { slot = s.dataset.slot; renderSlots(); }
-  });
-  const pad = n => String(n).padStart(2, '0'), t = new Date();
-  $('bDate').min = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`; $('bDate').value = $('bDate').min;
-  $('bookForm').addEventListener('submit', e => {
-    e.preventDefault();
-    if (!slot) { $('bMsg').textContent = 'Please choose a time slot.'; return; }
-    const d = DOCS.find(x => x.id === $('bDoc').value);
-    const msg = `Assalam o Alaikum MediNest, I'd like to book an appointment.\nDoctor: ${d.name} (${d.sp})\nDate: ${$('bDate').value}\nTime: ${slot}\nPatient: ${$('bName').value.trim()}` + ($('bAge').value ? `, ${$('bAge').value} years` : '') + `\nPhone: ${$('bPhone').value.trim()}` + ($('bNote').value.trim() ? `\nReason: ${$('bNote').value.trim()}` : '');
-    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    $('bMsg').textContent = 'WhatsApp opened with your request. Send it and we will confirm your appointment.';
-  });
-  renderSlots();
-  $('yr').textContent = t.getFullYear();
-}
-</script>
-<script>window.MOTION = {"color": "#0e8f8a", "hero": ".hero .wrap > div:first-child > *, .hero .art", "art": ".hero .art", "reveal": "#timings .wrap > div:first-child, #book .wrap > *, section .eyebrow, section h2, .faq > *", "lists": "#svcList, #docList, #tt, #slots", "lift": ".sv, .doc", "badge": "", "count": ".trust b"};
-(() => {
-  const C = window.MOTION || {};
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('mo');
-  const all = s => s ? [...document.querySelectorAll(s)] : [];
-  const ease = t => 1 - Math.pow(1 - t, 3);
-
-  // scroll progress + gentle parallax on the hero art
-  const bar = document.createElement('div'); bar.className = 'mprog'; bar.style.background = C.color || '#888'; document.body.appendChild(bar);
-  const art = all(C.art); let busy = false;
-  const onScroll = () => { if (busy) return; busy = true; requestAnimationFrame(() => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
-    const y = Math.min(scrollY, 900); art.forEach(a => { a.style.translate = `0 ${(y * 0.12).toFixed(1)}px`; });
-    busy = false; }); };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // count-up for numbers such as "35 min" or "6 days"
-  const counted = new WeakSet();
-  const countUp = el => {
-    if (counted.has(el) || el.children.length) return; counted.add(el);
-    const m = el.textContent.match(/^(\D*)(\d[\d,]*)([\s\S]*)$/); if (!m) return;
-    const end = +m[2].replace(/,/g, ''); if (!end || end > 1e6) return;
-    const t0 = performance.now(), dur = 1100;
-    const step = now => { const p = Math.min(1, (now - t0) / dur); el.textContent = m[1] + Math.round(end * ease(p)).toLocaleString('en-PK') + m[3]; if (p < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  };
-  const countIn = root => all(C.count).filter(el => root.contains(el)).forEach(countUp);
-
-  // staggered list items: only new items animate, so +/- buttons don't replay everything
-  const keyOf = c => ((c.querySelector('h3,h4') || c.firstElementChild || c).textContent || '').trim().slice(0, 60) + '|' + c.className.replace(/\bm-li\b|\bmlift\b/g, '');
-  const stag = list => {
-    const prev = list._mkeys || new Set(), next = new Set(); let i = 0;
-    [...list.children].forEach(c => {
-      const k = keyOf(c); next.add(k);
-      if (C.lift && c.matches(C.lift)) c.classList.add('mlift');
-      if (prev.has(k)) return;
-      c.classList.remove('m-li'); void c.offsetWidth;
-      c.style.setProperty('--i', Math.min(i++, 12)); c.classList.add('m-li');
-    });
-    list._mkeys = next;
-  };
-
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; const t = e.target; io.unobserve(t);
-    if (t.hasAttribute('data-mwait')) { t.removeAttribute('data-mwait'); stag(t); countIn(t); }
-    else { t.classList.add('in'); setTimeout(() => countIn(t), 200); }
-  }), { rootMargin: '0px 0px -40px 0px', threshold: 0.04 });
-
-  // hero entrance
-  all(C.hero).forEach((el, i) => { el.classList.add('m-in'); el.style.setProperty('--d', (0.06 + i * 0.09).toFixed(2) + 's'); });
-  setTimeout(() => all(C.count).filter(el => el.closest('.m-in')).forEach(countUp), 500);
-
-  // lists
-  all(C.lists).forEach(list => {
-    if (list.getBoundingClientRect().top < innerHeight) stag(list);
-    else { list.setAttribute('data-mwait', ''); io.observe(list); }
-    new MutationObserver(() => { if (!list.hasAttribute('data-mwait')) stag(list); }).observe(list, { childList: true });
-  });
-
-  // reveal on scroll
-  all(C.reveal).forEach(el => {
-    if (el.closest('.rv,.m-in,[data-mwait]') || (C.lists && el.closest(C.lists))) return;
-    el.classList.add('rv');
-    const sib = [...el.parentElement.children].filter(x => x.classList.contains('rv'));
-    el.style.setProperty('--d', (Math.min(sib.indexOf(el), 5) * 0.08).toFixed(2) + 's');
-    io.observe(el);
-  });
-  all(C.lift).forEach(el => el.classList.add('mlift'));
-
-  // cart badge: bump + a dot that flies from the tapped button
-  let lastClick = { t: 0 };
-  document.addEventListener('pointerdown', e => { lastClick = { t: performance.now(), x: e.clientX, y: e.clientY }; }, true);
-  all(C.badge).forEach(b => {
-    let last = +b.textContent || 0;
-    new MutationObserver(() => {
-      const v = +b.textContent || 0; if (v === last) return;
-      const up = v > last; last = v;
-      const go = () => { b.classList.remove('m-bump'); void b.offsetWidth; b.classList.add('m-bump'); };
-      const r = b.getBoundingClientRect();
-      if (up && performance.now() - lastClick.t < 900 && r.width && lastClick.x !== undefined) {
-        const d = document.createElement('div'); d.className = 'mdot'; d.style.background = C.color || '#888'; document.body.appendChild(d);
-        const tx = r.left + r.width / 2, ty = r.top + r.height / 2;
-        const a = d.animate([
-          { transform: `translate(${lastClick.x}px,${lastClick.y}px) scale(1)`, opacity: 1 },
-          { transform: `translate(${(lastClick.x + tx) / 2}px,${Math.min(lastClick.y, ty) - 90}px) scale(1.15)`, opacity: 1, offset: 0.5 },
-          { transform: `translate(${tx}px,${ty}px) scale(.4)`, opacity: .6 }
-        ], { duration: 650, easing: 'cubic-bezier(.45,0,.3,1)' });
-        a.onfinish = () => { d.remove(); go(); };
-      } else go();
-    }).observe(b, { childList: true, characterData: true, subtree: true });
-  });
-})();
-</script>
-</body>
-</html>
+:root{--bg:#dcedf4;--ink:#0c2f40;--ac:#ff7657;--on:#0c2f40;--line:#a9c8d5;--mut:#3f6273;--r:14px;--hf:'Bricolage Grotesque',sans-serif;--bf:Figtree,sans-serif;--hw:800;--ht:-.045em}
+.hero{min-height:calc(100svh - var(--db));padding-top:92px;display:flex;flex-direction:column}
+.hero .top{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 60px;align-items:end;margin-bottom:30px}
+.hero h1{font-size:clamp(46px,6.3vw,98px);line-height:.94}
+.hero .chips span{min-height:46px;background:#fff;box-shadow:none}.hero .chips :checked+span{background:var(--ink)}
+.docs{flex:1;display:flex;gap:10px;min-height:430px;padding:0 10px}
+.doc{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:28px 28px 0 0;transition:flex-grow .8s cubic-bezier(.16,1,.3,1);cursor:pointer;background:var(--c)}
+.doc.on{flex-grow:2.5;cursor:default}
+.doc img{position:absolute;bottom:0;left:50%;height:92%;width:auto;max-width:none;transform:translateX(-50%);transition:left .8s cubic-bezier(.16,1,.3,1);animation:rise 1s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d)}@keyframes rise{from{transform:translate(-50%,100%)}}
+.doc.on img{left:71%}
+.doc .t{position:absolute;left:28px;top:28px;bottom:26px;width:260px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s}.doc.on .t{opacity:1;visibility:visible;transition:opacity .5s .35s}
+.doc h2{font-size:clamp(30px,3vw,46px)}.doc .t p{font-weight:500;margin-top:8px}.doc .t .nx{margin-top:auto;margin-bottom:14px;font-weight:700;font-size:20px;line-height:1.25}.doc .nx small{display:block;font-weight:500;font-size:15.5px}
+.doc .tab{position:absolute;left:14px;right:14px;top:18px;font-weight:700;text-align:center;line-height:1.2;transition:opacity .2s}.doc.on .tab{opacity:0}.doc .hit{position:absolute;inset:0;z-index:2}.doc.on .hit{display:none}
+#visit{height:480vh;background:var(--ink);color:#fff}
+#track{position:absolute;inset:0;width:400vw;will-change:transform}#track svg{position:absolute;left:0;top:0;width:100%;height:100%}#track path{fill:none;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}#pulse{will-change:clip-path}
+.st{position:absolute;top:0;height:100%;width:100vw;padding:0 max(40px,calc(50vw - 640px))}.st h2{font-size:clamp(44px,6.6vw,104px);position:absolute;top:15vh;max-width:9em}.st p{position:absolute;bottom:11vh;max-width:22em;font-size:20px}.st img{position:absolute;right:max(40px,calc(50vw - 640px));bottom:11vh;width:min(38vw,540px);height:46vh;object-fit:cover;border-radius:24px}
+#treat{background:#fff;padding:120px 0}.sh{font-size:clamp(46px,6.4vw,100px);margin-bottom:44px}
+.sv{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.sv article{position:relative;overflow:hidden;border-radius:24px;min-height:330px;color:#fff;display:flex;align-items:flex-end;grid-column:span 4}.sv article:nth-child(1){grid-column:span 8}.sv article:nth-child(6){grid-column:span 12}.sv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}.sv article:hover img{transform:scale(1.06)}.sv article::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(6,28,40,.9))}.sv div{position:relative;z-index:1;padding:24px 26px}.sv h3{font-size:31px}.sv p{margin-top:5px;max-width:25em}
+#hours{padding:110px 0}.hr{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:start}.hr dl{display:grid}.hr dl div{display:flex;justify-content:space-between;gap:20px;padding:14px 18px;border-radius:14px;font-weight:500}.hr dl .now{background:var(--ink);color:#fff;font-weight:700}.hr p{font-size:20px;max-width:24em}
+#book{background:#fff;padding:120px 0}.bk{display:grid;grid-template-columns:1.35fr 1fr;gap:70px;align-items:start}
+.dp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.dp label{position:relative;cursor:pointer}.dp input{position:absolute;opacity:0}.dp span{display:block;border-radius:18px;overflow:hidden;background:var(--c);text-align:center;font-weight:700;line-height:1.2;padding:12px 8px;box-shadow:inset 0 0 0 0 var(--ink);transition:box-shadow .2s;height:100%}.dp img{height:118px;width:auto;max-width:none;margin:0 auto -4px;position:relative;left:50%;transform:translateX(-50%);margin-left:0}.dp small{display:block;font-weight:500}.dp :checked+span{box-shadow:inset 0 0 0 4px var(--ink)}.dp :focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.card{position:sticky;top:110px;background:var(--bg);border-radius:28px;padding:30px;overflow:hidden}.card h3{font-size:36px;margin-bottom:12px}.card p{font-size:18.5px}.card svg{width:calc(100% + 60px);margin:18px -30px;display:block;max-width:none}.card path{fill:none;stroke:var(--ac);stroke-width:4;stroke-linejoin:round}.card .fee{font-weight:700;font-size:24px}
+#faq{padding:100px 40px;display:grid;grid-template-columns:1fr 1.4fr;gap:40px 70px}details{border-top:2px solid var(--ink);padding:18px 0}details:last-child{border-bottom:2px solid var(--ink)}summary{font-weight:700;font-size:21px;cursor:pointer;min-height:30px}details p{padding-top:8px;max-width:38em}
+footer{background:var(--ink);color:#fff;padding:50px 0}footer .wrap{display:flex;gap:14px 40px;flex-wrap:wrap;align-items:end}footer .d{font-size:clamp(50px,8vw,120px);margin-right:auto}
+@media(max-width:900px){.hero{padding-top:84px}.hero .top{grid-template-columns:minmax(0,1fr);gap:18px;margin-bottom:18px}.hero .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:0 18px;scrollbar-width:none}.hero .chips label{flex-shrink:0}.docs{gap:6px;padding:0 6px;min-height:430px}.doc{border-radius:20px 20px 0 0}.doc.on{flex-grow:6.4}.doc img{height:64%}.doc.on img{left:58%;height:62%}.doc .t{left:18px;top:18px;right:14px;width:auto;bottom:16px}.doc h2{font-size:27px}.doc .t p{font-size:15.5px;margin-top:4px}.doc .t .nx{background:#fff;border-radius:12px;padding:9px 14px;font-size:17px;margin-bottom:8px;z-index:1}.doc .btn{z-index:1}.doc .tab{writing-mode:vertical-rl;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+.st h2{top:12vh;font-size:46px}#track svg{top:-15vh}.st img{width:auto;left:18px;right:18px;height:30vh;bottom:18vh}.st p{left:18px;bottom:5vh;font-size:18px;right:18px}.st{padding:0 18px}
+#treat,#book,#hours{padding:76px 0}.sv{grid-template-columns:1fr}.sv article,.sv article:nth-child(n){grid-column:auto;min-height:230px}.hr,.bk,#faq{grid-template-columns:1fr;gap:34px}.dp{grid-template-columns:1fr 1fr}.card{position:static}#faq{padding:70px 18px}}
+.calm #visit{height:auto}.calm #visit .pin{height:auto;position:static}.calm #track{position:static;width:auto}.calm #track svg,.calm .st img{display:none}.calm .st{position:static;height:auto;width:auto;padding-block:26px}.calm .st h2,.calm .st p{position:static;margin-bottom:10px}
+</style></head><body>
+<div class="demo">Demo website by SolvNext. No real appointments are taken. <a href="../../#pricing">Get one for your clinic</a></div>
+<header id="head"><div class="bar"><a class="logo d" href="#top">MediNest</a><nav aria-label="Main"><a href="#treat">What we treat</a><a href="#hours">Timings</a><a href="#faq">Questions</a></nav><a class="hb" href="#book">Book a visit</a></div></header>
+<main id="top">
+<section class="hero"><div class="wrap top" style="width:100%"><h1>Who do you need to see today?</h1><div><p style="font-weight:700;margin-bottom:10px">Tell us what is wrong</p><div class="chips" id="need"></div></div></div><div class="docs" id="docs"></div></section>
+<section id="visit" aria-label="How a visit works"><div class="pin"><div id="track"><svg viewBox="0 0 4000 1000" preserveAspectRatio="none" aria-hidden="true"><path stroke="#24566c" d=""/></svg><svg id="pulse" viewBox="0 0 4000 1000" preserveAspectRatio="none" aria-hidden="true"><path stroke="#ff7657" d=""/></svg></div></div></section>
+<section id="treat"><div class="wrap"><h2 class="sh">What we treat</h2><div class="sv" id="sv"></div></div></section>
+<section id="hours"><div class="wrap hr"><div><h2 class="sh" id="openNow" style="margin-bottom:18px"></h2><p>Main Boulevard, DHA Phase 5, Lahore. Walk in any time we are open, or book ahead and skip the wait. In an emergency, go to the nearest hospital.</p></div><dl id="week"></dl></div></section>
+<section id="book"><div class="wrap bk"><form id="bf" novalidate><h2 class="sh">Book a visit</h2><fieldset><legend>Doctor</legend><div class="dp" id="dp"></div></fieldset><fieldset><legend>Day</legend><div class="chips" id="ds"></div></fieldset><fieldset><legend>Time</legend><div class="chips" id="ts"></div></fieldset><div class="f2" id="who"></div><button class="btn full">Book this visit</button></form><aside class="card" id="card" role="status"></aside></div></section>
+<section id="faq" class="wrap"><h2 class="sh">Good to know</h2><div><details open><summary>Do I need an appointment?</summary><p>No, walk-ins are welcome. Booked patients are seen first.</p></details><details><summary>Can you collect lab samples from home?</summary><p>Yes, anywhere in DHA and nearby. Reports come to you on WhatsApp.</p></details><details><summary>What should I bring?</summary><p>Old prescriptions, recent test reports and a list of any medicines you take.</p></details></div></section>
+</main>
+<footer><div class="wrap"><div class="d" aria-hidden="true">MediNest</div><p class="foot">Sample clinic. Doctors, fees and timings are made up, and the people shown are stock models. <a href="CREDITS.txt">Photo credits</a>. <a href="../../">Website by SolvNext</a></p></div></footer>
+<div id="toast" role="status"></div><script src="../kit.js" defer></script><script src="app.js" defer></script></body></html>

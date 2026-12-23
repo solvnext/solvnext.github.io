@@ -1,345 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skyline Estates — Property in Lahore</title>
-<meta name="claude:search" content="A demo real estate website for a fictional agency called Skyline Estates in Lahore. Navy and gold design with an illustrated city skyline, a property search with buy or rent, area, type and budget filters, listing cards with saved favourites, a property detail window with WhatsApp enquiry, and an installment calculator. Built by SolvNext as a sample design.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skyline Estates. Houses, apartments and plots in Lahore</title><meta name="description" content="Skyline Estates is a real estate website demo by SolvNext: walk-through, property search, payment plans and site visits."><meta name="theme-color" content="#e7e5e0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit.css">
 <style>
-:root{color-scheme:light;--navy:#0f1d36;--navy2:#172a4d;--bg:#f7f4ee;--card:#ffffff;--ink:#121a2b;--mute:#5d6577;--gold:#c79b3b;--gold2:#e6c070;--line:#e6dfd2}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sora,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.03em;font-weight:600}
-h2{font-size:clamp(30px,4.2vw,46px)}p{margin:0}a{color:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}section{padding:84px 0}
-.eyebrow{color:var(--gold);font-weight:600;font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;font:600 15px Sora,sans-serif;text-decoration:none;cursor:pointer;border:0;background:var(--gold);color:var(--navy);transition:background .2s,transform .2s}
-.btn:hover{background:var(--gold2);transform:translateY(-2px)}.btn.n{background:var(--navy);color:#fff}.btn.n:hover{background:var(--navy2)}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-
-<style>
-.demo{background:var(--gold);color:var(--navy);font-size:13px;font-weight:600;text-align:center;padding:8px 14px}
-nav{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff}
-nav .wrap{display:flex;align-items:center;gap:22px;height:70px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:21px;font-weight:600;letter-spacing:-.02em}
-.links{display:flex;gap:24px;margin-left:auto;font-size:14px;color:#c9d2e3}.links a{text-decoration:none}.links a:hover{color:#fff}
-.favbtn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #2b3d63;background:transparent;color:#fff;font:600 14px Sora,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer}
-.favbtn b{min-width:22px;height:22px;border-radius:99px;background:var(--gold);color:var(--navy);font-size:12px;display:grid;place-items:center;padding:0 6px}
-@media(max-width:860px){.links{display:none}.favbtn{margin-left:auto}}
-</style>
-<div class="demo">Demo website by SolvNext. <a href="../../">Get one for your agency →</a></div>
-<nav><div class="wrap">
-  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="12" width="8" height="17" fill="#c79b3b"/><rect x="12" y="4" width="8" height="25" fill="#e6c070"/><rect x="21" y="9" width="8" height="20" fill="#c79b3b"/></svg>Skyline Estates</a>
-  <div class="links"><a href="#listings">Properties</a><a href="#calc">Installments</a><a href="#why">Why us</a><a href="#contact">Contact</a></div>
-  <button class="favbtn" id="favBtn" type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11Z"/></svg>Saved <b id="favCount">0</b></button>
-</div></nav>
-
-<style>
-.hero{background:var(--navy);color:#fff;padding:60px 0 0;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(40px,6vw,74px);max-width:13ch}
-.hero h1 span{color:var(--gold2)}
-.hero p{color:#c9d2e3;font-size:17px;max-width:520px;margin-top:18px}
-.sky{display:block;width:100%;height:clamp(170px,20vw,260px);margin-top:30px}
-.sky .w{animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
-.finder{position:relative;z-index:2;margin-top:-44px;background:var(--card);border-radius:22px;box-shadow:0 30px 60px -30px rgba(15,29,54,.5);padding:18px;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}
-.seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px}
-.seg button{min-height:42px;padding:0 18px;border-radius:9px;border:0;background:none;font:600 14px Sora,sans-serif;color:var(--mute);cursor:pointer}.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
-.finder label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--mute)}
-.finder select{font:15px Sora,sans-serif;min-height:46px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-@media(max-width:900px){.finder{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.finder .seg,.finder .btn,.finder label:nth-of-type(3){grid-column:1/-1}.seg button{flex:1}}
-</style>
-<header class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow">Buy · Rent · Invest in Lahore</p>
-    <h1 style="margin-top:14px">Find a home that <span>fits your life.</span></h1>
-    <p>Verified houses, apartments and plots in DHA, Bahria Town, Gulberg and Johar Town, with honest advice and easy installment plans.</p>
-  </div>
-  <svg class="sky" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="sky"></svg>
-</header>
-<div class="wrap">
-  <form class="finder" id="finder" aria-label="Search properties">
-    <div class="seg" role="group" aria-label="Buy or rent"><button type="button" data-mode="Buy" aria-pressed="true">Buy</button><button type="button" data-mode="Rent" aria-pressed="false">Rent</button></div>
-    <label>Area<select id="fArea"><option value="">All areas</option></select></label>
-    <label>Type<select id="fType"><option value="">All types</option></select></label>
-    <label>Budget<select id="fMax"></select></label>
-    <button class="btn n" type="submit">Search</button>
-  </form>
-</div>
-
-<style>
-.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
-.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
-.pc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(15,29,54,.5)}
-.pc .img{height:190px;position:relative;display:grid;place-items:end center;overflow:hidden}
-.pc .img .tag{position:absolute;left:14px;top:14px;background:var(--navy);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
-.heart{position:absolute;right:12px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer}
-.heart[aria-pressed=true] svg{fill:#e11d48;stroke:#e11d48}
-.pc .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.pc .price{font-size:22px;font-weight:700;color:var(--navy)}.pc .price small{font-size:14px;color:var(--mute);font-weight:500}
-.pc h3{font-size:17px;font-weight:600}.pc .loc{color:var(--mute);font-size:14px}
-.specs{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);padding-top:10px;margin-top:auto;border-top:1px solid var(--line)}
-.specs b{color:var(--ink)}
-.pc .more{min-height:44px;margin-top:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:600 14px Sora,sans-serif;color:var(--navy);cursor:pointer}
-.pc .more:hover{background:var(--navy);color:#fff}
-.empty{padding:40px 0;color:var(--mute)}
-@media(max-width:980px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.lgrid{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="listings"><div class="wrap">
-  <div class="lhead"><div><p class="eyebrow" id="resCount"></p><h2 style="margin-top:8px" id="resTitle">Properties for sale</h2></div><p style="color:var(--mute);font-size:13px">Listings and prices are sample content.</p></div>
-  <div class="lgrid" id="list"></div>
-</div></section>
-
-<style>
-#calc{background:var(--navy);color:#fff}
-#calc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
-#calc p.l{color:#c9d2e3;margin-top:14px;max-width:440px}
-.cbox{background:var(--navy2);border:1px solid #2b3d63;border-radius:24px;padding:26px;display:grid;gap:18px}
-.cbox label{display:grid;gap:8px;font-size:14px;color:#c9d2e3}
-.cbox .v{display:flex;justify-content:space-between}.cbox .v b{color:#fff}
-.cbox input[type=range]{width:100%;accent-color:var(--gold);min-height:28px}
-.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.res div{background:#0f1d36;border-radius:16px;padding:16px}.res span{font-size:13px;color:#9fb0cf}.res b{display:block;font-size:24px;color:var(--gold2);margin-top:4px}
-@media(max-width:860px){#calc .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="calc"><div class="wrap">
-  <div><p class="eyebrow">Installment calculator</p><h2 style="margin-top:10px">See your monthly plan</h2><p class="l">Many of our projects offer easy installments. Move the sliders to see a rough monthly amount before you visit.</p></div>
-  <div class="cbox">
-    <label><span class="v">Property price<b id="cPriceT"></b></span><input type="range" id="cPrice" min="5000000" max="100000000" step="500000" value="25000000"></label>
-    <label><span class="v">Down payment<b id="cDownT"></b></span><input type="range" id="cDown" min="10" max="60" step="5" value="25"></label>
-    <label><span class="v">Plan length<b id="cYearsT"></b></span><input type="range" id="cYears" min="1" max="5" step="1" value="3"></label>
-    <div class="res"><div><span>Pay now</span><b id="cNow"></b></div><div><span>Every month</span><b id="cMonth"></b></div></div>
-    <p style="font-size:12px;color:#9fb0cf">Rough estimate with no markup. Each project's real plan may differ.</p>
-  </div>
-</div></section>
-
-<style>
-.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
-.wy{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}.wy b{display:block;font-size:30px;color:var(--navy);letter-spacing:-.03em}.wy span{color:var(--mute);font-size:14px}
-#contact{background:var(--card);border-top:1px solid var(--line)}
-#contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
-footer{padding:26px 0;color:var(--mute);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-@media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section id="why"><div class="wrap">
-  <p class="eyebrow">Why Skyline</p><h2 style="margin-top:8px">Property, without the stress</h2>
-  <div class="why"><div class="wy"><b>Verified</b><span>Every file and title checked before listing</span></div><div class="wy"><b>Site visits</b><span>We take you to see it, free of charge</span></div><div class="wy"><b>Fair price</b><span>Advice based on recent sales nearby</span></div><div class="wy"><b>Paperwork</b><span>Transfer and documents handled for you</span></div></div>
-</div></section>
-<section id="contact"><div class="wrap">
-  <div><h2>Looking for something specific?</h2><p style="color:var(--mute);margin-top:10px">Tell us your budget and area. We'll send matching options on WhatsApp.</p></div>
-  <a class="btn n" id="waGeneral" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a>
-</div></section>
-<footer><div class="wrap"><span>© <span id="yr"></span> Skyline Estates. All listings are sample content.</span><span>Website by <a href="../../">SolvNext</a></span></div></footer>
-
-<style>
-dialog{border:0;padding:0;border-radius:26px;width:min(760px,calc(100% - 24px));max-height:calc(100% - 40px);overflow:auto;box-shadow:0 40px 100px -30px rgba(0,0,0,.6)}
-dialog::backdrop{background:rgba(15,29,54,.6)}
-.dimg{height:240px;display:grid;place-items:end center;position:relative}
-.dx{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer}
-.db{padding:24px;display:grid;gap:14px}
-.db .price{font-size:28px;font-weight:700;color:var(--navy)}
-.feat{display:flex;flex-wrap:wrap;gap:8px}.feat span{background:var(--bg);border-radius:99px;padding:6px 12px;font-size:13px}
-.db .acts{display:flex;flex-wrap:wrap;gap:10px}
-/* SolvNext motion kit */
-.mprog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:9999;pointer-events:none}
-@keyframes mIn{from{opacity:0;transform:translateY(24px)}}
-@keyframes mPop{from{opacity:0;transform:translateY(14px) scale(.97)}}
-@keyframes mBump{0%{transform:scale(1)}35%{transform:scale(1.45)}70%{transform:scale(.9)}100%{transform:scale(1)}}
-.m-in{animation:mIn .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
-.mo .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.mo .rv.in{opacity:1;transform:none}
-.mo [data-mwait]>*{opacity:0}
-.m-li{animation:mIn .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*55ms)}
-.m-bump{animation:mBump .5s cubic-bezier(.3,1.6,.5,1)}
-.mlift{transition:translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-@media(hover:hover){.mlift:hover{translate:0 -5px;box-shadow:0 18px 40px -18px rgba(0,0,0,.28)}}
-.mo .btn:active,.mo .cartbtn:active,.mo .bookbtn:active,.mo .add:active{scale:.96}
-.mo dialog[open]{animation:mPop .35s cubic-bezier(.2,.7,.2,1)}
-.mdot{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;z-index:9998;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-</style>
-<dialog id="dlg" aria-label="Property details"><div id="dlgBody"></div></dialog>
-
-<script>
-{
-  const WHATSAPP = '923154280937'; // demo: enquiries go to SolvNext
-  const $ = id => document.getElementById(id);
-  const trim = v => v.includes('.') ? v.replace(/0+$/, '').replace(/\.$/, '') : v;
-  const fmt = n => n >= 1e7 ? trim((n / 1e7).toFixed(2)) + ' Crore' : n >= 1e5 ? trim((n / 1e5).toFixed(1)) + ' Lakh' : n.toLocaleString('en-PK');
-  const ART = {
-    House: (a, b) => `<svg viewBox="0 0 320 170" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="0" y="150" width="320" height="20" fill="#8fbf6a"/><rect x="70" y="70" width="180" height="82" fill="${a}"/><path d="M58 74 160 18l102 56Z" fill="${b}"/><rect x="146" y="104" width="28" height="48" fill="#5b3a1f"/><g fill="#fff6d6"><rect x="88" y="90" width="38" height="28" rx="3"/><rect x="194" y="90" width="38" height="28" rx="3"/></g><circle cx="40" cy="120" r="26" fill="#5e9e48"/><rect x="37" y="130" width="6" height="22" fill="#5b3a1f"/></svg>`,
-    Apartment: (a, b) => `<svg viewBox="0 0 320 170" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="0" y="155" width="320" height="15" fill="#c9c3b6"/><rect x="96" y="14" width="128" height="142" fill="${a}"/><rect x="96" y="14" width="128" height="10" fill="${b}"/><g fill="#fff6d6">${Array.from({ length: 12 }, (_, i) => `<rect x="${110 + (i % 3) * 38}" y="${34 + Math.floor(i / 3) * 30}" width="24" height="18" rx="2" opacity="${i % 4 ? 1 : .55}"/>`).join('')}</g><rect x="40" y="80" width="50" height="76" fill="${b}" opacity=".55"/><rect x="232" y="64" width="54" height="92" fill="${b}" opacity=".55"/></svg>`,
-    Plot: (a, b) => `<svg viewBox="0 0 320 170" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M20 160 90 80h170l40 80Z" fill="#b9d58f"/><path d="M90 80h170l40 80H20Z" fill="none" stroke="${b}" stroke-width="4" stroke-dasharray="10 8"/><rect x="150" y="40" width="6" height="70" fill="#5b3a1f"/><path d="M156 42h46l-10 12 10 12h-46Z" fill="${a}"/></svg>`,
-    Commercial: (a, b) => `<svg viewBox="0 0 320 170" width="100%" height="100%" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="0" y="155" width="320" height="15" fill="#c9c3b6"/><rect x="60" y="40" width="200" height="116" fill="${a}"/><rect x="60" y="40" width="200" height="22" fill="${b}"/><g fill="#d8ecff"><rect x="74" y="74" width="80" height="36"/><rect x="166" y="74" width="80" height="36"/><rect x="74" y="118" width="172" height="38"/></g><path d="M74 118h172" stroke="${b}" stroke-width="3"/></svg>`
-  };
-  const BG = ['#e9f0fb', '#f7ecd9', '#e6f2e6', '#f3e8ee'];
-  const L = [
-    { id: 'p1', mode: 'Buy', type: 'House', area: 'DHA Phase 6', title: '1 Kanal modern house', price: 120000000, beds: 5, baths: 6, size: '1 Kanal', tag: 'New', a: '#e7dcc8', b: '#0f1d36', feats: ['Basement', 'Solar ready', 'Servant quarter', 'Near park'] },
-    { id: 'p2', mode: 'Buy', type: 'House', area: 'Bahria Town', title: '10 Marla family house', price: 42500000, beds: 4, baths: 5, size: '10 Marla', a: '#f3efe7', b: '#8b5a2b', feats: ['Corner', 'Gated community', 'Near mosque'] },
-    { id: 'p3', mode: 'Buy', type: 'Apartment', area: 'Gulberg', title: '2-bed luxury apartment', price: 32000000, beds: 2, baths: 2, size: '1,250 sq ft', tag: 'Hot', a: '#21365e', b: '#c79b3b', feats: ['Lift', 'Backup power', 'Gym', 'Parking'] },
-    { id: 'p4', mode: 'Buy', type: 'Plot', area: 'DHA Phase 9', title: '1 Kanal residential plot', price: 38000000, beds: 0, baths: 0, size: '1 Kanal', tag: 'Installments', a: '#c79b3b', b: '#0f1d36', feats: ['Possession', 'Main boulevard', 'Installment plan'] },
-    { id: 'p5', mode: 'Buy', type: 'Commercial', area: 'Johar Town', title: 'Ground floor shop', price: 18500000, beds: 0, baths: 1, size: '450 sq ft', a: '#e7dcc8', b: '#a3391f', feats: ['Main road', 'Rented out', 'Good returns'] },
-    { id: 'p6', mode: 'Buy', type: 'Plot', area: 'Bahria Town', title: '5 Marla plot on easy plan', price: 9500000, beds: 0, baths: 0, size: '5 Marla', tag: 'Installments', a: '#2f7d4a', b: '#0f1d36', feats: ['3-year plan', 'Near school', 'Developed block'] },
-    { id: 'r1', mode: 'Rent', type: 'House', area: 'DHA Phase 5', title: '1 Kanal upper portion', price: 180000, beds: 3, baths: 3, size: '1 Kanal', a: '#f3efe7', b: '#0f1d36', feats: ['Separate gate', 'Gas & electricity', 'Family only'] },
-    { id: 'r2', mode: 'Rent', type: 'Apartment', area: 'Gulberg', title: 'Furnished 1-bed apartment', price: 95000, beds: 1, baths: 1, size: '750 sq ft', tag: 'Furnished', a: '#21365e', b: '#e6c070', feats: ['Fully furnished', 'Security', 'Lift'] },
-    { id: 'r3', mode: 'Rent', type: 'House', area: 'Johar Town', title: '7 Marla full house', price: 120000, beds: 4, baths: 4, size: '7 Marla', a: '#e7dcc8', b: '#8b5a2b', feats: ['Near market', 'Car porch', 'Lawn'] },
-    { id: 'r4', mode: 'Rent', type: 'Commercial', area: 'Gulberg', title: 'Office floor on MM Alam Road', price: 450000, beds: 0, baths: 2, size: '2,400 sq ft', a: '#d8ecff', b: '#0f1d36', feats: ['Open plan', 'Generator', 'Parking'] }
-  ];
-  const BUDGET = { Buy: [['', 'Any budget'], [1e7, 'Up to 1 Crore'], [3e7, 'Up to 3 Crore'], [5e7, 'Up to 5 Crore'], [15e7, 'Up to 15 Crore']], Rent: [['', 'Any budget'], [1e5, 'Up to 1 Lakh / month'], [2e5, 'Up to 2 Lakh / month'], [5e5, 'Up to 5 Lakh / month']] };
-  let mode = 'Buy', fav = []; try { fav = JSON.parse(localStorage.getItem('skyline-fav') || '[]') || []; } catch (e) {}
-  let favOnly = false;
-  const saveFav = () => { try { localStorage.setItem('skyline-fav', JSON.stringify(fav)); } catch (e) {} };
-  $('fArea').innerHTML += [...new Set(L.map(x => x.area))].sort().map(a => `<option>${a}</option>`).join('');
-  $('fType').innerHTML += [...new Set(L.map(x => x.type))].map(a => `<option>${a}</option>`).join('');
-  const setBudget = () => { $('fMax').innerHTML = BUDGET[mode].map(([v, l]) => `<option value="${v}">${l}</option>`).join(''); };
-  const priceTxt = x => `Rs ${fmt(x.price)}` + (x.mode === 'Rent' ? ' <small>/ month</small>' : '');
-  const specs = x => (x.beds ? `<span><b>${x.beds}</b> beds</span><span><b>${x.baths}</b> baths</span>` : x.baths ? `<span><b>${x.baths}</b> wash</span>` : '') + `<span><b>${x.size}</b></span><span>${x.type}</span>`;
-  const render = () => {
-    const area = $('fArea').value, type = $('fType').value, max = +$('fMax').value || Infinity;
-    const list = L.filter(x => favOnly ? fav.includes(x.id) : x.mode === mode && (!area || x.area === area) && (!type || x.type === type) && x.price <= max);
-    $('resTitle').textContent = favOnly ? 'Your saved properties' : mode === 'Buy' ? 'Properties for sale' : 'Properties for rent';
-    $('resCount').textContent = list.length + (list.length === 1 ? ' property found' : ' properties found');
-    $('list').innerHTML = list.length ? list.map((x, i) => `<article class="pc"><div class="img" style="background:${BG[i % 4]}">${ART[x.type](x.a, x.b)}${x.tag ? `<span class="tag">${x.tag}</span>` : ''}<button class="heart" type="button" data-fav="${x.id}" aria-pressed="${fav.includes(x.id)}" aria-label="Save property"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f1d36" stroke-width="2"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11Z"/></svg></button></div><div class="b"><div class="price">${priceTxt(x)}</div><h3>${x.title}</h3><span class="loc">${x.area}, Lahore</span><div class="specs">${specs(x)}</div><button class="more" type="button" data-open="${x.id}">View details</button></div></article>`).join('') : `<p class="empty">${favOnly ? 'No saved properties yet. Tap the heart on any listing.' : 'No properties match these filters. Try a different area or budget.'}</p>`;
-    $('favCount').textContent = fav.length; $('favBtn').setAttribute('aria-pressed', favOnly);
-  };
-  const wa = msg => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
-  const open = id => {
-    const x = L.find(p => p.id === id), i = L.indexOf(x);
-    $('dlgBody').innerHTML = `<div class="dimg" style="background:${BG[i % 4]}">${ART[x.type](x.a, x.b)}<button class="dx" type="button" data-close aria-label="Close">×</button></div><div class="db"><div class="price">${priceTxt(x)}</div><h3 style="font-size:24px">${x.title}</h3><span style="color:var(--mute)">${x.area}, Lahore · ${x.mode === 'Buy' ? 'For sale' : 'For rent'}</span><div class="specs" style="border:0;padding:0">${specs(x)}</div><div class="feat">${x.feats.map(f => `<span>${f}</span>`).join('')}</div><div class="acts"><a class="btn n" target="_blank" rel="noopener" href="${wa(`Hi Skyline Estates, I'm interested in: ${x.title}, ${x.area} (Rs ${fmt(x.price)}${x.mode === 'Rent' ? ' / month' : ''}). Please share more details.`)}">Enquire on WhatsApp</a><a class="btn" target="_blank" rel="noopener" href="${wa(`Hi Skyline Estates, I'd like to book a site visit for: ${x.title}, ${x.area}. My preferred day/time: `)}">Book a site visit</a></div></div>`;
-    $('dlg').showModal();
-  };
-  document.addEventListener('click', e => {
-    const m = e.target.closest('[data-mode]'), f = e.target.closest('[data-fav]'), o = e.target.closest('[data-open]'), c = e.target.closest('[data-close]');
-    if (m) { mode = m.dataset.mode; favOnly = false; document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b === m)); setBudget(); render(); }
-    if (f) { const k = f.dataset.fav; fav = fav.includes(k) ? fav.filter(x => x !== k) : [...fav, k]; saveFav(); render(); }
-    if (o) open(o.dataset.open);
-    if (c) $('dlg').close();
-  });
-  $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
-  $('favBtn').addEventListener('click', () => { favOnly = !favOnly; render(); document.getElementById('listings').scrollIntoView({ behavior: 'smooth' }); });
-  ['fArea', 'fType', 'fMax'].forEach(id => $(id).addEventListener('change', () => { favOnly = false; render(); }));
-  $('finder').addEventListener('submit', e => { e.preventDefault(); favOnly = false; render(); document.getElementById('listings').scrollIntoView({ behavior: 'smooth' }); });
-
-  // Installment calculator
-  const calc = () => {
-    const p = +$('cPrice').value, d = +$('cDown').value, y = +$('cYears').value, now = p * d / 100, mon = (p - now) / (y * 12);
-    $('cPriceT').textContent = 'Rs ' + fmt(p); $('cDownT').textContent = d + '%'; $('cYearsT').textContent = y + (y > 1 ? ' years' : ' year');
-    $('cNow').textContent = 'Rs ' + fmt(Math.round(now)); $('cMonth').textContent = 'Rs ' + Math.round(mon).toLocaleString('en-PK');
-  };
-  ['cPrice', 'cDown', 'cYears'].forEach(id => $(id).addEventListener('input', calc));
-
-  // City skyline with twinkling windows
-  let s = 3; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  let out = '', x = 0;
-  while (x < 1440) { const w = 50 + r() * 70, h = 60 + r() * 170, y = 260 - h; out += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${r() < .5 ? '#172a4d' : '#1c3260'}"/>`; for (let wy = y + 14; wy < 240; wy += 22) for (let wx = x + 10; wx < x + w - 14; wx += 18) if (r() < .45) out += `<rect class="w" x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="8" height="10" fill="#e6c070" opacity=".85" style="animation-delay:${(-r() * 4).toFixed(1)}s"/>`; x += w + 4; }
-  $('sky').innerHTML = out + '<rect x="0" y="250" width="1440" height="10" fill="#f7f4ee"/>';
-
-  $('waGeneral').href = wa("Hi Skyline Estates, I'm looking for a property. My budget is ___ and preferred area is ___.");
-  $('yr').textContent = new Date().getFullYear();
-  setBudget(); render(); calc();
-}
-</script>
-<script>window.MOTION = {"color": "#c8a24a", "hero": ".hero .wrap > *, .finder", "art": "", "reveal": ".lhead, #calc .wrap > *, #why .eyebrow, #why h2, .wy, #contact .wrap > *", "lists": "#list", "lift": ".pc, .wy", "badge": "", "count": ""};
-(() => {
-  const C = window.MOTION || {};
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('mo');
-  const all = s => s ? [...document.querySelectorAll(s)] : [];
-  const ease = t => 1 - Math.pow(1 - t, 3);
-
-  // scroll progress + gentle parallax on the hero art
-  const bar = document.createElement('div'); bar.className = 'mprog'; bar.style.background = C.color || '#888'; document.body.appendChild(bar);
-  const art = all(C.art); let busy = false;
-  const onScroll = () => { if (busy) return; busy = true; requestAnimationFrame(() => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
-    const y = Math.min(scrollY, 900); art.forEach(a => { a.style.translate = `0 ${(y * 0.12).toFixed(1)}px`; });
-    busy = false; }); };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // count-up for numbers such as "35 min" or "6 days"
-  const counted = new WeakSet();
-  const countUp = el => {
-    if (counted.has(el) || el.children.length) return; counted.add(el);
-    const m = el.textContent.match(/^(\D*)(\d[\d,]*)([\s\S]*)$/); if (!m) return;
-    const end = +m[2].replace(/,/g, ''); if (!end || end > 1e6) return;
-    const t0 = performance.now(), dur = 1100;
-    const step = now => { const p = Math.min(1, (now - t0) / dur); el.textContent = m[1] + Math.round(end * ease(p)).toLocaleString('en-PK') + m[3]; if (p < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  };
-  const countIn = root => all(C.count).filter(el => root.contains(el)).forEach(countUp);
-
-  // staggered list items: only new items animate, so +/- buttons don't replay everything
-  const keyOf = c => ((c.querySelector('h3,h4') || c.firstElementChild || c).textContent || '').trim().slice(0, 60) + '|' + c.className.replace(/\bm-li\b|\bmlift\b/g, '');
-  const stag = list => {
-    const prev = list._mkeys || new Set(), next = new Set(); let i = 0;
-    [...list.children].forEach(c => {
-      const k = keyOf(c); next.add(k);
-      if (C.lift && c.matches(C.lift)) c.classList.add('mlift');
-      if (prev.has(k)) return;
-      c.classList.remove('m-li'); void c.offsetWidth;
-      c.style.setProperty('--i', Math.min(i++, 12)); c.classList.add('m-li');
-    });
-    list._mkeys = next;
-  };
-
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; const t = e.target; io.unobserve(t);
-    if (t.hasAttribute('data-mwait')) { t.removeAttribute('data-mwait'); stag(t); countIn(t); }
-    else { t.classList.add('in'); setTimeout(() => countIn(t), 200); }
-  }), { rootMargin: '0px 0px -40px 0px', threshold: 0.04 });
-
-  // hero entrance
-  all(C.hero).forEach((el, i) => { el.classList.add('m-in'); el.style.setProperty('--d', (0.06 + i * 0.09).toFixed(2) + 's'); });
-  setTimeout(() => all(C.count).filter(el => el.closest('.m-in')).forEach(countUp), 500);
-
-  // lists
-  all(C.lists).forEach(list => {
-    if (list.getBoundingClientRect().top < innerHeight) stag(list);
-    else { list.setAttribute('data-mwait', ''); io.observe(list); }
-    new MutationObserver(() => { if (!list.hasAttribute('data-mwait')) stag(list); }).observe(list, { childList: true });
-  });
-
-  // reveal on scroll
-  all(C.reveal).forEach(el => {
-    if (el.closest('.rv,.m-in,[data-mwait]') || (C.lists && el.closest(C.lists))) return;
-    el.classList.add('rv');
-    const sib = [...el.parentElement.children].filter(x => x.classList.contains('rv'));
-    el.style.setProperty('--d', (Math.min(sib.indexOf(el), 5) * 0.08).toFixed(2) + 's');
-    io.observe(el);
-  });
-  all(C.lift).forEach(el => el.classList.add('mlift'));
-
-  // cart badge: bump + a dot that flies from the tapped button
-  let lastClick = { t: 0 };
-  document.addEventListener('pointerdown', e => { lastClick = { t: performance.now(), x: e.clientX, y: e.clientY }; }, true);
-  all(C.badge).forEach(b => {
-    let last = +b.textContent || 0;
-    new MutationObserver(() => {
-      const v = +b.textContent || 0; if (v === last) return;
-      const up = v > last; last = v;
-      const go = () => { b.classList.remove('m-bump'); void b.offsetWidth; b.classList.add('m-bump'); };
-      const r = b.getBoundingClientRect();
-      if (up && performance.now() - lastClick.t < 900 && r.width && lastClick.x !== undefined) {
-        const d = document.createElement('div'); d.className = 'mdot'; d.style.background = C.color || '#888'; document.body.appendChild(d);
-        const tx = r.left + r.width / 2, ty = r.top + r.height / 2;
-        const a = d.animate([
-          { transform: `translate(${lastClick.x}px,${lastClick.y}px) scale(1)`, opacity: 1 },
-          { transform: `translate(${(lastClick.x + tx) / 2}px,${Math.min(lastClick.y, ty) - 90}px) scale(1.15)`, opacity: 1, offset: 0.5 },
-          { transform: `translate(${tx}px,${ty}px) scale(.4)`, opacity: .6 }
-        ], { duration: 650, easing: 'cubic-bezier(.45,0,.3,1)' });
-        a.onfinish = () => { d.remove(); go(); };
-      } else go();
-    }).observe(b, { childList: true, characterData: true, subtree: true });
-  });
-})();
-</script>
-</body>
-</html>
+:root{--bg:#e7e5e0;--ink:#171614;--ac:#b3341a;--on:#fff;--line:#bdb9b0;--mut:#5c5850;--r:0px;--hf:Archivo,sans-serif;--bf:Archivo,sans-serif;--hw:800;--ht:-.045em}
+h1,h2,h3,.d{font-stretch:118%}
+#walk{height:620vh;background:#171614}#walk .pin{color:#fff}
+.rm{position:absolute;inset:0;overflow:hidden;will-change:clip-path;visibility:hidden}.rm:first-child{visibility:visible}.rm img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.pin::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(10,10,9,.62),transparent 22%,transparent 40%,rgba(10,10,9,.9));pointer-events:none;z-index:3}
+.cp{position:absolute;z-index:4;left:max(40px,calc(50vw - 640px));right:40px;bottom:9vh;opacity:0;visibility:hidden}.cp h1,.cp h2{font-size:clamp(46px,7.4vw,118px);max-width:9em}.cp p{font-size:20px;margin-top:14px;max-width:30em;font-weight:500}.cp .row{margin-top:24px}.cp:first-of-type{opacity:1;visibility:visible}
+.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:var(--ac);color:#fff}
+.go{position:absolute;right:40px;bottom:9vh;z-index:5;display:flex;align-items:center;gap:14px;font-weight:600;color:#fff}.go i{width:2px;height:70px;background:#fff5;overflow:hidden;position:relative}.go i::after{content:'';position:absolute;inset:0;background:#fff;animation:dn 1.7s infinite}@keyframes dn{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+#find{padding:110px 0 120px}.sh{font-size:clamp(44px,6.4vw,104px)}
+.fd{display:grid;grid-template-columns:auto 1fr 1fr 1fr;margin:36px 0 46px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}.fd>*{min-height:74px;border-right:2px solid var(--ink)}.fd>*:last-child{border:0}.fd .md{display:flex}.fd .md button{padding:0 28px;font-weight:700}.fd .md [aria-pressed=true]{background:var(--ink);color:#fff}.fd label{padding:12px 20px;font-size:15px;font-weight:600;color:var(--mut)}.fd select{display:block;width:100%;border:0;background:none;font-weight:700;font-size:18px;color:var(--ink);min-height:44px;margin:-6px 0 -8px -4px}
+.ls{display:grid;grid-template-columns:repeat(12,1fr);gap:46px 20px}.pc{grid-column:span 4;position:relative}.pc:nth-child(7n+1){grid-column:span 7}.pc:nth-child(7n+2),.pc:nth-child(7n+6){grid-column:span 5}.pc:nth-child(7n){grid-column:span 7}.pc .im{height:360px;overflow:hidden;position:relative;background:#cfcbc3}.pc:nth-child(7n+1) .im,.pc:nth-child(7n+2) .im{height:520px}.pc:nth-child(7n) .im,.pc:nth-child(7n+6) .im{height:430px}.pc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.pc:hover img{transform:scale(1.05)}
+.ls.re .im{animation:un .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*70ms)}@keyframes un{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.pc .t{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-top:16px}.pc h3{font-size:27px;line-height:1.12}.pc .p{font-weight:700;font-size:20px;white-space:nowrap}.pc p{color:var(--mut);font-weight:500;margin-top:5px}.pc .open{position:absolute;inset:0;z-index:1}.sv{position:absolute;right:0;top:0;z-index:2;width:56px;height:56px;background:#fff;display:grid;place-items:center}.sv svg{width:22px;fill:none;stroke:var(--ink);stroke-width:2.2}.sv[aria-pressed=true]{background:var(--ac)}.sv[aria-pressed=true] svg{fill:#fff;stroke:#fff}
+.none{grid-column:1/-1;font-size:22px;font-weight:600;padding:50px 0}
+#plan{background:var(--ink);color:#fff;padding:120px 0}.pl{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end}.pl .out{font-size:clamp(54px,8.6vw,138px);font-weight:800;font-stretch:88%;letter-spacing:-.05em;line-height:.95}.pl .out small{display:block;font-size:20px;font-weight:600;letter-spacing:0;font-stretch:100%;margin-bottom:12px}
+.rg{display:block;margin-bottom:30px;font-weight:600}.rg span{display:flex;justify-content:space-between;font-size:19px;margin-bottom:12px}.rg b{font-weight:800}input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:linear-gradient(var(--ac),var(--ac)) 0 50%/var(--v,50%) 6px no-repeat,linear-gradient(#55524b,#55524b) 0 50%/100% 6px no-repeat;cursor:pointer}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:44px;background:#fff}input[type=range]::-moz-range-thumb{width:26px;height:44px;background:#fff;border:0;border-radius:0}
+#area{position:relative;color:#fff;overflow:hidden}#area>img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;will-change:transform}#area::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,8,6,.9),rgba(18,8,6,.35))}#area .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:120px}.ar{display:grid;margin-top:34px;max-width:720px}.ar button{display:flex;justify-content:space-between;align-items:center;min-height:74px;border-top:1px solid #fff8;font-size:30px;font-weight:700;font-stretch:112%;letter-spacing:-.03em;transition:padding .3s}.ar button:hover{padding-left:20px}.ar span{font-size:18px;font-weight:500;letter-spacing:0;font-stretch:100%}
+footer{padding:46px 0;overflow:hidden}footer .d{font-size:21vw;line-height:.8;margin:26px 0 -3vw;text-align:center;color:var(--ac);font-weight:900;letter-spacing:-.06em}
+#pd{width:min(1120px,calc(100% - 28px));height:min(860px,calc(100dvh - 28px));margin:auto;padding:0;overflow:auto}#pd .g{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:200px 200px;gap:6px;position:relative}#pd .g img{width:100%;height:100%;object-fit:cover}#pd .g img:first-child{grid-row:span 2}#pd .x{position:absolute;right:14px;top:14px;background:#fff}#pd .b{padding:30px 34px 34px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px}#pd h2{font-size:44px}#pd dl{display:grid;grid-template-columns:1fr 1fr;margin-top:20px}#pd dl div{padding:12px 0;border-top:1px solid var(--line)}#pd dt{color:var(--mut)}#pd dd{font-weight:700;font-size:19px}#pd .price{font-size:26px;font-weight:800;margin-top:8px}#pd fieldset{margin-bottom:16px}#pd .chips span{min-width:50px;padding:4px 11px}#pd .f2{grid-template-columns:1fr}
+.logo{white-space:nowrap}@media(max-width:900px){.logo{font-size:21px}.cp{left:18px;right:18px;bottom:64px}.cp h1,.cp h2{font-size:46px}.cp p{font-size:17.5px}.go{display:none}#find,#plan{padding:76px 0}.fd{grid-template-columns:1fr}.fd>*{border-right:0;border-bottom:2px solid var(--ink)}.fd .md button{flex:1;min-height:58px;text-align:center}.ls{gap:34px 0}.pc,.pc:nth-child(n){grid-column:1/-1}.pc .im,.pc:nth-child(n) .im{height:290px}.pc h3{font-size:24px}.pl{grid-template-columns:1fr;gap:36px}#area .wrap{padding-top:80px;padding-bottom:80px}.ar button{font-size:24px;min-height:64px}#pd .g{grid-template-columns:1fr 1fr;grid-template-rows:230px 110px}#pd .g img:first-child{grid-row:auto;grid-column:1/-1}#pd .b{grid-template-columns:1fr;padding:22px 18px;gap:24px}#pd h2{font-size:32px}}
+.calm #walk{height:auto}.calm #walk .pin{position:relative}.calm .cp:nth-of-type(n+2){display:none}
+</style></head><body>
+<div class="demo">Demo website by SolvNext. Listings are samples. <a href="../../#pricing">Get one for your agency</a></div>
+<header id="head" style="--fg:#fff"><div class="bar"><a class="logo d" href="#top">Skyline Estates</a><nav aria-label="Main"><a href="#find">Properties</a><a href="#plan">Payment plan</a><a href="#area">Areas</a></nav><button class="hb" id="favBtn" aria-pressed="false">Saved <b id="count">0</b></button></div></header>
+<main id="top">
+<section id="walk" aria-label="Walk through a house in DHA Phase 6"><div class="pin"><div id="rooms"></div><div id="caps"></div><div class="go" id="go">Scroll to walk in<i></i></div></div></section>
+<section id="find"><div class="wrap"><h2 class="sh" id="title">For sale in Lahore</h2><form class="fd" id="ff"><div class="md" role="group" aria-label="Buy or rent"><button type="button" data-mode="Buy" aria-pressed="true">Buy</button><button type="button" data-mode="Rent" aria-pressed="false">Rent</button></div><label>Area<select name="area"></select></label><label>Type<select name="type"></select></label><label>Budget<select name="max"></select></label></form><div class="ls re" id="ls" aria-live="polite"></div></div></section>
+<section id="plan"><div class="wrap pl"><div><h2 class="sh" style="margin-bottom:50px">Pay month by month</h2><div class="out" role="status"><small id="now"></small><span id="mon"></span></div></div><div><label class="rg"><span>Property price <b id="l1"></b></span><input type="range" id="r1" min="50" max="1200" step="5" value="250"></label><label class="rg"><span>Down payment <b id="l2"></b></span><input type="range" id="r2" min="10" max="60" step="5" value="25"></label><label class="rg"><span>Years to pay <b id="l3"></b></span><input type="range" id="r3" min="1" max="8" step="1" value="3"></label><p>A simple estimate with no markup. Each project sets its own plan.</p></div></div></section>
+<section id="area"><img src="img/city.webp" alt="Badshahi Mosque at sunset" loading="lazy"><div class="wrap"><h2 class="sh">Know the area first</h2><div class="ar" id="ar"></div></div></section>
+</main>
+<footer><div class="wrap foot"><p>Sample agency. Listings, prices and areas are made up. <a href="CREDITS.txt">Photo credits</a>. <a href="../../">Website by SolvNext</a></p></div><div class="d" aria-hidden="true">Skyline</div></footer>
+<dialog id="pd" class="sheet" aria-label="Property details"></dialog><div id="toast" role="status"></div><script src="../kit.js" defer></script><script src="app.js" defer></script></body></html>
