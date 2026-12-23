@@ -1,0 +1,40 @@
+These are free stock photos. The people shown are models or strangers, not real staff or clients of SolvNext.
+For a real business, replace them with its own photos.
+Pexels License: https://www.pexels.com/license/   Unsplash License: https://unsplash.com/license
+
+burger        https://unsplash.com/photos/burger-with-lettuce-and-tomatoes-sc5sTPMrVfk  (Unsplash License)
+pizza         https://unsplash.com/photos/round-cooked-pizza-x00CzBt4Dfk  (Unsplash License)
+noodles       https://unsplash.com/photos/pasta-on-plate-Xe14NrSK9io  (Unsplash License)
+salad         https://unsplash.com/photos/a-salad-in-a-wooden-bowl-on-a-table-emxFTjEvpKQ  (Unsplash License)
+fried         https://unsplash.com/photos/food-lot-on-a-green-leaf-plate-nwmZhwOSVnM  (Unsplash License)
+fries         https://unsplash.com/photos/a-basket-filled-with-french-fries-next-to-a-bowl-of-ketchup-QHE-BP6QcOE  (Unsplash License)
+soup          https://unsplash.com/photos/brown-soup-on-white-and-blue-ceramic-bowl-Qct8v6wdyRs  (Unsplash License)
+rice          https://unsplash.com/photos/a-bowl-of-rice-with-vegetables-MVMohJBieo4  (Unsplash License)
+wrap          https://unsplash.com/photos/brown-bread-on-white-ceramic-plate-Oya1Kx9311k  (Unsplash License)
+curry         https://unsplash.com/photos/soup-with-meat-in-white-ceramic-bowl-eI_Uk6uGCOQ  (Unsplash License)
+bowl          https://unsplash.com/photos/pasta-with-meat-on-white-ceramic-plate-CzD0EHabuzE  (Unsplash License)
+dumplings     https://unsplash.com/photos/three-white-dimsum-on-brown-bowl-D-vDQMTfAAU  (Unsplash License)
+veg           https://images.unsplash.com/photo-1512621776951-a57141f2eefd  (Unsplash License)
+pizza2        https://images.unsplash.com/photo-1513104890138-7c749659a591  (Unsplash License)
+lava          https://www.pexels.com/photo/132694/  (Pexels License)
+redvelvet     https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7  (Unsplash License)
+cupcakes      https://images.unsplash.com/photo-1563729784474-d77dbb933a9e  (Unsplash License)
+brownie       https://images.unsplash.com/photo-1606313564200-e75d5e30476c  (Unsplash License)
+tikka         https://www.pexels.com/photo/chicken-tikka-on-a-silverware-6522616/
+kebab         https://www.pexels.com/photo/delicious-seekh-kebabs-on-silver-platter-38579058/
+boti          https://www.pexels.com/photo/chicken-tikka-on-a-silverware-6522616/
+karahi        https://www.pexels.com/photo/29685076/
+mutton        https://www.pexels.com/photo/28674566/
+naan          https://unsplash.com/photos/WrE3ruckrwI
+garlicnaan    https://unsplash.com/photos/mAA2-Ti02Xs
+biryani       https://www.pexels.com/photo/pasta-and-soup-18601877/
+mbiryani      https://unsplash.com/photos/0j4bisyPo3M
+pulao         https://www.pexels.com/photo/delicious-plate-of-biryani-with-sides-37309267/
+nihari        https://unsplash.com/photos/ZSukCSw5VV4
+kheer         https://www.pexels.com/photo/33430555/
+chai          https://www.pexels.com/photo/glasses-with-hot-chocolate-drink-beside-golden-kettle-12865880/
+samosa        https://unsplash.com/photos/8T9AVksyt7s
+plate         https://www.pexels.com/photo/delicious-chicken-biryani-on-white-plate-39536491/
+lemonade      https://unsplash.com/photos/clear-drinking-glass-with-lemon-juice-TecD-1MTMiE  (free stock licence)
+green         https://unsplash.com/photos/green-apple-fruit-in-clear-glass-cup-UrXlE1GZ5PQ  (free stock licence)
+shake         https://unsplash.com/photos/two-fruit-shake-on-glasses-cjiJUfFCoUs  (free stock licence)
