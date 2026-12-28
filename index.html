@@ -313,6 +313,7 @@ footer a:hover{color:var(--ink)}
   .strip{gap:12px 18px}
   .obar .wrap{gap:8px;font-size:13px}
 }
+@media(min-width:1061px){.nxt{grid-column:span 2}}
 </style>
 </head>
 <body>
@@ -408,7 +409,7 @@ footer a:hover{color:var(--ink)}
         <div class="f2">
           <label class="fld">Your name<input id="fName" autocomplete="name" placeholder="e.g. Ahmed Raza"></label>
           <label class="fld">Business name<input id="fBiz" autocomplete="organization" placeholder="e.g. Raza Foods"></label>
-          <label class="fld">Type of business<select id="fType"><option value="">Choose one</option><option>Restaurant / café</option><option>Fast food</option><option>Grocery / general store</option><option>Pharmacy</option><option>Clothing / boutique</option><option>Clinic / doctor</option><option>Salon / beauty</option><option>Real estate</option><option>School / academy</option><option>Other</option></select></label>
+          <label class="fld">Type of business<select id="fType"><option value="">Choose one</option><option>Restaurant / café</option><option>Fast food</option><option>Grocery / general store</option><option>Pharmacy</option><option>Clothing / boutique</option><option>Clinic / doctor</option><option>Salon / beauty</option><option>Real estate</option><option>School / academy</option><option>Travel / Umrah agency</option><option>Marriage hall / events</option><option>Gym / fitness</option><option>Other</option></select></label>
           <label class="fld">City<input id="fCity" autocomplete="address-level2" placeholder="e.g. Lahore"></label>
         </div>
         <div class="fld" style="margin-top:14px">When do you need it?<div class="chips" id="when"><button type="button" class="chipb" data-w="As soon as possible">As soon as possible</button><button type="button" class="chipb" data-w="This month">This month</button><button type="button" class="chipb" data-w="Just exploring">Just exploring</button></div></div>
@@ -450,7 +451,7 @@ footer a:hover{color:var(--ink)}
 <section class="sec"><div class="wrap">
   <div class="sec-h rv"><span class="eyebrow">Why SolvNext</span><h2 style="margin-top:10px">Built to be <span class="serif">trusted.</span></h2></div>
   <div class="trust">
-    <div class="tc rv"><div class="ico" style="background:#e8f0fe"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="#1a73e8" stroke-width="2"/><path d="M8 21h8" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Try before you buy</h3><p>Eight live demos you can open right now. What you see is what we build.</p></div>
+    <div class="tc rv"><div class="ico" style="background:#e8f0fe"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="#1a73e8" stroke-width="2"/><path d="M8 21h8" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Try before you buy</h3><p>Thirteen live demos you can open right now. What you see is what we build.</p></div>
     <div class="tc rv" style="--d:.06s"><div class="ico" style="background:#fdecea"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" fill="none" stroke="#ea4335" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></div><h3>Fixed price in writing</h3><p>One clear price before we start. No hourly billing, no hidden charges.</p></div>
     <div class="tc rv" style="--d:.12s"><div class="ico" style="background:#fef7e0"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="#b06000" stroke-width="2" stroke-linejoin="round"/></svg></div><h3>You own everything</h3><p>Your domain, your website, your data. It's registered in your name.</p></div>
     <div class="tc rv"><div class="ico" style="background:#e6f4ea"><svg width="22" height="22" style="color:#188038"><use href="#wa"/></svg></div><h3>Real support on WhatsApp</h3><p>Talk to the person who built it, not a ticket system.</p></div>
@@ -537,6 +538,11 @@ const IND = [
   { k: 'Grocery', c: '#e0b400', demo: 'freshcart', url: 'FreshCart', svc: 'store', t: 'Grocery & online store', p: 'Real produce drops onto the page and customers tap it into their basket.', f: ['Photo catalogue, search and bundles', 'Free-delivery progress in the basket', 'Checkout with delivery time slots', 'Orders on WhatsApp'] },
   { k: 'Clinic', c: '#ff7657', demo: 'medinest-clinic', url: 'MediNest', svc: 'book', t: 'Clinic website', p: 'Patients say what is wrong, see the right doctor and take the next free time.', f: ['Matches the problem to a doctor', 'Live free slots for each doctor', 'Online appointment form', 'Bookings on WhatsApp'] },
   { k: 'Salon', c: '#c4143f', demo: 'velvet-beauty', url: 'Velvet Beauty', svc: 'book', t: 'Salon & beauty website', p: 'Mehndi, barat and walima packages with a brush-stroke opening and easy booking.', f: ['Bridal packages with photos', 'Service menu with prices', 'Booking with total time and price', 'Bookings on WhatsApp'] },
+  { k: 'Clothing', c: '#e2a91f', demo: 'girah-clothing', url: 'Girah', svc: 'store', t: 'Clothing store website', p: 'A line-up of your clothes that shoppers walk through, with a tape measure that finds their size.', f: ['Colours change on the real photo', 'Size finder that remembers the customer', 'Bag and checkout with cash on delivery', 'Orders on WhatsApp'] },
+  { k: 'School', c: '#1c3fc4', demo: 'siyahi-school', url: 'Siyahi School', svc: 'web', t: 'School website', p: 'Parents write their child’s name and see every class, its fee and its hours in one place.', f: ['Fee calculator with sibling discount', 'Results by roll number and notices', 'Admission form that suggests the class', 'Visits booked on WhatsApp'], quoteNote: 'Priced to the pages and forms you need' },
+  { k: 'Travel & Umrah', c: '#a8420c', demo: 'rawana-umrah', url: 'Rawana', svc: 'web', t: 'Travel & Umrah website', p: 'Families plan their own package and see how far the hotel really is from the Haram.', f: ['Package planner with live price', 'Departure dates with Islamic months', 'Ready packages and papers checklist', 'Inquiries on WhatsApp'], quoteNote: 'Priced to the pages and forms you need' },
+  { k: 'Marriage hall', c: '#c4122f', demo: 'jhoomar-hall', url: 'Jhoomar Hall', svc: 'web', t: 'Marriage hall website', p: 'Families switch on the hall lights, open the curtain on each stage and see the full price for their date.', f: ['Stage designs behind a curtain', 'Seating plan for any number of guests', 'Free dates and one-dish menu', 'Date requests on WhatsApp'], quoteNote: 'Priced to the pages and forms you need' },
+  { k: 'Gym', c: '#1b4fc4', demo: 'loha-gym', url: 'Loha Gym', svc: 'web', t: 'Gym website', p: 'Visitors load the bar with what they lift today and see their next 12 weeks.', f: ['Barbell loader and 12 week plan', 'Busy hours and ladies-only times', 'Membership prices with coach add-on', 'Free session bookings on WhatsApp'], quoteNote: 'Priced to the pages and forms you need' },
   { k: 'Real estate', c: '#b3341a', demo: 'skyline-estates', url: 'Skyline Estates', svc: 'web', t: 'Real estate website', p: 'Buyers walk through a house as they scroll, then search and book a visit.', f: ['Walk-through animation on scroll', 'Buy and rent search, saved homes', 'Monthly payment calculator', 'Site visits booked on WhatsApp'], quoteNote: 'Priced to your number of listings' },
   { k: 'Shop / pharmacy', c: '#1a73e8', demo: 'shopdesk-erp', url: 'ShopDesk', svc: 'erp', t: 'Shop ERP & POS', p: 'Billing, stock and udhaar in one simple app, for general stores, pharmacies and clothing shops.', f: ['POS billing with receipts', 'Stock alerts, batches and expiry', 'Customer khata and WhatsApp reminders', 'Reports and CSV export'] },
   { k: 'Staff & HR', c: '#8c2a3e', demo: 'staffroll-hrms', url: 'StaffRoll', svc: 'hrms', t: 'HRMS & attendance', p: 'Attendance, leaves, salaries and staff files for every branch, with a simple phone screen for your staff.', f: ['Face scan attendance at each branch', 'Monthly register and leave approvals', 'Salaries and slips from attendance', 'Staff files, documents and reports'] },
@@ -672,7 +678,7 @@ $('#again').onclick = () => { $('#done').style.display = 'none'; $('#sumMain').s
 refresh();
 
 /* ---------- demos ---------- */
-$('#dgrid').innerHTML = IND.map(x => `<a class="dc rv" href="demos/${x.demo}/" target="_blank" rel="noopener"><div class="im"><img src="assets/shots/${x.demo}-d.jpg" alt="${esc(x.t)} demo" loading="lazy"></div><div class="tx"><b>${esc(x.t)}</b><small><span>${esc(x.k)}</span><em>Open demo ↗</em></small></div></a>`).join('');
+$('#dgrid').innerHTML = IND.map(x => `<a class="dc rv" href="demos/${x.demo}/" target="_blank" rel="noopener"><div class="im"><img src="assets/shots/${x.demo}-d.jpg" alt="${esc(x.t)} demo" loading="lazy"></div><div class="tx"><b>${esc(x.t)}</b><small><span>${esc(x.k)}</span><em>Open demo ↗</em></small></div></a>`).join('') + `<a class="dc rv nxt" href="#builder" style="display:grid;align-content:center;padding:26px;background:var(--ink);color:#fff"><b style="font-size:24px;line-height:1.2">Your business next?</b><span style="margin-top:8px">Pick what you need and see the price.</span></a>`;
 
 /* ---------- FAQ ---------- */
 const FAQ = [

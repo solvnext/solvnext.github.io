@@ -1,0 +1,17 @@
+Free stock photos used in this demo. A real hall should use photos of its own hall and food.
+Pexels License: https://www.pexels.com/license/   Unsplash License: https://unsplash.com/license
+
+hall      https://www.pexels.com/photo/elegant-wedding-hall-with-luxurious-decor-33914530/ (Pexels)
+gulab     Zaraq Iqbal, https://unsplash.com/photos/wedding-stage-decorated-with-flowers-and-drapery-4CfXuKfeIGY
+shahi     zain raza, https://unsplash.com/photos/red-and-white-floral-sofa-set-0Oo13ZSmm8o
+leheriya  micky studio, https://unsplash.com/photos/a-couch-sitting-on-top-of-a-wooden-floor-GFtPo4PPoVA
+rani      Vaibhav Nagare, https://unsplash.com/photos/red-and-green-chairs-inside-room-0ci9am-l-Dk
+chandni   s. m. Ibrahim, https://unsplash.com/photos/yellow-and-white-throw-pillows-on-white-bed-IzF_ZY16rx8
+gulabi    Kevin Kurek, https://unsplash.com/photos/blue-and-brown-wooden-armchair-lwfKuWWuY4E
+karahi    https://www.pexels.com/photo/29685076/
+mutton    https://www.pexels.com/photo/28674566/
+qorma     https://www.pexels.com/photo/different-traditional-food-on-a-brass-tray-7340914/
+biryani   https://www.pexels.com/photo/delicious-chicken-biryani-on-white-plate-39536491/
+pulao     https://www.pexels.com/photo/delicious-plate-of-biryani-with-sides-37309267/
+jamun     https://www.pexels.com/photo/38579056/
+kheer     https://www.pexels.com/photo/33430555/
