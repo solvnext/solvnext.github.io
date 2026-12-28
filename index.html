@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SolvNext: shop ERP, HRMS, websites and apps in Lahore</title>
-<meta name="description" content="SolvNext makes business software in Lahore: a shop ERP that works without internet, HRMS with face scan attendance, plus websites and mobile apps.">
+<title>SolvNext: nextERP shop software, HRMS, websites and apps in Lahore</title>
+<meta name="description" content="SolvNext makes business software in Lahore: nextERP for shops, which works without internet, HRMS with face scan attendance, plus websites and mobile apps.">
 <link rel="canonical" href="https://solvnext.com/">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="SolvNext: software your business runs on">
-<meta property="og:description" content="Shop ERP, HRMS and attendance, websites and apps. Made in Lahore.">
+<meta property="og:description" content="nextERP for shops, HRMS and attendance, websites and apps. Made in Lahore.">
 <meta property="og:url" content="https://solvnext.com/">
 <meta property="og:image" content="https://solvnext.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,7 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px;letter-spacing:-.025em;line-
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-.offer{background:var(--yel);font-size:15px;text-align:center;padding:9px 20px}
+.offer[hidden],.deal[hidden]{display:none}.offer{display:block;text-decoration:none;background:var(--ink);color:var(--paper);font-size:15px;text-align:center;padding:9px 20px}
 .top{position:sticky;top:0;z-index:30;background:var(--paper)}
 .nav{display:flex;align-items:center;gap:30px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;letter-spacing:-.045em;text-decoration:none;margin-right:auto}
@@ -61,8 +61,12 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px;letter-spacing:-.025em;line-
 
 .hero{padding:26px 0 72px;overflow-x:clip}
 .hg{display:grid;grid-template-columns:minmax(0,5.3fr) minmax(0,7fr);gap:44px;align-items:center}
-h1{font-size:clamp(46px,5.6vw,76px);line-height:.96;letter-spacing:-.052em}
-.hero .lead{color:var(--ink2)}
+h1{font-size:clamp(46px,min(5.6vw,8.6vh),76px);line-height:.96;letter-spacing:-.052em}
+.hero .lead{color:var(--ink2)}.hero .acts{margin-top:20px}
+.deal{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline;width:100%;max-width:480px;margin-top:24px;padding:16px 22px 17px;background:var(--yel);border-radius:20px;text-align:left;transition:transform .2s var(--ease)}.deal:hover{transform:translateY(-3px)}.deal:active{transform:scale(.98)}
+.dn{font-weight:700;font-size:19px;letter-spacing:-.02em}.dw{position:relative;font-weight:600;font-size:21px;font-variant-numeric:tabular-nums}.dw::after{content:'';position:absolute;left:-5px;right:-5px;top:52%;height:3px;background:var(--bad);transform:rotate(-5deg);transform-origin:left;animation:strike .4s .7s var(--ease) both}@keyframes strike{from{transform:rotate(-5deg) scaleX(0)}}
+.dp{grid-column:1/-1;font-weight:800;font-size:clamp(46px,4.7vw,60px);letter-spacing:-.055em;line-height:1.05;transform-origin:left bottom;animation:land .55s 1.05s cubic-bezier(.3,1.5,.5,1) both}@keyframes land{from{transform:scale(.55);opacity:0}}
+.dt{grid-column:1/-1;font-size:16px}
 .board{position:relative;height:min(600px,calc(100svh - 190px));min-height:460px;--g:5px;transition:--sx .9s var(--ease),--sy .9s var(--ease)}
 .board.drag{transition:none}
 .tile{position:absolute;inset:0;text-decoration:none;color:var(--paper)}
@@ -149,7 +153,7 @@ h1{font-size:clamp(46px,5.6vw,76px);line-height:.96;letter-spacing:-.052em}
 .site{position:sticky;top:104px}
 .pics{position:relative;padding:0 0 44px 0}.pics .d{width:92%;border-radius:var(--r);aspect-ratio:16/10;object-fit:cover;object-position:top}
 .pics .m{position:absolute;right:0;bottom:0;width:25%;border-radius:18px;border:5px solid var(--blue-deep);aspect-ratio:1/2;object-fit:cover;object-position:top}
-.site p{margin-top:20px;max-width:32em}.site .acts{margin-top:20px}
+.site p{margin-top:20px;max-width:32em}.site .acts{margin-top:20px}.like{display:block;margin-top:10px;font-size:21px;letter-spacing:-.02em}
 
 .app{background:var(--yel);overflow:clip}
 .ag{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:64px;align-items:end}
@@ -206,10 +210,10 @@ footer h2{max-width:14em}.fl{display:flex;flex-wrap:wrap;gap:14px 32px;margin-to
 <symbol id="ck" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
-<p class="offer" id="offer" hidden>December offer: <b>business website Rs 12,000</b> instead of Rs 25,000, until 31 December.</p>
+<a class="offer" id="offer" href="#prices" hidden><b>Launch offer</b> on every website and nextERP. <b id="left" style="white-space:nowrap"></b></a>
 <header class="top"><div class="wrap nav">
   <a class="logo" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>solvnext</a>
-  <nav class="links" aria-label="Main"><a href="#erp">Shop ERP</a><a href="#hrms">HRMS</a><a href="#websites">Websites</a><a href="#apps">Apps</a><a href="#prices">Prices</a></nav>
+  <nav class="links" aria-label="Main"><a href="#erp">nextERP</a><a href="#hrms">HRMS</a><a href="#websites">Websites</a><a href="#apps">Apps</a><a href="#prices">Prices</a></nav>
   <a class="btn wa" data-wa="Assalam o Alaikum! I found you on solvnext.com and want to know more."><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
 </div></header>
 
@@ -217,7 +221,8 @@ footer h2{max-width:14em}.fl{display:flex;flex-wrap:wrap;gap:14px 32px;margin-to
 <section class="hero"><div class="wrap hg">
   <div>
     <h1>Software your business runs on.</h1>
-    <p class="lead">Shop ERP, HRMS and attendance, plus the websites and apps that bring you customers.</p>
+    <p class="lead">Shop software, HRMS and attendance, plus the websites and apps that bring you customers.</p>
+    <button class="deal" id="deal" hidden><span class="dn">Premium website</span><span class="dw">Rs 75,000</span><span class="dp">Rs 25,000</span><span class="dt">Offer ends 31 January. Tap to get it</span></button>
     <div class="acts"><a class="btn" href="#erp">See the software</a><a class="btn ol" href="#prices">See prices</a></div>
   </div>
   <div>
@@ -225,7 +230,7 @@ footer h2{max-width:14em}.fl{display:flex;flex-wrap:wrap;gap:14px 32px;margin-to
       <a class="tile t-web" href="#websites" data-x="72" data-y="70"><span class="in"><b>Websites</b><small>For 10 kinds of business <u>See more</u></small><img src="assets/shots/saffron-house-d.jpg" alt="" style="width:78%"></span></a>
       <a class="tile t-hr" href="#hrms" data-x="28" data-y="70"><span class="in"><b>HRMS</b><small>Attendance, leaves, salaries <u>See more</u></small><img src="assets/erp/today.webp" alt="" style="width:100%"></span></a>
       <a class="tile t-app" href="#apps" data-x="72" data-y="30"><span class="in"><b>Apps</b><small>Made for your business <u>See more</u></small><img src="assets/shots/biteway-app-m.jpg" alt="" style="width:34%"><img src="assets/shots/biteway-app-d.jpg" alt="" style="width:62%;left:calc(34% + 44px)"></span></a>
-      <a class="tile t-erp" href="#erp" data-x="28" data-y="30"><span class="in"><b>Shop ERP</b><small>Billing, stock and khata <u>See more</u></small><img src="assets/erp/full.webp" alt="" style="width:104%"></span></a>
+      <a class="tile t-erp" href="#erp" data-x="28" data-y="30"><span class="in"><b>nextERP</b><small>Billing, stock and khata <u>See more</u></small><img src="assets/erp/full.webp" alt="" style="width:104%"></span></a>
       <div class="jw"><button class="joint" id="joint" aria-label="Move the joint between the four products. Use the arrow keys."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
     <p class="hint">Drag the round handle, or tap a colour to open it.</p>
@@ -234,7 +239,7 @@ footer h2{max-width:14em}.fl{display:flex;flex-wrap:wrap;gap:14px 32px;margin-to
 
 <section class="sec erp" id="erp"><i id="software"></i><div class="wrap">
   <div class="two"><h2>Make a bill. The registers fill themselves.</h2>
-  <div><p class="lead">Billing, stock and khata for general stores, grocery shops and medical stores. It keeps working when the internet doesn’t.</p><p class="status"><span>Almost ready</span><span>Windows 10 and 11</span></p></div></div>
+  <div><p class="lead">nextERP does billing, stock and khata for general stores, grocery shops and medical stores. It keeps working when the internet doesn’t.</p><p class="status"><span>Almost ready</span><span>Windows 10 and 11</span></p></div></div>
   <div class="desk">
     <div><h3>Tap to scan</h3><div id="items"></div></div>
     <div class="bill"><h3>Bill <span id="bno">28</span></h3><ul class="lines" id="lines"></ul>
@@ -244,7 +249,7 @@ footer h2{max-width:14em}.fl{display:flex;flex-wrap:wrap;gap:14px 32px;margin-to
     <div class="book"><h3>Your books, right now</h3><dl><div><dt>Cash in drawer</dt><dd id="b-cash"></dd></div><div><dt>JazzCash received</dt><dd id="b-jazz"></dd></div><div><dt>Bilal’s khata</dt><dd id="b-khata"></dd></div></dl><p class="msg" id="msg" role="status">Sample shop. Try an udhaar bill and watch Bilal’s khata.</p></div>
   </div>
   <div class="view"><h3 class="sr">Screens from the software</h3><div class="vt" role="tablist" id="vt"></div>
-    <div class="vg"><div class="shot" tabindex="0" role="group" aria-label="Software screen"><img id="vimg" src="assets/erp/billing.webp" alt="Billing screen of the Shop ERP" loading="lazy"></div><div><p id="vtx"></p><p class="note">Still being built: several branches in one place, and the owner’s page on your phone.</p><div class="acts"><a class="btn lt" data-wa="Assalam o Alaikum! I want to see the SolvNext Shop ERP for my shop.">Ask about Shop ERP</a></div></div></div></div>
+    <div class="vg"><div class="shot" tabindex="0" role="group" aria-label="Software screen"><img id="vimg" src="assets/erp/billing.webp" alt="Billing screen of nextERP" loading="lazy"></div><div><p id="vtx"></p><p class="note">Still being built: several branches in one place, and the owner’s page on your phone.</p><div class="acts"><a class="btn lt" href="erp/">See nextERP</a><a class="btn ol" data-wa="Assalam o Alaikum! I want to see nextERP for my shop.">Book a demo</a></div></div></div></div>
 </div></section>
 
 <section class="sec hr" id="hrms"><div class="wrap">
@@ -281,25 +286,25 @@ footer h2{max-width:14em}.fl{display:flex;flex-wrap:wrap;gap:14px 32px;margin-to
 </div></section>
 
 <section class="sec"><div class="wrap faq"><h2>Questions</h2><div>
-<details open><summary>When can I start using the Shop ERP or HRMS?</summary><p>Both are in their last stage. Message on WhatsApp, say how many computers, staff and branches you have, and you’ll get a date for your business.</p></details>
-<details><summary>Does the Shop ERP need internet?</summary><p>No. Billing, stock, khata, reports and backup work without it. You need internet only for WhatsApp messages and for sending bills to FBR, which is set up with your own FBR details.</p></details>
+<details open><summary>When can I start using nextERP or HRMS?</summary><p>Both are in their last stage. Message on WhatsApp, say how many computers, staff and branches you have, and you’ll get a date for your business.</p></details>
+<details><summary>Does nextERP need internet?</summary><p>No. Billing, stock, khata, reports and backup work without it. You need internet only for WhatsApp messages and for sending bills to FBR, which is set up with your own FBR details.</p></details>
 <details><summary>Where is my shop’s data kept?</summary><p>On your own computer. The software makes a backup every day, and you can copy it to a USB drive.</p></details>
-<details><summary>Is the domain included with a website?</summary><p>The business website comes with a .com or .pk domain and hosting, free for the first year. The domain is in your name.</p></details>
+<details><summary>Is the domain included with a website?</summary><p>The premium and business websites come with a .com or .pk domain and hosting, free for the first year. The domain is in your name.</p></details>
 <details><summary>How long does a website take?</summary><p>Most business websites take about 7 to 10 working days after you send your logo, photos and text.</p></details>
-<details><summary>How do I pay?</summary><p>By bank transfer, JazzCash or Easypaisa. For websites it is 50% to start and 50% after you approve it. The Shop ERP is paid monthly.</p></details>
+<details><summary>How do I pay?</summary><p>By bank transfer, JazzCash or Easypaisa. For websites it is 50% to start and 50% after you approve it. nextERP is paid monthly.</p></details>
 </div></div></section>
 </main>
 
 <footer><div class="wrap"><h2>Tell me what you run, and what slows it down.</h2><div class="acts"><a class="btn wa" data-wa="Assalam o Alaikum! I run a business and want to talk about software or a website."><svg aria-hidden="true"><use href="#wa"/></svg>0315 4280937</a><a class="btn ol" href="mailto:hello@solvnext.com">hello@solvnext.com</a></div>
-<div class="fl"><a class="logo" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>solvnext</a><a href="#erp">Shop ERP</a><a href="#hrms">HRMS</a><a href="#websites">Websites</a><a href="#apps">Apps</a><a href="#prices">Prices</a><a href="https://www.etsy.com/shop/SolvNext" target="_blank" rel="noopener">Etsy templates</a><span>Lahore, Pakistan</span></div></div></footer>
+<div class="fl"><a class="logo" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>solvnext</a><a href="#erp">nextERP</a><a href="#hrms">HRMS</a><a href="#websites">Websites</a><a href="#apps">Apps</a><a href="#prices">Prices</a><a href="https://www.etsy.com/shop/SolvNext" target="_blank" rel="noopener">Etsy templates</a><span>Lahore, Pakistan</span></div></div></footer>
 <a class="fab" data-wa="Assalam o Alaikum! I found you on solvnext.com and want to know more." aria-label="Chat on WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const rs=n=>'Rs\u00a0'+n.toLocaleString('en-US'),wa=t=>'https://wa.me/923154280937?text='+encodeURIComponent(t);
-const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches,OFFER=Date.now()<Date.parse('2027-01-01T00:00:00+05:00');
-$('#offer').hidden=!OFFER;
+const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches,OFFER=Date.now()<Date.parse('2027-02-01T00:00:00+05:00');
+$('#offer').hidden=$('#deal').hidden=!OFFER;{const n=Math.ceil((Date.parse('2027-02-01T00:00:00+05:00')-Date.now())/864e5);$('#left').textContent=n>1?n+' days left':'Last day'}
 $$('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
 
 /* the logo board: two numbers, the joint's x and y, drive all four tiles */
@@ -334,7 +339,7 @@ const fab=$('.fab'),ft=()=>fab.classList.toggle('hid',scrollY<700);addEventListe
 const V=[['Billing','billing','Scan or type, choose strip or tablet, press F12. The whole bill can be made from the keyboard.'],['Low stock','stock','Every item at or below its limit, in one list you can print or send to Excel.'],['Khata','khata','Who owes you and how much. One button opens a WhatsApp reminder, already written.'],['Expiry','expiry','For medical stores: what expires in 30, 60 or 90 days, by batch. Expired stock can’t be sold.'],['Day closing','closing','Count the notes. The software shows what should be in the drawer and what is short.'],['Reports','reports','20 reports, from daily sales and profit to items that aren’t selling.']];
 $('#vt').innerHTML=V.map((v,i)=>`<button role="tab" data-i="${i}">${v[0]}</button>`).join('');
 const swap=e=>{e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap')};
-function view(i,an){const v=V[i],m=$('#vimg');m.src=`assets/erp/${v[1]}.webp`;m.alt=v[0]+' screen of the Shop ERP, with sample data';$('#vtx').textContent=v[2];$$('#vt button').forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});if(an)swap(m)}
+function view(i,an){const v=V[i],m=$('#vimg');m.src=`assets/erp/${v[1]}.webp`;m.alt=v[0]+' screen of nextERP, with sample data';$('#vtx').textContent=v[2];$$('#vt button').forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});if(an)swap(m)}
 $('#vt').onclick=e=>{const b=e.target.closest('button');if(b)view(+b.dataset.i,1)};
 $('#vt').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const i=(+document.activeElement.dataset.i+d+V.length)%V.length;view(i,1);$$('#vt button')[i].focus()};
 view(0);
@@ -349,22 +354,25 @@ function morning(m){$('#tm').textContent=hm(m);$('#now').style.setProperty('--p'
 let raf;rng.oninput=()=>{cancelAnimationFrame(raf);morning(+rng.value)};
 if(CALM){rng.value=720;morning(720)}else{morning(510);const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();let t0;const f=t=>{t0??=t;const m=Math.min(720,Math.round(510+(t-t0)/5000*210));rng.value=m;morning(m);if(m<720)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)},{threshold:.5});io.observe($('#day'))}
 
+/* prices and quote. Offer price until 31 January 2027, then the regular price by itself */
+const S=[['Software, paid monthly','--grn',[['erp','nextERP for shops','Almost ready. Billing, stock, khata, reports',3000,1500,1],['hrms','HRMS','Almost ready. Priced by staff and branches'],['att','Face scan attendance','Works alone or with HRMS']]],
+['Websites and apps, paid once','--blue',[['prem','Premium website','Custom design with animations, up to 10 pages, booking or order form. Domain and hosting free for the first year. Not an online store',75000,25000],['web','Business website','Simple design, up to 5 pages, not an online store. Domain and hosting free for the first year',25000,12000],['food','Restaurant website','Menu, cart, table booking, WhatsApp orders',35000,18000],['book','Clinic or salon website','Services, prices and online booking',30000,15000],['store','Online store','Products, cart and delivery areas',50000,28000],['landing','Landing page','One page for your ads',12000,6000],['app','Mobile app','Priced after we talk']]]];
+const ALL=S.flatMap(g=>g[2]),now=s=>OFFER?s[4]:s[3],pr=s=>s[3]?rs(now(s))+(s[5]?' a month':''):'On request';
+
 /* sample websites */
-const W=[['Restaurant','saffron-house','food','Menu with real photos, table booking and orders on WhatsApp.'],['Grocery','freshcart','store','Search, basket, delivery times and orders on WhatsApp.'],['Clothing','girah-clothing','store','Colours change on the photo, and a tape measure finds the size.'],['Clinic','medinest-clinic','book','Patients describe the problem and get the right doctor’s next free time.'],['Salon','velvet-beauty','book','Bridal packages and booking with the total time and price.'],['School','siyahi-school','web','Fee calculator, results by roll number and admission form.'],['Umrah agency','rawana-umrah','web','Families plan a package and see how far the hotel is from the Haram.'],['Marriage hall','jhoomar-hall','web','Stages, seating, menu, free dates and the full bill.'],['Gym','loha-gym','web','A 12-week plan, busy hours and membership prices.'],['Real estate','skyline-estates','web','Search homes, save them and book a visit.']];
+const W=[['Restaurant','saffron-house','prem','Menu with real photos, table booking and orders on WhatsApp.'],['Grocery','freshcart','store','Search, basket, delivery times and orders on WhatsApp.'],['Clothing','girah-clothing','store','Colours change on the photo, and a tape measure finds the size.'],['Clinic','medinest-clinic','book','Patients describe the problem and get the right doctor’s next free time.'],['Salon','velvet-beauty','book','Bridal packages and booking with the total time and price.'],['School','siyahi-school','prem','Fee calculator, results by roll number and admission form.'],['Umrah agency','rawana-umrah','prem','Families plan a package and see how far the hotel is from the Haram.'],['Marriage hall','jhoomar-hall','prem','Stages, seating, menu, free dates and the full bill.'],['Gym','loha-gym','prem','A 12-week plan, busy hours and membership prices.'],['Real estate','skyline-estates','prem','Search homes, save them and book a visit.']];
 $('#biz').innerHTML=W.map((w,i)=>`<button data-i="${i}">${w[0]}</button>`).join('');let cur=0;
-function site(i,an){cur=i;const w=W[i];$$('#biz button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#pics').innerHTML=`<img class="d" src="assets/shots/${w[1]}-d.jpg" alt="${w[0]} demo website"><img class="m" src="assets/shots/${w[1]}-m.jpg" alt="">`;$('#stx').textContent=w[3];$('#sgo').href=`demos/${w[1]}/`;if(an)swap($('#pics'))}
+function site(i,an){cur=i;const w=W[i];$$('#biz button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#pics').innerHTML=`<img class="d" src="assets/shots/${w[1]}-d.jpg" alt="${w[0]} demo website"><img class="m" src="assets/shots/${w[1]}-m.jpg" alt="">`;const s=ALL.find(x=>x[0]===w[2]);$('#stx').innerHTML=`${w[3]}<b class="like">${s[1]}, ${pr(s)}</b>`;$('#sgo').href=`demos/${w[1]}/`;if(an)swap($('#pics'))}
 $('#biz').onclick=e=>{const b=e.target.closest('button');if(b)site(+b.dataset.i,1)};site(0);
 $('#sadd').onclick=()=>{$('#s-'+W[cur][2]).checked=true;list();$('#prices').scrollIntoView()};
 
-/* prices and quote. Offer price until 31 December, then the regular price by itself */
-const S=[['Software, paid monthly','--grn',[['erp','Shop ERP','Almost ready. Billing, stock, khata, reports',3000,1500,1],['hrms','HRMS','Almost ready. Priced by staff and branches'],['att','Face scan attendance','Works alone or with HRMS']]],
-['Websites and apps, paid once','--blue',[['web','Business website','Up to 5 pages, not an online store. Domain and hosting free for the first year',25000,12000],['food','Restaurant website','Menu, cart, table booking, WhatsApp orders',35000,18000],['book','Clinic or salon website','Services, prices and online booking',30000,15000],['store','Online store','Products, cart and delivery areas',50000,28000],['landing','Landing page','One page for your ads',12000,6000],['app','Mobile app','Priced after we talk']]]];
-const ALL=S.flatMap(g=>g[2]),now=s=>OFFER?s[4]:s[3],pr=s=>s[3]?rs(now(s))+(s[5]?' a month':''):'On request';
+/* price list and quote */
 $('#svc').innerHTML=S.map(g=>`<h3>${g[0]}</h3>`+g[2].map(s=>`<label class="svc" style="--c:var(${g[1]})"><input type="checkbox" id="s-${s[0]}"><i><svg aria-hidden="true"><use href="#ck"/></svg></i><span><b>${s[1]}</b><small>${s[2]}</small></span><span class="p">${s[3]&&OFFER?`<s>${rs(s[3])}</s>`:''}${pr(s)}</span></label>`).join('')).join('');
 const picked=()=>ALL.filter(s=>$('#s-'+s[0]).checked);
 const sums=L=>{const one=L.filter(s=>s[3]&&!s[5]).reduce((a,s)=>a+now(s),0),mo=L.filter(s=>s[5]).reduce((a,s)=>a+now(s),0),ask=L.some(s=>!s[3]);return [one&&rs(one)+' once',mo&&rs(mo)+' a month',ask&&'the rest on request'].filter(Boolean)};
 function list(){const L=picked();$('#ql').innerHTML=L.length?L.map(s=>`<li><span>${s[1]}</span><span>${pr(s)}</span></li>`).join(''):'<li>Nothing ticked yet.</li>';$('#qs').textContent=sums(L).join(' + ');$('#qs').hidden=!L.length;$('#qe').textContent=''}
 $('#svc').onchange=list;list();
+$('#deal').onclick=()=>{$('#s-prem').checked=true;list();$('#prices').scrollIntoView()};
 $('#quote').onsubmit=e=>{e.preventDefault();const L=picked();if(!L.length){$('#qe').textContent='Tick at least one thing from the list first.';return}
   const n=$('#qn').value.trim(),b=$('#qb').value.trim();
   open(wa(`Assalam o Alaikum! I need:\n${L.map(s=>`- ${s[1]}: ${pr(s)}`).join('\n')}\n\nTotal: ${sums(L).join(' + ')}${n?'\nName: '+n:''}${b?'\nBusiness: '+b:''}`),'_blank','noopener')};

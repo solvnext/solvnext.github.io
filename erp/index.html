@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>nextERP: billing, stock and khata software for shops in Pakistan</title>
+<meta name="description" content="nextERP by SolvNext is shop software for Windows: billing, stock, khata, expiry and day closing for general stores, grocery shops and medical stores. Works without internet.">
+<link rel="canonical" href="https://solvnext.com/erp/">
+<meta name="theme-color" content="#0b6b4f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="nextERP: billing, stock and khata, even without internet">
+<meta property="og:description" content="Shop software for general stores, grocery shops and medical stores. By SolvNext, Lahore.">
+<meta property="og:url" content="https://solvnext.com/erp/">
+<meta property="og:image" content="https://solvnext.com/erp/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark: custom run, nextERP brand. Signature: a receipt that prints with the visitor's own shop name. */
+:root{--head:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;--body:'Sofia Sans','Segoe UI',system-ui,sans-serif;--slip:'Courier Prime','Courier New',monospace;
+--grn:#0b6b4f;--grn-d:#085540;--soft:#e2f0ea;--cover:#12332b;--cover2:#1d4a3f;--mint:#a9d6c5;--page:#eef1ef;--card:#fff;--ink:#1b2521;--ink2:#4c5a54;--line:#d0d8d3;--good:#17733f;--bad:#b3261e;--yel:#ffd042;--yel-s:#fff1c2;--amber:#7a5200;
+--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--body);font-size:18px;line-height:1.5;color:var(--ink);background:var(--card);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}ul,ol{list-style:none}a{color:inherit}
+button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:var(--head);font-weight:800;line-height:.88;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+h2{font-size:clamp(56px,7.4vw,104px)}h3{font-size:23px;line-height:1.2;font-weight:750;letter-spacing:-.01em}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:32em;margin-top:20px}
+.sec{padding:clamp(76px,9vw,124px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:6px;font-weight:750;text-decoration:none;white-space:nowrap;background:var(--grn);color:var(--card);transition:transform .15s var(--ease),background .2s}
+.btn:hover{background:var(--grn-d)}.btn:active{transform:translateY(2px)}.btn svg{width:21px;height:21px}
+.btn.y{background:var(--yel);color:var(--ink)}.btn.y:hover{background:var(--card)}.btn.w{background:var(--card);color:var(--ink)}.btn.w:hover{background:var(--soft)}
+.offer{display:block;background:var(--yel);text-align:center;text-decoration:none;font-size:17px;padding:8px 20px}.offer[hidden]{display:none}
+.top{position:sticky;top:0;z-index:20;background:var(--grn);color:var(--card)}
+.nav{display:flex;align-items:center;gap:30px;height:72px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:25px;letter-spacing:-.035em;min-height:44px}.logo svg{width:34px;height:34px}
+.by{font-size:16px;margin-right:auto;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center;margin-left:-14px}
+.links{display:flex;gap:28px;font-weight:650}.links a{text-decoration:none;padding:10px 0}.links a:hover{text-decoration:underline;text-underline-offset:6px}
+.nav .btn{min-height:44px;padding:0 18px}
+
+.hero{background:var(--grn);color:var(--card);padding:30px 0 0;overflow-x:clip}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:72px;min-height:min(700px,calc(100svh - 114px))}
+.hl{padding-bottom:64px;align-self:center}
+h1{font-size:clamp(62px,min(7.9vw,12.4vh),112px)}
+.shop{display:block;font-weight:650;margin-top:28px}.shop input{display:block;width:100%;max-width:440px;height:56px;border:0;border-radius:6px;background:var(--card);color:var(--ink);padding:0 16px;font-size:20px;font-weight:600;margin-top:7px}.shop input:focus-visible{outline-color:var(--yel)}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.tag{position:relative;background:var(--cover);color:var(--card);border-radius:6px;padding:9px 15px;text-align:left;min-height:62px;line-height:1.22;transition:transform .15s var(--ease)}
+.tag:active{transform:scale(.95)}.tag b{display:block;font-weight:650;font-size:16.5px}.tag span{font-size:16px;color:var(--mint);font-variant-numeric:tabular-nums}
+.tag i{position:absolute;right:-7px;top:-8px;min-width:25px;height:25px;border-radius:13px;background:var(--yel);color:var(--ink);font-style:normal;font-weight:800;font-size:15px;display:grid;place-items:center;padding:0 6px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.pay{display:flex;border-radius:6px;background:var(--cover);padding:4px}.pay label{position:relative}.pay input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.pay span{display:grid;place-items:center;height:46px;padding:0 17px;border-radius:4px;font-weight:650}.pay input:checked+span{background:var(--card);color:var(--ink)}.pay input:focus-visible+span{outline:3px solid var(--yel)}
+.prn{position:relative;padding-top:12px;margin-top:6px}
+.slot{position:relative;z-index:2;height:24px;border-radius:12px;background:var(--cover)}
+.feed{position:absolute;left:18px;right:18px;top:24px;bottom:0;overflow:hidden}
+.slip{font-family:var(--slip);background:var(--card);color:var(--ink);font-size:16px;line-height:1.42;padding:26px 22px 46px;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),95% 100%,90% calc(100% - 13px),85% 100%,80% calc(100% - 13px),75% 100%,70% calc(100% - 13px),65% 100%,60% calc(100% - 13px),55% 100%,50% calc(100% - 13px),45% 100%,40% calc(100% - 13px),35% 100%,30% calc(100% - 13px),25% 100%,20% calc(100% - 13px),15% 100%,10% calc(100% - 13px),5% 100%,0 calc(100% - 13px))}
+.feed .slip{position:absolute;inset:0 0 auto;margin-top:-12px}
+.slip.print{animation:print 1.7s steps(17) both}@keyframes print{from{transform:translateY(-100%)}}
+.slip.tear{animation:tear .6s cubic-bezier(.5,0,.9,.4) forwards}@keyframes tear{20%{transform:translateY(4px) rotate(-2deg)}to{transform:translateY(720px) rotate(9deg)}}
+.slip strong.sh{display:block;text-align:center;font-size:24px;line-height:1.15;overflow-wrap:anywhere}.slip .c{text-align:center}
+.slip .r{display:flex;justify-content:space-between;gap:12px}.slip hr{border:0;border-top:1px dashed var(--ink2);margin:11px 0}.slip .t{font-weight:700;font-size:23px;border-bottom:4px double var(--ink);padding-bottom:3px;margin-bottom:9px}
+.bars{height:42px;margin:14px auto 5px;width:78%;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px,var(--ink) 11px 12px,transparent 12px 16px)}
+
+.flow{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);column-gap:64px;margin-top:40px}
+.st{grid-column:1;min-height:66vh;padding-top:46px;border-left:2px solid var(--bad);padding-left:28px}.st:last-of-type{min-height:560px}
+.st h3{font-size:clamp(28px,2.7vw,38px);letter-spacing:-.025em;line-height:1.08}.st p{color:var(--ink2);margin-top:12px;max-width:24em}
+.flow figure{grid-column:2;position:sticky;top:104px;align-self:start;background:var(--page);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.flow img{width:100%;height:auto;aspect-ratio:1210/740;object-fit:cover;object-position:left top}
+
+.off{background:var(--cover);color:var(--card)}
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:end}
+.sw{display:flex;align-items:center;gap:20px;line-height:1.2;font-size:clamp(22px,2.1vw,26px);font-weight:750;min-height:64px;justify-self:start;text-align:left}
+.sw span{white-space:nowrap}.sw i{position:relative;width:112px;height:60px;border-radius:30px;background:var(--grn);flex:none;transition:background .3s}.sw i::after{content:'';position:absolute;left:58px;top:6px;width:48px;height:48px;border-radius:50%;background:var(--card);transition:transform .35s var(--ease)}
+.sw[aria-checked=false] i{background:var(--ink2)}.sw[aria-checked=false] i::after{transform:translateX(-52px)}
+.ol{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:72px;margin-top:56px}.ol h3{padding-bottom:12px;border-bottom:4px double var(--mint)}
+.ol li{padding:12px 0;border-bottom:1px solid var(--cover2);font-size:20px;display:flex;justify-content:space-between;gap:14px;transition:opacity .3s}.ok{columns:2;column-gap:40px}.ok li{break-inside:avoid}
+.need em{font-style:normal;color:var(--yel);font-weight:650;visibility:hidden}.cut .need li span{text-decoration:line-through;text-decoration-thickness:2px}.cut .need em{visibility:visible}
+.say{margin-top:28px;font-size:20px;min-height:3em;color:var(--mint)}
+
+.med{background:var(--page)}
+.mg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start}
+.med .sw{margin-top:32px}.med .sw i{background:var(--grn)}.med .sw[aria-checked=false] i{background:var(--ink2)}
+.shelf{background:var(--card);border-radius:8px;border:1px solid var(--line);padding:10px 24px 22px}
+.mr{display:grid;grid-template-columns:minmax(0,1fr) 128px 66px 74px;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.mr.h{color:var(--ink2);font-size:16px;padding:12px 0}.mr b{display:block;font-weight:700}.mr small{font-size:16px;color:var(--ink2)}
+.mr .q{text-align:right;font-variant-numeric:tabular-nums}.mr button{min-height:44px;border-radius:5px;font-weight:700;background:var(--soft);color:var(--grn-d)}.mr button:hover{background:var(--mint)}
+.ex{font-size:16px;line-height:1.25;justify-self:start;padding:4px 9px;border-radius:4px;background:var(--soft);color:var(--good)}.ex.s{background:var(--yel-s);color:var(--amber)}.ex.x{background:var(--bad);color:var(--card)}
+.shelf:not(.on) .p{visibility:hidden}.shelf:not(.on) small{visibility:hidden}.mr.new{animation:ap .4s var(--ease)}@keyframes ap{from{transform:translateX(-14px);opacity:.2}}
+.sm{margin-top:16px;font-weight:650;min-height:3em;color:var(--grn-d)}.sm.b{color:var(--bad)}
+
+.cash{background:var(--soft)}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.nt{display:grid;grid-template-columns:1fr 52px 56px 52px 112px;align-items:center;gap:6px;border-bottom:1px solid var(--mint);padding:7px 0;font-variant-numeric:tabular-nums}
+.nt b{font-size:21px}.nt button{height:48px;border-radius:6px;background:var(--card);font-size:25px;font-weight:700;color:var(--grn-d)}.nt button:active{background:var(--mint)}.nt output{text-align:center;font-weight:700;font-size:21px}.nt span{text-align:right}
+.res{display:flex;justify-content:space-between;gap:16px;padding-top:15px;font-size:20px}.res+.res{padding-top:6px}.res b{font-variant-numeric:tabular-nums}
+.ver{font-family:var(--head);font-weight:800;font-size:clamp(54px,6vw,84px);line-height:1;border-top:5px double var(--ink);margin-top:14px;padding-top:12px;color:var(--bad)}.ver.g{color:var(--good)}
+
+.all .cols{columns:3;column-gap:52px;margin-top:52px}.grp{break-inside:avoid;margin-bottom:40px}.grp h3{border-bottom:4px double var(--ink);padding-bottom:9px;margin-bottom:8px}.grp li{padding:7px 0;border-bottom:1px solid var(--line)}
+.price{background:var(--grn);color:var(--card)}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:80px;align-items:center}
+.pl{margin-top:36px;display:grid;gap:20px;max-width:34em}.pl h3{margin-bottom:3px}.pl p{color:var(--soft)}
+.price .slip{font-size:18px;padding:34px 28px 56px}.price .big{font-weight:700;font-size:44px;letter-spacing:-.04em;line-height:1.1}.price .t{align-items:baseline}
+.price .slip .btn{width:100%;margin-top:18px;font-family:var(--body)}.price s{color:var(--ink2)}
+.fq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px 72px}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:750;font-size:21px;padding:18px 44px 18px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:'+';position:absolute;right:6px;top:11px;font-size:30px;line-height:1.2;font-weight:500}details[open] summary::after{content:'−'}details p{padding-bottom:20px;color:var(--ink2);max-width:38em}
+footer{background:var(--cover);color:var(--card);padding:76px 0 96px}footer .go{margin-top:30px}.fl{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;margin-top:60px;font-size:17px}.fl a:not(.logo){min-height:44px;display:inline-flex;align-items:center}.fl .logo{margin-right:auto}
+
+@media(max-width:1040px){.links{display:none}.hg{grid-template-columns:minmax(0,1fr) 330px;gap:36px}.mg,.cg,.pg,.og{grid-template-columns:minmax(0,1fr);gap:40px}.pg .slip{max-width:420px}.all .cols{columns:2}}
+@media(max-width:760px){.wrap{padding:0 20px}.by{display:none}.logo{margin-right:auto}.nav{height:64px}.hero{padding-top:24px}
+.hg{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}.hl{padding-bottom:30px}.shop{margin-top:22px}.tags{gap:8px}.tag{padding:8px 12px;min-height:58px}.go .btn{flex:1}.prn{height:590px}.feed{left:12px;right:12px}
+.flow,.fq,.ol{grid-template-columns:minmax(0,1fr)}.ol{gap:44px}.ok{columns:1}.flow{margin-top:20px}.st,.flow figure{grid-column:1;grid-row:auto!important}.st,.st:last-of-type{min-height:0;padding:0 0 0 18px;margin-top:52px}.flow figure{position:static;margin:20px -20px 0 0;border-radius:8px 0 0 8px;overflow-x:auto}.flow img{width:780px;max-width:none}
+.shelf{padding:6px 16px 16px}.mr{grid-template-columns:minmax(0,1fr) 46px 60px;gap:8px 10px}.mr .p{grid-column:1/-1;grid-row:2;margin-top:-4px}.shelf:not(.on) .p{display:none}.shelf:not(.on) small{display:none}.mr.h .p{display:none}
+.nt{grid-template-columns:1fr 48px 40px 48px 84px;font-size:17px}.all .cols{columns:1;margin-top:36px}.price .slip{padding:30px 22px 52px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ic" viewBox="0 0 512 512"><rect width="512" height="512" rx="92" fill="#12332b"/><path fill="#fff" d="M96 48H416V464L376 420L336 464L296 420L256 464L216 420L176 464L136 420L96 464Z"/><path fill="#12332b" d="M166 368V112h56l72 148V112h52v256h-54L218 218v150z"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.2.2 1.8 2.8 4.3 3.8 1.6.7 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></symbol>
+</defs></svg>
+
+<a class="offer" id="offer" href="#price" hidden><b>Launch offer: Rs 1,500 a month</b> instead of Rs 3,000. <b id="left" style="white-space:nowrap"></b></a>
+<header class="top"><div class="wrap nav">
+  <a class="logo" href="#top"><svg aria-hidden="true"><use href="#ic"/></svg>nextERP</a><a class="by" href="../">by solvnext</a>
+  <nav class="links" aria-label="Main"><a href="#work">How it works</a><a href="#medical">Medical stores</a><a href="#all">Features</a><a href="#price">Price</a></nav>
+  <a class="btn y" data-wa="I want to see nextERP for my shop.">Book a demo</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hg">
+  <form class="hl" id="counter">
+    <h1>Billing, stock and khata, even without internet.</h1>
+    <p class="lead">nextERP runs on the Windows computer at your counter. Type your shop’s name and print a bill.</p>
+    <label class="shop">Your shop’s name<input id="shop" maxlength="34" autocomplete="organization" placeholder="Type it here"></label>
+    <div class="tags" id="tags"></div>
+    <div class="go"><div class="pay" role="radiogroup" aria-label="Paid by"><label><input type="radio" name="p" value="Cash" checked><span>Cash</span></label><label><input type="radio" name="p" value="Udhaar"><span>Udhaar</span></label></div><button class="btn y">Print the bill</button></div>
+  </form>
+  <div class="prn" id="prn"><div class="slot"></div><div class="feed" id="feed" role="status" aria-label="Printed bill"></div></div>
+</div></section>
+
+<section class="sec" id="work"><div class="wrap">
+  <h2>Follow one bill through the shop</h2>
+  <div class="flow" id="flow"></div>
+</div></section>
+
+<section class="sec off" id="offline"><div class="wrap">
+  <div class="og"><h2>Pull the cable. Keep selling.</h2><button class="sw" id="net" role="switch" aria-checked="true"><i></i><span>Internet is on</span></button></div>
+  <div class="ol" id="ol"><div><h3>Works either way</h3><ul class="ok"><li>Billing</li><li>Stock and purchases</li><li>Customer khata</li><li>Expiry alerts</li><li>Expenses and salaries</li><li>Cash book and closing</li><li>Reports</li><li>Printing</li><li>Backup</li><li>More computers in the shop</li></ul></div>
+  <div class="need"><h3>Needs internet</h3><ul><li><span>WhatsApp messages</span><em>later</em></li><li><span>Sending bills to FBR</span><em>later</em></li></ul></div></div>
+  <p class="say" id="nsay" role="status">Your records stay on your own computer, so the counter never waits for a signal.</p>
+</div></section>
+
+<section class="sec med" id="medical"><div class="wrap mg">
+  <div><h2>For medical stores, one switch</h2><p class="lead">Pharmacy mode adds batch and expiry to every medicine. The batch that expires first is sold first.</p>
+  <button class="sw" id="ph" role="switch" aria-checked="false"><i></i><span>Pharmacy mode is off</span></button>
+  <p class="lead">It also finds other medicines with the same salt, and keeps the controlled medicine register ready to print.</p></div>
+  <div class="shelf" id="shelf"><div id="rows"></div><p class="sm" id="sm" role="status">Turn on pharmacy mode, then sell a Paracetamol.</p></div>
+</div></section>
+
+<section class="sec cash"><div class="wrap cg">
+  <div><h2>Close the day to the last rupee</h2><p class="lead">Count the notes in the drawer. nextERP already knows what should be there, by cash, card, JazzCash and Easypaisa. Try it.</p></div>
+  <div><div id="notes"></div><p class="res"><span>Counted</span><b id="cnt"></b></p><p class="res"><span>Should be in the drawer</span><b id="must"></b></p><p class="ver" id="ver" role="status"></p></div>
+</div></section>
+
+<section class="sec all" id="all"><div class="wrap"><h2>Everything in it</h2><div class="cols" id="cols"></div></div></section>
+
+<section class="sec price" id="price"><div class="wrap pg">
+  <div><h2>One monthly price</h2><div class="pl">
+    <div><h3>What you need</h3><p>A computer with Windows 10 or 11. A barcode scanner and an 80 mm receipt printer help, but you can start without them.</p></div>
+    <div><h3>If you stop paying</h3><p>New bills stop. Your old records, reports and backup stay open to you.</p></div>
+    <div><h3>Still being built</h3><p>Several branches in one place, and the owner’s sales page on a phone. They are not in this price yet.</p></div></div></div>
+  <div class="slip"><strong class="sh">nextERP</strong><p class="c">for one shop</p><hr><p>All features</p><p>Updates</p><p>Help on WhatsApp</p><hr><div class="r" id="oldp"><span>Regular</span><s>Rs 3,000</s></div><div class="r t"><span>A month</span><span class="big" id="nowp"></span></div><p id="pn"></p><a class="btn" data-wa="I want nextERP for my shop. Please tell me the next step."><svg aria-hidden="true"><use href="#wa"/></svg>Book a demo</a></div>
+</div></section>
+
+<section class="sec"><div class="wrap fq"><h2>Before you ask</h2><div>
+<details open><summary>When can I start?</summary><p>nextERP is almost ready. Send a WhatsApp message with your type of shop and how many computers you have, and you’ll get a demo and a date.</p></details>
+<details><summary>I have thousands of items. Do I type them all?</summary><p>No. Bring them in from an Excel or CSV file. You choose which column is the name, price and stock.</p></details>
+<details><summary>Can my cashier see my profit?</summary><p>Not unless you allow it. Admin, manager, cashier and stock keeper each see their own part, and you can set the biggest discount each one may give.</p></details>
+<details><summary>What if the computer breaks?</summary><p>nextERP makes a backup every day in a folder you choose, best on a USB or second disk. Restore that file on another computer and carry on.</p></details>
+<details><summary>Does it send bills to FBR?</summary><p>It is built for it, and needs your shop’s own FBR POS ID and token. Ask first if your shop must send bills to FBR, so it can be set up and checked with your account.</p></details>
+<details><summary>Can two computers bill together?</summary><p>Yes, on the same Wi-Fi or cable inside one shop. Tell us how many computers you need when you ask for the price.</p></details>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><h2>See it with your own items.</h2><div class="go"><a class="btn y" data-wa="I want to see nextERP with items from my shop."><svg aria-hidden="true"><use href="#wa"/></svg>0315 4280937</a><a class="btn w" href="mailto:hello@solvnext.com?subject=nextERP%20demo">hello@solvnext.com</a></div>
+<div class="fl"><a class="logo" href="#top"><svg aria-hidden="true"><use href="#ic"/></svg>nextERP</a><a href="#work">How it works</a><a href="#price">Price</a><a href="../">More from solvnext</a><span>Lahore, Pakistan</span></div></div></footer>
+
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rs=n=>'Rs\u00a0'+n.toLocaleString('en-US'),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shop=()=>$('#shop').value.trim();
+/* every WhatsApp button carries the shop name once it is typed */
+function links(){$$('[data-wa]').forEach(a=>{a.href='https://wa.me/923154280937?text='+encodeURIComponent('Assalam o Alaikum! '+a.dataset.wa+(shop()?'\nShop: '+shop():''));a.target='_blank';a.rel='noopener'})}
+$('#shop').oninput=links;links();
+
+/* bill printer */
+const I=[['Sugar 1 kg',170,1],['Tea 250 g',480,1],['Cooking oil 1 L',560,0],['Biscuits',60,2],['Paracetamol strip',20,0]];
+let no=28;
+function tags(){$('#tags').innerHTML=I.map((x,i)=>`<button type="button" class="tag" data-i="${i}" aria-label="Add ${x[0]}, ${rs(x[1])}, ${x[2]} on the bill"><b>${x[0]}</b><span>${rs(x[1])}</span>${x[2]?`<i>${x[2]}</i>`:''}</button>`).join('')}
+$('#tags').onclick=e=>{const b=e.target.closest('.tag');if(!b)return;const i=b.dataset.i;if(I[i][2]<9)I[i][2]++;tags();$(`.tag[data-i="${i}"]`).focus({preventScroll:true})};
+function print(){const L=I.filter(x=>x[2]),t=L.reduce((s,x)=>s+x[1]*x[2],0),u=$('[name=p]:checked').value==='Udhaar',d=new Date(),f=$('#feed');
+  const old=f.querySelector('.slip:not(.tear)');if(old){if(CALM)old.remove();else{old.className='slip tear';setTimeout(()=>old.remove(),620)}}
+  const s=document.createElement('div');s.className='slip print';if(old)s.style.animationDelay='.45s';
+  s.innerHTML=`<strong class="sh">${esc(shop()||'Your Shop Name')}</strong><p class="c">Lahore</p><hr><div class="r"><span>Bill ${no++}</span><span>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}, ${d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</span></div><hr>`+(L.length?L.map(x=>`<div class="r"><span>${x[2]} x ${x[0]}</span><span>${(x[1]*x[2]).toLocaleString('en-US')}</span></div>`).join(''):'<p>No items yet. Tap an item, then print.</p>')+`<hr><div class="r t"><span>TOTAL</span><span>${rs(t)}</span></div><div class="r"><span>${u?'On Bilal’s khata':'Paid by cash'}</span><span>${t.toLocaleString('en-US')}</span></div>${u?`<div class="r"><span>Bilal now owes</span><span>${(4929+t).toLocaleString('en-US')}</span></div>`:''}<div class="bars"></div><p class="c">Thank you, come again</p>`;
+  f.append(s)}
+$('#counter').onsubmit=e=>{e.preventDefault();print();if(innerWidth<=760)$('#prn').scrollIntoView({block:'start',behavior:CALM?'auto':'smooth'});I.forEach(x=>x[2]=0);tags()};
+tags();print();
+
+/* one bill, six real screens. Each picture sticks and the next one slides over it */
+const F=[['billing','Scan it','Beep, quantity, F12. The whole bill can be made from the keyboard, by strip or by tablet.'],['khata','Put it on udhaar','The unpaid amount goes on the customer’s khata, up to the limit you set. A WhatsApp reminder is already written, you press send.'],['order','Know what to order','Stock goes down with every bill. nextERP looks at 8 weeks of sales and suggests what to buy, and from whom.'],['delivery','Send it home','Give the bill to a rider and see how much each one has to bring back.'],['closing','Close the day','Count the drawer. What should be there is already worked out, for each cashier.'],['reports','See what you earned','20 reports: daily sales, profit, items that aren’t moving, who owes you. Print them or send to Excel.']];
+$('#flow').innerHTML=F.map((x,i)=>`<div class="st" style="grid-row:${i+1}"><h3>${x[1]}</h3><p>${x[2]}</p></div><figure style="grid-row:${i+1}/${F.length+1}" tabindex="0" aria-label="${x[1]} screen"><img src="../assets/erp/${x[0]}.webp" width="1210" height="740" alt="nextERP screen: ${x[1]}, with sample data"${i?' loading="lazy"':''}></figure>`).join('');
+
+/* switches */
+$('#net').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);b.lastElementChild.textContent='Internet is '+(on?'on':'off');$('#ol').classList.toggle('cut',!on);$('#nsay').textContent=on?'Your records stay on your own computer, so the counter never waits for a signal.':'The bill is still made and saved. FBR bills are sent when the internet comes back.'};
+const day=n=>new Date(Date.now()+n*864e5),fd=d=>d.toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+let M=[['Paracetamol 500mg','N1041',34,3],['Paracetamol 500mg','N1077',280,80],['Cetirizine 10mg','N2040',66,40],['Cough Syrup 120ml','N0986',-25,3]],ph=false;
+function rows(anim){const X=ph?[...M].sort((a,b)=>a[2]-b[2]):Object.values(M.reduce((o,m)=>{(o[m[0]]??=[m[0],'',999,0])[3]+=m[3];return o},{}));
+  $('#shelf').classList.toggle('on',ph);
+  $('#rows').innerHTML='<div class="mr h"><span>Medicine</span><span class="p">Expiry</span><span class="q">Stock</span><span></span></div>'+X.map(m=>`<div class="mr${anim?' new':''}"><span><b>${m[0]}</b><small>${m[1]?'Batch '+m[1]:'No batch'}</small></span><span class="ex p${m[2]<0?' x':m[2]<90?' s':''}">${m[2]<0?'Expired':fd(day(m[2]))}${m[2]>=0&&m[2]<90?`<br>${m[2]} days left`:''}</span><span class="q">${m[3]}</span><button data-n="${m[0]}" data-b="${m[1]}" aria-label="Sell one ${m[0]} ${m[1]}">Sell</button></div>`).join('')}
+$('#rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=$('#sm');s.className='sm';const n=b.dataset.n;
+  const L=M.filter(m=>m[0]===n&&m[3]>0&&(!ph||m[2]>=0)).sort((a,c)=>a[2]-c[2]);
+  if(!L.length){const x=ph&&M.some(m=>m[0]===n&&m[2]<0&&m[3]);s.classList.add('b');s.textContent=x?`${n} has expired. It can’t be sold. Return it to the supplier.`:`${n} is finished.`;return}
+  L[0][3]--;s.textContent=ph?`Sold from batch ${L[0][1]}, because it expires first.`:`Sold one ${n}.`;rows();$(`#rows button[data-n="${n}"][data-b="${b.dataset.b}"]`)?.focus({preventScroll:true})};
+$('#ph').onclick=e=>{ph=!ph;const b=e.currentTarget;b.setAttribute('aria-checked',ph);b.lastElementChild.textContent='Pharmacy mode is '+(ph?'on':'off');$('#sm').className='sm';$('#sm').textContent=ph?'Now try to sell the Cough Syrup, or either Paracetamol.':'Turn on pharmacy mode, then sell a Paracetamol.';rows(1)};
+rows();
+
+/* day closing */
+const N=[[5000,3],[1000,8],[500,2],[100,6],[50,0]],MUST=24650;
+$('#notes').innerHTML=N.map((n,i)=>`<div class="nt"><b>${rs(n[0])}</b><button data-i="${i}" data-d="-1" aria-label="One less ${n[0]} rupee note">−</button><output></output><button data-i="${i}" data-d="1" aria-label="One more ${n[0]} rupee note">+</button><span></span></div>`).join('');
+function cash(){const c=N.reduce((s,n)=>s+n[0]*n[1],0),d=c-MUST;$$('.nt').forEach((r,i)=>{r.querySelector('output').textContent=N[i][1];r.querySelector('span').textContent=rs(N[i][0]*N[i][1])});$('#cnt').textContent=rs(c);$('#must').textContent=rs(MUST);const v=$('#ver');v.className='ver'+(d?'':' g');v.textContent=d?rs(Math.abs(d))+(d<0?' short':' over'):'It matches'}
+$('#notes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=N[b.dataset.i];n[1]=Math.max(0,n[1]+ +b.dataset.d);cash()};cash();
+
+/* features */
+const A=[['Sell',['Barcode or name search','Cash, card, JazzCash, Easypaisa, bank','Sell by strip or tablet','Wholesale price or fixed discount','Hold a bill and bring it back','Quotations that turn into bills','Returns with a slip','Salesman commission','Home delivery with riders','80 mm receipt with your logo']],['Stock',['Import from Excel or CSV','Rack numbers','Low stock list','Stock count and adjustment','Purchases with bonus and discount','Purchase orders on WhatsApp','Barcode labels','Price update from Excel']],['Medical store',['Batch and expiry','Alerts for 30, 60 and 90 days','Return expired stock to supplier','Search by salt','Controlled medicine register']],['People and money',['Customer khata and overdue list','Credit limit for each customer','Supplier ledger','Expenses by category','Staff salary and advance','Daily cash book','Shifts for each cashier','20 reports with PDF and Excel']],['Safety',['A role for every user','Activity log','Automatic screen lock','Daily backup']]];
+$('#cols').innerHTML=A.map(g=>`<div class="grp"><h3>${g[0]}</h3><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* price: offer until 31 January 2027, then the regular price by itself */
+const OFFER=Date.now()<Date.parse('2027-02-01T00:00:00+05:00');$('#nowp').textContent=rs(OFFER?1500:3000);$('#offer').hidden=!OFFER;{const n=Math.ceil((Date.parse('2027-02-01T00:00:00+05:00')-Date.now())/864e5);$('#left').textContent=n>1?n+' days left.':'Last day.'}$('#oldp').style.display=OFFER?'':'none';$('#pn').textContent=OFFER?'Launch offer, until 31 January.':'Paid every month.';
+})();
+</script>
+</body>
+</html>
