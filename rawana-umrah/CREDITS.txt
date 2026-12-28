@@ -1,0 +1,8 @@
+Photos used in this demo. A real agency should use photos of its own hotels and groups.
+
+front, dusk  Masjid an-Nabawi at dusk, Unsplash License (https://unsplash.com/license). The sky was removed in "front".
+view         Masjid an-Nabawi, by Meshari Alawfi, Wikimedia Commons, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Resized.
+aerial       Masjid al-Haram from above, by Wurzelgnohm, Wikimedia Commons, CC0
+tower        Makkah hotels, by SilverBullet X, Wikimedia Commons, CC0
+kaaba        https://www.pexels.com/photo/8059351/  (Pexels License, https://www.pexels.com/license/)
+family       https://www.pexels.com/photo/34303915/ (Pexels License)

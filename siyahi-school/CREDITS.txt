@@ -1,0 +1,20 @@
+Photos from Wikimedia Commons, resized for this demo. Siyahi School is not a real school and is not connected to the schools or people shown.
+A real school should use its own photos, with permission from parents.
+The resized copies marked CC BY-SA are shared under the same licence.
+
+assembly  "SRMPS - School Assembly.jpg" by Sanjaynegi. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+          https://commons.wikimedia.org/wiki/File%3ASRMPS_-_School_Assembly.jpg
+music     "Boss School Children Batch 2005.jpg" by F. Rodricks. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+          https://commons.wikimedia.org/wiki/File%3ABoss_School_Children_Batch_2005.jpg
+computer  "Computer Lab - SRMPS - Shri Ramswaroop Memorial Public School.jpg" by Shri Ramswaroop Memorial Public School. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+          https://commons.wikimedia.org/wiki/File%3AComputer_Lab_-_SRMPS_-_Shri_Ramswaroop_Memorial_Public_School.jpg
+library   "School children at their library period. Monte de Guirim, Goa. 122.jpg" by Fredericknoronha. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+          https://commons.wikimedia.org/wiki/File%3ASchool_children_at_their_library_period._Monte_de_Guirim%2C_Goa._122.jpg
+science   "School Students Taking Note - Mobile Science Exhibition - MSE Golden Jubilee Celebration - Science City - Kolkata 2015-11-19 5760.JPG" by Biswarup Ganguly. CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+          https://commons.wikimedia.org/wiki/File%3ASchool_Students_Taking_Note_-_Mobile_Science_Exhibition_-_MSE_Golden_Jubilee_Celebration_-_Science_City_-_Kolkata_2015-11-19_5760.JPG
+sports    "SPORTS DAY HOLYCROSS SCHOOL SALEM.jpg" by THIAGARAJAN. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+          https://commons.wikimedia.org/wiki/File%3ASPORTS_DAY_HOLYCROSS_SCHOOL_SALEM.jpg
+art       "Painting competition.JPG" by Pramod Kumar T.K.. CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+          https://commons.wikimedia.org/wiki/File%3APainting_competition.JPG
+campus    "The Doon School Main Building.jpg" by Adityaoberai. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+          https://commons.wikimedia.org/wiki/File%3AThe_Doon_School_Main_Building.jpg
