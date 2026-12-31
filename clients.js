@@ -7,7 +7,7 @@
    {
      name: 'Person name',
      business: 'Business name',
-     city: 'Lahore',
+     city: 'City',
      work: 'Premium website',
      quote: 'What they wrote, in their own words.',
      link: 'https://their-website.com',

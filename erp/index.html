@@ -7,7 +7,7 @@
 <meta name="description" content="nextERP by SolvNext: pharmacy, billing, stock, khata, cash and reports in one program. Works without internet.">
 <link rel="canonical" href="https://solvnext.com/erp/">
 <meta name="theme-color" content="#000000">
-<meta property="og:title" content="nextERP: the complete system for your store"><meta property="og:description" content="Pharmacy, billing, stock, money and staff in one program. By SolvNext, Lahore."><meta property="og:url" content="https://solvnext.com/erp/"><meta property="og:image" content="https://solvnext.com/erp/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="nextERP: the complete system for your store"><meta property="og:description" content="Pharmacy, billing, stock, money and staff in one program. By SolvNext."><meta property="og:url" content="https://solvnext.com/erp/"><meta property="og:image" content="https://solvnext.com/erp/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="seq/00.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,7 +146,7 @@ footer{padding:clamp(110px,13vw,190px) 0 48px}.fl{display:flex;flex-wrap:wrap;ga
 <details><summary>Does it send bills to FBR?</summary><p>It is built for it, and needs your shop’s own FBR POS ID and token. Ask first if your shop must send bills to FBR, so it can be set up and checked with your account.</p></details>
 <details><summary>Can two computers bill together?</summary><p>Yes, on the same Wi-Fi or cable inside one shop. Tell us how many computers you need when you ask for the price.</p></details></div></section>
 </main>
-<footer class="dk"><div class="wrap mid"><h2>See it with your own items.</h2><div class="go"><a class="btn lt" data-wa="I want to see nextERP with items from my store."><svg aria-hidden="true"><use href="#wa"/></svg>0315 4280937</a><a class="tl" href="mailto:hello@solvnext.com?subject=nextERP%20demo">hello@solvnext.com</a></div><div class="fl"><span>nextERP by</span><a href="../">solvnext</a><span>Lahore, Pakistan</span></div></div></footer>
+<footer class="dk"><div class="wrap mid"><h2>See it with your own items.</h2><div class="go"><a class="btn lt" data-wa="I want to see nextERP with items from my store."><svg aria-hidden="true"><use href="#wa"/></svg>0315 4280937</a><a class="tl" href="mailto:hello@solvnext.com?subject=nextERP%20demo">hello@solvnext.com</a></div><div class="fl"><span>nextERP by</span><a href="../">solvnext</a></div></div></footer>
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],T=(e,t)=>{if(e.textContent!==t)e.textContent=t};
@@ -165,7 +165,7 @@ $('#app').innerHTML=`<div class="side"><b id="sname"></b><small>admin (Admin)</s
 const V=$$('.v'),S=$$('.side span'),items=$$('.item'),qs=$$('.q.fld');
 
 function names(){const d=new Date();T($('#sname'),'Your Shop Name');
-  const slip=(k,p)=>`<strong class="sh">${'Your Shop Name'}</strong><p class="c">Lahore</p><hr><div class="r"><span>Bill 28</span><span>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div><hr>${I.map(x=>`<div class="r"><span>${x[3]} x ${x[0]}</span><span>${nf(x[2]*x[3])}</span></div>`).join('')}<hr><div class="r t"><span>TOTAL</span><span>${rs(TOTAL)}</span></div><div class="r"><span>${k}</span><span>${nf(TOTAL)}</span></div><p class="c" style="margin-top:12px">${p}</p>`;
+  const slip=(k,p)=>`<strong class="sh">${'Your Shop Name'}</strong><p class="c">Main Market</p><hr><div class="r"><span>Bill 28</span><span>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div><hr>${I.map(x=>`<div class="r"><span>${x[3]} x ${x[0]}</span><span>${nf(x[2]*x[3])}</span></div>`).join('')}<hr><div class="r t"><span>TOTAL</span><span>${rs(TOTAL)}</span></div><div class="r"><span>${k}</span><span>${nf(TOTAL)}</span></div><p class="c" style="margin-top:12px">${p}</p>`;
   $('#rec').innerHTML=`<div class="slip">${slip('On Bilal’s khata','Thank you, come again')}</div>`;
   $$('[data-wa]').forEach(a=>{a.href='https://wa.me/923154280937?text='+encodeURIComponent('Assalam o Alaikum! '+a.dataset.wa);a.target='_blank';a.rel='noopener'})}
 names();
