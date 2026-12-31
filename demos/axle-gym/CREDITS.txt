@@ -1,0 +1,6 @@
+Free stock photos from Pexels (https://www.pexels.com/license/). A real gym should use photos of its own floor, members and staff, with their permission.
+The photos come from github.com/mostafafathy2002/Gym, which lists these Pexels pages for them:
+coach                          https://www.pexels.com/photo/12890881/  /17559311/  /3984353/  or /15641820/
+plates, dumbbells, cables,     https://www.pexels.com/photo/13106632/  /35567437/  /13863727/  /11183203/  /12250460/
+cardio, kettlebells            /3837743/  /3076512/  /4162481/  /4164452/
+The barbell is a 3D render made for this demo.
