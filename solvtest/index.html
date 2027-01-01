@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SolvTest: test people before you hire them</title>
+<meta name="description" content="Build a test, share a link or QR code, and see who passed. For job applicants and for your own staff, in six languages. By SolvNext.">
+<link rel="canonical" href="https://solvnext.com/solvtest/">
+<meta name="theme-color" content="#100f0e">
+<meta property="og:title" content="SolvTest: great interview, but can they do the job?"><meta property="og:description" content="Build a test, share a link or QR code, and see who passed. By SolvNext."><meta property="og:url" content="https://solvnext.com/solvtest/"><meta property="og:image" content="https://solvnext.com/solvtest/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/solvtest-mark-dark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="phone.css">
+<style>
+/* Hallmark: custom run, SolvTest brand from the owner's brief. The page is itself a test: seven questions an employer asks, with the candidate's own question strip as the menu. Signature: the phone in the hero is a real test that can be finished. */
+:root{--f:Inter,STArabic,STDeva,system-ui,sans-serif;--or:#f5883a;--or-h:#ff9a50;--or-t:#1c0f05;--or-d:#9c4306;--tx:#1b1a19;--t2:#5f5b56;--nt:#100f0e;--n2:#1c1a19;--nl:#3a3632;--n3:#b9b3ac;--dy:#f3f1ee;--wh:#fff;--ln:#d9d4cd;--ok:#16703c;--ok-n:#5fcf8c;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:clip}html{scroll-padding-top:60px;scroll-behavior:smooth}
+body{font-family:var(--f);font-size:18px;line-height:1.5;letter-spacing:-.012em;color:var(--tx);background:var(--dy);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}ul,ol{list-style:none}a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;cursor:pointer}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.w{max-width:1160px;margin:0 auto;padding:0 28px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2{font-weight:800;letter-spacing:-.055em;line-height:1;text-wrap:balance;overflow-wrap:break-word;min-width:0}h1{font-size:clamp(42px,min(7vw,12vh),104px)}h2{font-size:clamp(42px,6.600vw,92px)}h3{font-size:20px;font-weight:700;letter-spacing:-.025em;line-height:1.3}
+.ld{font-size:clamp(19px,1.800vw,23px);line-height:1.45;letter-spacing:-.018em;color:var(--t2);max-width:31em;margin-top:24px;text-wrap:pretty}.nt{background:var(--nt);color:var(--wh)}.nt .ld{color:var(--n3)}.wh{background:var(--wh)}
+.s{padding:clamp(100px,12vw,176px) 0}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:13px;background:var(--or);color:var(--or-t);font-weight:700;text-decoration:none;transition:background .2s,transform .2s var(--ease)}.b:hover{background:var(--or-h)}.b:active{transform:scale(.97)}.b.o{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}.b.o:hover{background:rgb(128 120 112/.18)}.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.sh{border-radius:18px;width:100%;height:auto;box-shadow:0 0 0 1px var(--ln),0 50px 90px -50px rgb(60 40 20/.45)}.nt .sh{box-shadow:0 0 0 1px var(--nl)}
+
+.top{position:fixed;inset:0 0 auto;z-index:20;background:var(--nt);color:var(--wh);border-bottom:1px solid var(--n2)}.top .w{display:flex;align-items:center;gap:26px;height:60px}
+.lg{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:750;font-size:19px;letter-spacing:-.04em;line-height:1.05;min-height:44px}.lg img{width:29px}.lg small{display:block;font-size:12.5px;font-weight:450;letter-spacing:-.01em;color:var(--n3)}
+.st{display:flex;gap:7px;margin:0 auto}.st a{width:58px;height:60px;display:grid;place-items:center;text-decoration:none;font-size:16px;font-weight:550;color:var(--n3);position:relative}.st a::after{content:'';position:absolute;inset:auto 0 8px;height:3px;background:var(--nl);transition:background .3s}.st .an{color:var(--ok-n)}.st .an::after{background:var(--ok-n)}.st [aria-current]{color:var(--wh);font-weight:750}.st [aria-current]::after{background:var(--or)}.st a:hover{color:var(--wh)}
+.top .b{min-height:44px;padding:0 18px;font-size:16px}
+
+.hero{padding-top:clamp(104px,15vh,146px);text-align:center;overflow:clip}.hero .ld{margin-inline:auto;margin-top:20px}.hero .go{justify-content:center;margin-top:24px}
+.view{position:relative;margin:clamp(40px,6vh,64px) auto 0;max-width:1160px;padding:0 28px;display:grid;grid-template-columns:minmax(0,1fr)}.view>img{border-radius:18px 18px 0 0;width:86%;height:auto;box-shadow:0 0 0 1px var(--nl)}.view .ph{position:absolute;right:38px;top:54px;font-size:16px}.view{padding-bottom:0;min-height:808px;align-items:start}
+
+.jobs{margin-top:72px;font-size:clamp(26px,3.500vw,46px);font-weight:750;letter-spacing:-.045em;line-height:1.24;text-wrap:pretty}.jobs span{white-space:nowrap}.jobs i{font-style:normal;color:var(--or-d)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;margin-top:56px}.two p{color:var(--t2);margin-top:6px;text-wrap:pretty}.nt .two p{color:var(--n3)}
+
+.desk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:64px}.pa{background:var(--wh);border-radius:4px;padding:34px 34px 22px;min-height:470px;box-shadow:0 0 0 1px var(--ln),0 40px 70px -45px rgb(60 40 20/.5)}.pa h3{padding-bottom:16px;border-bottom:2px solid var(--tx)}.pa li{padding:17px 0;border-bottom:1px solid var(--ln);display:grid;grid-template-columns:30px minmax(0,1fr);line-height:1.4}.pa li:last-child{border:0}.pa li>b{font-variant-numeric:tabular-nums}.pa small{display:block;color:var(--t2);font-size:15px;margin-top:3px}.pa li.in{animation:in .45s var(--ease) both}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.same{margin-top:22px;color:var(--t2)}
+
+.lan{display:grid;grid-template-columns:minmax(0,1fr) 364px;gap:60px;align-items:center}.ll{margin-top:44px;display:flex;flex-wrap:wrap;gap:4px 30px}.ll button{font-size:clamp(28px,3.700vw,50px);font-weight:750;letter-spacing:-.045em;line-height:1.5;color:#8a847d;min-height:48px;transition:color .2s}.ll button:hover{color:var(--wh)}.ll [aria-pressed=true]{color:var(--or)}.ll [lang=ur],.ll [lang=ar],.ll [lang=hi]{letter-spacing:0}.ll .sm{font-size:20px;letter-spacing:-.02em;flex-basis:100%;text-align:left}
+.lan .ph,.net .ph{margin:12px auto}
+
+.net{display:grid;grid-template-columns:364px minmax(0,1fr);gap:clamp(40px,8vw,110px);align-items:center}.sw{display:inline-flex;align-items:center;gap:20px;margin-top:40px;font-size:22px;font-weight:700;letter-spacing:-.03em;min-height:76px;text-align:left}.sw i{width:132px;height:72px;border-radius:36px;background:var(--ok);position:relative;flex:none;transition:background .3s}.sw i::after{content:'';position:absolute;left:7px;top:7px;width:58px;height:58px;border-radius:50%;background:var(--wh);transform:translateX(60px);transition:transform .35s var(--ease)}.sw[aria-checked=false] i{background:#77716b}.sw[aria-checked=false] i::after{transform:none}
+
+.res{margin-top:64px;height:min(820px,86vh);overflow:hidden;border-radius:18px;box-shadow:0 0 0 1px var(--ln),0 50px 90px -50px rgb(60 40 20/.45);position:relative}.res img{width:100%;height:auto}
+.due{position:relative;margin-top:64px;padding-right:min(24%,250px)}.due .n{position:absolute;right:0;bottom:-70px;width:min(27%,290px);height:auto;border-radius:36px;box-shadow:0 0 0 8px #262422,0 40px 70px -20px rgb(0 0 0/.6)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px;margin-top:72px}.who h3{font-size:27px;letter-spacing:-.04em}.who p{color:var(--n3);margin-top:8px}
+
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 28px}.pick button{min-height:50px;padding:0 20px;border-radius:13px;box-shadow:inset 0 0 0 1px #8b8680;font-weight:650;display:flex;align-items:center;gap:11px}.pick i{width:20px;height:20px;border-radius:50%;background:var(--c)}.pick [aria-pressed=true]{box-shadow:inset 0 0 0 2.500px var(--tx)}.pick hr{border:0;width:16px}
+.all{columns:3;column-gap:48px;margin-top:72px}.all section{break-inside:avoid;margin-bottom:46px}.all h3{font-size:24px;letter-spacing:-.04em;margin-bottom:10px}.all li{padding:9px 0;border-top:1px solid var(--ln);font-size:16.500px;line-height:1.42;color:#45413d}
+details{border-bottom:1px solid var(--ln)}summary{cursor:pointer;font-weight:700;font-size:clamp(19px,2vw,24px);letter-spacing:-.03em;padding:24px 44px 24px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:'+';position:absolute;right:6px;top:18px;font-size:28px;font-weight:400;line-height:1.3}details[open] summary::after{content:'−'}details p{padding-bottom:26px;color:var(--t2);max-width:38em}.fq .w{max-width:900px}.fq h2{margin-bottom:44px}
+.end{text-align:center}.end .ld{margin-inline:auto}.end .go{justify-content:center}.end>.w>img{width:84px;margin:0 auto 34px}footer{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:120px;padding-bottom:36px;color:var(--n3);font-size:16px}footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}footer a:hover{color:var(--wh)}
+
+@media(max-width:900px){.w{padding:0 20px}.top .w{height:56px;gap:10px;justify-content:space-between}.st{position:absolute;inset:57px 0 auto;background:var(--nt);padding:0 20px;gap:6px;margin:0;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}.on .st{visibility:visible;opacity:1}.st a{flex:1;width:auto;height:46px}.st a::after{bottom:0}html{scroll-padding-top:102px}
+.view{display:block;padding:0 20px;min-height:0}.view>img{width:230%;max-width:none;margin-left:-6%;border-radius:14px 14px 0 0}.view .ph{position:relative;right:auto;top:auto;margin:-210px auto 0;height:660px;border-radius:50px 50px 0 0}
+.two,.who,.lan,.net,.desk{grid-template-columns:minmax(0,1fr)}.net .ph{order:2}.ll .sm{font-size:19px}.pa{min-height:0;padding:26px 22px 12px}.due{padding-right:0}.due .n{position:static;width:min(300px,80%);margin:-50px auto 0;position:relative}.due .sh,.crop{overflow:hidden}.all{columns:1}.res{height:560px}.res img{width:200%;max-width:none;margin-left:-38%}.pick hr{display:none}.wide{width:190%;max-width:none}.crop{border-radius:16px;box-shadow:0 0 0 1px var(--ln)}.crop .sh{box-shadow:none;border-radius:0}.crop.r .wide{margin-left:-36%}}
+@media(min-width:901px) and (max-width:1120px){.all{columns:2}.st a{width:44px}}
+@media(max-width:400px){.ph{height:640px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top" id="bar"><div class="w"><a class="lg" href="#top"><img src="assets/solvtest-mark-light.svg" alt="" width="29" height="28"><span>solvtest<small>by solvnext</small></span></a>
+<nav class="st" id="st" aria-label="Seven questions"><a href="#q1" aria-label="1. Who writes the questions?">1</a><a href="#q2" aria-label="2. What if two people sit side by side?">2</a><a href="#q3" aria-label="3. What if they don’t read English?">3</a><a href="#q4" aria-label="4. What if the internet drops?">4</a><a href="#q5" aria-label="5. Who passed?">5</a><a href="#q6" aria-label="6. What about the staff you already have?">6</a><a href="#q7" aria-label="7. Who sees the results?">7</a></nav>
+<a class="b" href="demo/">Try the demo</a></div></header>
+<main id="top">
+<section class="hero nt"><div class="w"><h1>Great interview. Can they do the job?</h1><p class="ld">Build a test, share a link or QR code, and see who passed.</p><div class="go"><a class="b" href="demo/">Try the demo</a><a class="b o" data-wa>Message for early access</a></div></div>
+<div class="view"><img src="assets/dashboard-night.webp" width="2000" height="1250" alt="The SolvTest dashboard: 3 candidates waiting for marks, 7 passed and 2 not passed" fetchpriority="high"><div id="p1" role="group" aria-label="A sample test you can answer"></div></div></section>
+
+<section class="s" id="q1" data-q><div class="w"><h2>Who writes the questions?</h2><p class="ld">You do. Or start from a ready-made test and change what you want. Questions can also come from Excel, or from text you paste.</p>
+<div class="crop" style="margin-top:64px"><img class="sh wide" src="assets/test-builder-day.webp" width="2000" height="1250" loading="lazy" alt="Building the Shift leader test: 13 questions and 75 marks, with four random questions from Customer service"></div>
+<p class="jobs">Ready-made tests for a <i><span>shop sales associate,</span> <span>cashier,</span> <span>store manager,</span> <span>restaurant server,</span> <span>cook,</span> <span>call center agent,</span> <span>security guard,</span> <span>school teacher,</span> <span>receptionist,</span> <span>accounts assistant,</span> <span>delivery rider</span></i> and <i><span>data entry operator.</span></i></p></div></section>
+
+<section class="s wh" id="q2" data-q><div class="w"><h2>What if two people sit side by side?</h2><p class="ld">They get different questions. Keep your questions by topic, and each candidate gets a random set.</p>
+<div class="desk" aria-live="polite"><div class="pa"><h3>Candidate one</h3><ol id="a"></ol></div><div class="pa"><h3>Candidate two</h3><ol id="b"></ol></div></div><div class="go" style="align-items:center"><button class="b" id="mix">Next two candidates</button></div></div></section>
+
+<section class="s nt" id="q3" data-q><div class="w lan"><div><h2>What if they don’t read English?</h2><p class="ld">They choose a language, even in the middle of the test.</p><div class="ll" id="ll"></div></div><div id="p2" role="group" aria-label="The test in the chosen language"></div></div></section>
+
+<section class="s" id="q4" data-q><div class="w net"><div id="p3" role="group" aria-label="A test with the internet switched on or off"></div><div><h2>What if the internet drops?</h2><p class="ld">The test goes on. Switch it off, answer a question, then switch it back on.</p><button class="sw" id="sw" role="switch" aria-checked="true"><i></i><span>Internet is on</span></button></div></div></section>
+
+<section class="s wh" id="q5" data-q><div class="w"><h2>Who passed?</h2><p class="ld">Choice questions mark themselves. You mark the written answers, with your own marking notes beside them.</p><div class="res"><img src="assets/result-full.webp" width="1800" height="2300" loading="lazy" alt="A result: Lina Haddad passed with 62 of 75, with her score for each topic and every answer"></div>
+<div class="two"><div><h3>Strong here, weak there</h3><p>Score by topic shows what to ask in the interview, or what to train first.</p></div><div><h3>Excel, print or PDF</h3><p>Filter by test, branch, department, date or result, then take the list with you.</p></div></div><div class="go"><a class="b" href="demo/">Mark a sample test yourself</a></div></div></section>
+
+<section class="s nt" id="q6" data-q style="padding-bottom:clamp(160px,17vw,240px)"><div class="w"><h2>What about the staff you already have?</h2><p class="ld">Test them too. A test can come due after joining, after another test, or every few months, and you see who is late.</p><div class="due"><div class="crop r"><img class="sh wide" src="assets/due-tests-day.webp" width="2000" height="1250" loading="lazy" alt="Due tests: Noor Fatima’s cashier test is due on 4 January, and kitchen staff repeat theirs every 6 months"></div><img class="n" src="assets/notifications-night.webp" width="780" height="1688" loading="lazy" alt="Notifications on a phone: who finished and whether they passed"></div></div></section>
+
+<section class="s nt" id="q7" data-q style="background:#1c1a19"><div class="w"><h2>Who sees the results?</h2><p class="ld">Only the people you invite to your company.</p><div class="who"><div><h3>Managers</h3><p>Create tests, share them and mark answers.</p></div><div><h3>Owners</h3><p>Also manage the team and the company. Only they can delete.</p></div><div><h3>Activity log</h3><p>Who published, shared, marked, changed or deleted something.</p></div></div></div></section>
+
+<section class="s"><div class="w"><h2>It looks like your company.</h2><p class="ld">Your logo on the app, the test, the printed result and the QR sheet. Three color themes, each with day and night.</p><div class="pick" id="pick" role="group" aria-label="Theme"></div><div class="crop"><img class="sh wide" id="th" src="assets/dashboard-day.webp" width="2000" height="1250" loading="lazy" alt="The dashboard in the chosen theme"></div></div></section>
+
+<section class="s wh" id="features"><div class="w"><h2>Everything in SolvTest.</h2><div class="all" id="all"></div></div></section>
+
+<section class="s fq"><div class="w"><h2>More questions</h2>
+<details open><summary>When can I use it?</summary><p>SolvTest is built and tested, and not open to everyone yet. Message on WhatsApp for early access. The price is not set yet, and you will get it in writing before you start.</p></details>
+<details><summary>Does the candidate need an app or an account?</summary><p>No. They open a link in the browser, write their name and phone number, and start.</p></details>
+<details><summary>Can someone take the test twice?</summary><p>Not with the same phone number or employee ID, unless a manager allows a retake.</p></details>
+<details><summary>Can candidates cheat?</summary><p>Correct answers are never sent to the candidate’s phone, and questions can differ from person to person. If someone leaves the test page, you choose what happens: record it, warn them or end the test. A second phone is not noticed, so use the result together with an interview.</p></details>
+<details><summary>Can I take my data with me?</summary><p>Yes, as one Excel file. Pictures are not included in it.</p></details></div></section>
+
+<section class="s nt end" style="padding-bottom:0"><div class="w"><img src="assets/solvtest-mark-light.svg" alt="" width="84" height="81"><h2>Test first. Then hire.</h2><p class="ld">Say what job you are hiring for. Message on WhatsApp for early access.</p><div class="go"><a class="b" data-wa>Message for early access</a><a class="b o" href="demo/">Try the demo</a></div>
+<footer><a href="../">SolvNext</a><a href="../erp/">nextERP</a><a href="mailto:hello@solvnext.com">hello@solvnext.com</a><a data-wa>0315 4280937</a></footer></div></section>
+</main>
+<script src="phone.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('[data-wa]').forEach(a=>{a.href='https://wa.me/923154280937?text='+encodeURIComponent('Assalam o Alaikum! I want early access to SolvTest.');a.target='_blank';a.rel='noopener'});
+/* the hero test hands its answers to the demo, so the visitor can see them marked */
+ST.phone($('#p1'),{theme:'day',state:{name:'You'},done:'<a href="demo/?see=1">See your result</a>',change(s){try{sessionStorage.setItem('solvtest-answers',JSON.stringify({ans:s.ans,lang:s.lang,done:s.stage==='done'}))}catch(e){}}});
+const lp=ST.phone($('#p2'),{theme:'night',state:{lang:'ur'},change:s=>mk(s)});
+$('#ll').innerHTML=ST.L.map(([l,n])=>`<button data-l="${l}" lang="${l}">${n}</button>`).join('')+'<button class="sm" data-l="two">English and Urdu together</button>';
+function mk(s){$$('#ll button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===(s.two?'two':s.lang)))}mk(lp.s);
+$('#ll').onclick=e=>{const b=e.target.closest('button');if(b)lp.lang(b.dataset.l)};
+const np=ST.phone($('#p3'),{theme:'day',nolang:true,state:{i:1}}),sw=$('#sw');
+sw.onclick=()=>{const on=sw.getAttribute('aria-checked')==='false';sw.setAttribute('aria-checked',on);sw.querySelector('span').textContent=on?'Internet is on':'Internet is off';np.net(on)};
+/* random sets */
+const P=[['A guest is allergic to nuts. What do you do?','Food safety'],['A guest asks if a sauce contains milk. What do you say?','Food safety'],['Oil in a pan catches fire. What do you do?','Food safety'],['Which of these need a date label in the fridge?','Food safety'],['Guests have just sat down. What do you do first?','Customer service'],['One dish will be late. When do you tell the guests?','Customer service'],['You spill a drink on a guest. What do you do?','Customer service'],['A guest says that the bill is wrong. What do you do?','Customer service'],['The bill is 1,340 and the guest gives 2,000. How much change?','Money and change'],['10% is added to a bill of 3,600. What does the guest pay?','Money and change']];
+const sh=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const set=()=>sh(P).slice(0,4);
+function mix(){let x=set(),y;do y=set();while(y.filter(q=>x.includes(q)).length>1);[['#a',x],['#b',y]].forEach(([s,l])=>$(s).innerHTML=l.map((q,i)=>`<li class="in" style="animation-delay:${i*50}ms"><b>${i+1}</b><span>${q[0]}<small>${q[1]}</small></span></li>`).join(''))}
+mix();$('#mix').onclick=mix;
+/* themes */
+let th='',dn='day';const draw=()=>{$('#pick').innerHTML=[['','Orange','#f5883a'],['theme-midnight-fern-','Midnight Fern','#2f7d6b'],['theme-sky-blue-','Sky Blue','#1b80b8']].map(([v,n,c])=>`<button data-t="${v}" aria-pressed="${v===th}"><i style="--c:${c}"></i>${n}</button>`).join('')+'<hr>'+['day','night'].map(v=>`<button data-d="${v}" aria-pressed="${v===dn}">${v==='day'?'Day':'Night'}</button>`).join('');$('#th').src=`assets/dashboard-${th}${dn}.webp`};draw();
+$('#pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k='t' in b.dataset?'t':'d',v=b.dataset[k];k==='t'?th=v:dn=v;draw();$(`#pick [data-${k}="${v}"]`).focus()};
+/* every feature */
+$('#all').innerHTML=Object.entries({
+'Building a test':'9 question types: single choice, multiple choice, true or false, dropdown, number, fill in the blank, rating scale, short answer and long answer|Headings, notes, tables and page breaks|Pictures in questions|Marks for each question and a pass mark|A time limit, and extra minutes for one question|Questions and answers in a different order for each candidate|Marks taken away for wrong answers, if you want|One question per screen, or the whole test on pages|Move, copy, delete or set marks for several questions at once|A preview of what the candidate will see|Tests open to the whole team, view only, or private',
+'Question Bank':'Questions kept by topic|A set number of random questions from a topic|Copy questions from a test and use them again',
+'Ready-made tests':'12 hiring tests with 165 questions|Your own copy, where you can change everything',
+'Adding many questions':'Import from Excel, with an example file|Paste text from a document, and SolvTest finds the questions, choices and answers',
+'Languages':'English, Urdu, Arabic, French, Dutch and Hindi for candidates|Right to left for Urdu and Arabic|Change the language during the test|Two languages together|Write your translation next to the original question',
+'Sharing':'One link for everyone|A personal link that works once|WhatsApp button|QR code to download, and a QR sheet to print|A link that closes by itself on a date you choose',
+'For the candidate':'Nothing to install and no account|Every answer saved as it is given|The test goes on without internet|Clock and question numbers always in view|Day or night, like their phone|Your company’s name or logo and colors|You choose what the start page asks',
+'Fair tests':'Correct answers never sent to the candidate’s phone|Marks and time checked on the server|One attempt per person, and a retake if a manager allows it|You choose what happens when someone leaves the page',
+'Marking and results':'Choice, number and fill-in questions mark themselves|Your marking notes beside written answers|Score by topic|Filters by test, result, branch, department, date and name, which you can save|Reports by branch and department, with pass rate and average score|Excel download|Print or PDF, also with the wrong answers explained',
+'Staff tests':'Employee list, typed in or imported from Excel|Branch, department, job title and joining date|A profile with every test a person took|Start with an employee ID, and a PIN, phone digits or manager’s approval if you want|Tests that come due and repeat|A list of who is due and who is overdue|Change many employees at once',
+'Notifications':'A bell that shows who finished and how they did|Alerts on a phone or computer, also when SolvTest is closed|Each person chooses which tests to hear about',
+'Printing questions':'A test or a topic on A4|With or without the correct answers|Written questions only, or one random set|A second language, if the test has one',
+'Team and control':'Managers and owners|Invites by link|See who is online|Activity log|Each company sees only its own tests, people and results|All your data as one Excel file'
+}).map(([h,l])=>`<section><h3>${h}</h3><ul>${l.split('|').map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('');
+/* the strip: passed questions turn green, like in the test */
+const Qs=$$('[data-q]'),As=$$('#st a');let tk;const go=()=>{tk=0;const y=scrollY+innerHeight*.45;let c=-1;Qs.forEach((q,i)=>{if(q.offsetTop<=y)c=i});const end=y>Qs[6].offsetTop+Qs[6].offsetHeight;As.forEach((a,i)=>{a.classList.toggle('an',i<c||end);i===c&&!end?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current')});$('#bar').classList.toggle('on',c>=0&&!end)};
+addEventListener('scroll',()=>tk||(tk=requestAnimationFrame(go)),{passive:true});go();
+</script>
+</body></html>

@@ -435,8 +435,8 @@ R.forEach(r => { r.ph = COVER[r.id]; const L = PH[r.id].split(' '); r.menu.forEa
 const RM = Object.fromEntries(R.map(r => [r.id, r]));
 const ITEM = Object.fromEntries(R.flatMap(r => r.menu.map(m => [m.id, m])));
 const ADDRS = [
-  { k: 'Home', a: 'House 24, Street 7, DHA Phase 6, Lahore' },
-  { k: 'Work', a: 'Office 3, MM Alam Road, Gulberg III, Lahore' }
+  { k: 'Home', a: 'House 24, Street 7, Lakeside' },
+  { k: 'Work', a: 'Office 3, Central Avenue' }
 ];
 const VOUCHERS = {
   BITE20: { t: '20% off, up to Rs 300', min: 800, calc: s => Math.min(300, s * 0.2) },
@@ -546,7 +546,7 @@ function viewHome(focusSearch) {
   app.innerHTML = `
   ${live ? `<a href="#/track/${live.id}" class="orow" style="margin-bottom:16px;border-color:var(--o)"><div class="thumb" style="background:${RM[live.rid].bg}">${ph(RM[live.rid].ph)}</div><div class="tx"><b>Your order is ${status(live).s.toLowerCase()}</b><small>${esc(RM[live.rid].n)} · tap to track</small></div><span class="pill live">Live</span></a>` : ''}
   <section class="hero">
-    <div><h1>Hungry? Lahore's best food, <em>at your door.</em></h1>
+    <div><h1>Hungry? The city's best food, <em>at your door.</em></h1>
       <p>Order from top restaurants near you. Track your rider live, pay cash or by card.</p>
       <label class="search"><svg width="20" height="20" style="color:#716b64"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search restaurants or dishes, e.g. biryani" value="${esc(homeState.q)}" autocomplete="off"></label></div>
     <div class="wheel" id="wheel">${WHEEL.map(([p, n, rid]) => `<a href="#/r/${rid}" tabindex="-1" aria-label="${n}"><img src="img/${p}.webp" alt="" width="800" height="600"><span>${n}</span></a>`).join('')}</div>
@@ -766,7 +766,7 @@ function addrDialog() {
   dlg.className = 'small';
   dlg.innerHTML = `<form method="dialog" id="aForm"><div class="dbody"><h2>Deliver to</h2><p>Choose a saved address or add a new one.</p>
     <div class="opts">${allAddr().map((a, i) => `<label class="opt"><input type="radio" name="ad" value="${i}"${i === S.addr ? ' checked' : ''}><span>${esc(a.k)}<small>${esc(a.a)}</small></span></label>`).join('')}</div>
-    <div class="field" style="margin-top:14px">Add new address<input name="na" placeholder="House, street, area, Lahore"></div></div>
+    <div class="field" style="margin-top:14px">Add new address<input name="na" placeholder="House, street, area"></div></div>
     <div class="dfoot"><button class="btn ghost" value="no">Cancel</button><button class="btn" value="ok">Save</button></div></form>`;
   $('#aForm').addEventListener('submit', e => {
     if (!e.submitter || e.submitter.value !== 'ok') return;

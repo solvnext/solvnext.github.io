@@ -2,28 +2,28 @@
 const trim = v => v.includes('.') ? v.replace(/\.?0+$/, '') : v, fmt = n => n >= 1e7 ? trim((n / 1e7).toFixed(2)) + ' Crore' : n >= 1e5 ? trim((n / 1e5).toFixed(1)) + ' Lakh' : Math.round(n).toLocaleString('en-PK');
 /* id, mode, type, area, title, price, beds, baths, size, photos, facts, photo position */
 const L = [
-  ['p1', 'Buy', 'House', 'DHA Phase 6', 'Modern house near the park', 12e7, 5, 6, '1 Kanal', ['villa2', 'int5', 'int2'], 'Basement, solar, servant quarter', '50% 70%'],
-  ['p2', 'Buy', 'House', 'DHA Phase 5', 'Corner house with a lawn', 145e6, 5, 6, '1 Kanal', ['dha', 'int4', 'int1'], 'Corner plot, double garage', '40% 40%'],
-  ['p3', 'Buy', 'House', 'Bahria Town', 'Family house with a terrace', 425e5, 4, 5, '10 Marla', ['villa5', 'int1', 'int2'], 'Gated community, near mosque', '50% 60%'],
-  ['p4', 'Buy', 'Apartment', 'Gulberg', 'Garden apartment', 32e6, 2, 2, '1,250 sq ft', ['apt2', 'int8', 'int6'], 'Lift, backup power, parking', '50% 60%'],
-  ['p5', 'Buy', 'Plot', 'DHA Phase 9', 'Residential plot', 38e6, 0, 0, '1 Kanal', ['dusk2', 'villa4', 'build'], 'Possession, main boulevard', '50% 80%'],
-  ['p6', 'Buy', 'Commercial', 'Johar Town', 'Shops in a new plaza', 185e5, 0, 1, '450 sq ft', ['build', 'city', 'villa4'], 'On booking, easy instalments', '50% 60%'],
-  ['p7', 'Buy', 'Plot', 'Bahria Town', 'Plot on a tree-lined street', 95e5, 0, 0, '5 Marla', ['villa4', 'dusk2', 'build'], '3-year plan, near school', '50% 60%'],
-  ['r1', 'Rent', 'House', 'DHA Phase 5', 'Black brick house', 38e4, 4, 5, '1 Kanal', ['villa1', 'int3', 'int4'], 'Separate gate, family only', '50% 60%'],
-  ['r2', 'Rent', 'Apartment', 'Gulberg', 'Furnished open-plan apartment', 18e4, 2, 2, '1,400 sq ft', ['int8', 'int6', 'int7'], 'Furnished, security, lift', '50% 60%'],
-  ['r3', 'Rent', 'House', 'Bahria Town', 'Single-storey house', 16e4, 3, 3, '10 Marla', ['villa7', 'int7', 'int6'], 'Covered parking for two', '50% 70%'],
-  ['r4', 'Rent', 'House', 'Johar Town', 'Whole house near the market', 12e4, 4, 4, '7 Marla', ['apt1', 'int4', 'int1'], 'Near market, car porch', '50% 55%']
+  ['p1', 'Buy', 'House', 'Garden City Phase 6', 'Modern house near the park', 12e7, 5, 6, '1 Kanal', ['villa2', 'int5', 'int2'], 'Basement, solar, servant quarter', '50% 70%'],
+  ['p2', 'Buy', 'House', 'Garden City Phase 5', 'Corner house with a lawn', 145e6, 5, 6, '1 Kanal', ['dha', 'int4', 'int1'], 'Corner plot, double garage', '40% 40%'],
+  ['p3', 'Buy', 'House', 'River Park', 'Family house with a terrace', 425e5, 4, 5, '10 Marla', ['villa5', 'int1', 'int2'], 'Gated community, near mosque', '50% 60%'],
+  ['p4', 'Buy', 'Apartment', 'City Centre', 'Garden apartment', 32e6, 2, 2, '1,250 sq ft', ['apt2', 'int8', 'int6'], 'Lift, backup power, parking', '50% 60%'],
+  ['p5', 'Buy', 'Plot', 'Garden City Phase 9', 'Residential plot', 38e6, 0, 0, '1 Kanal', ['dusk2', 'villa4', 'build'], 'Possession, main boulevard', '50% 80%'],
+  ['p6', 'Buy', 'Commercial', 'Hillside', 'Shops in a new plaza', 185e5, 0, 1, '450 sq ft', ['build', 'city', 'villa4'], 'On booking, easy instalments', '50% 60%'],
+  ['p7', 'Buy', 'Plot', 'River Park', 'Plot on a tree-lined street', 95e5, 0, 0, '5 Marla', ['villa4', 'dusk2', 'build'], '3-year plan, near school', '50% 60%'],
+  ['r1', 'Rent', 'House', 'Garden City Phase 5', 'Black brick house', 38e4, 4, 5, '1 Kanal', ['villa1', 'int3', 'int4'], 'Separate gate, family only', '50% 60%'],
+  ['r2', 'Rent', 'Apartment', 'City Centre', 'Furnished open-plan apartment', 18e4, 2, 2, '1,400 sq ft', ['int8', 'int6', 'int7'], 'Furnished, security, lift', '50% 60%'],
+  ['r3', 'Rent', 'House', 'River Park', 'Single-storey house', 16e4, 3, 3, '10 Marla', ['villa7', 'int7', 'int6'], 'Covered parking for two', '50% 70%'],
+  ['r4', 'Rent', 'House', 'Hillside', 'Whole house near the market', 12e4, 4, 4, '7 Marla', ['apt1', 'int4', 'int1'], 'Near market, car porch', '50% 55%']
 ].map(([id, mode, type, area, title, price, beds, baths, size, ph, facts, pos]) => ({ id, mode, type, area, title, price, beds, baths, size, ph, facts, pos }));
 const BUD = { Buy: [1e7, 3e7, 5e7, 15e7], Rent: [15e4, 2e5, 4e5] }, price = x => `Rs ${fmt(x.price)}${x.mode === 'Rent' ? ' a month' : ''}`;
 const spec = x => [x.beds && `${x.beds} beds`, x.baths && x.beds && `${x.baths} baths`, x.size, x.area].filter(Boolean).join(', ');
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2c0 6-8 11-8 11Z"/></svg>';
 let mode = 'Buy', favs = (store('skyline-favs') || []).filter(id => L.some(x => x.id === id)), only = false; const ff = $('#ff'), E = ff.elements;
-E.area.innerHTML = '<option value="">Anywhere in Lahore</option>' + [...new Set(L.map(x => x.area))].sort().map(a => `<option>${a}</option>`).join('');
+E.area.innerHTML = '<option value="">Any area</option>' + [...new Set(L.map(x => x.area))].sort().map(a => `<option>${a}</option>`).join('');
 E.type.innerHTML = '<option value="">Any type</option>' + [...new Set(L.map(x => x.type))].map(a => `<option>${a}</option>`).join('');
 const budgets = () => { E.max.innerHTML = '<option value="">Any budget</option>' + BUD[mode].map(v => `<option value="${v}">Up to ${fmt(v)}</option>`).join(''); };
 function draw(fresh = true) {
   const list = L.filter(x => only ? favs.includes(x.id) : x.mode === mode && (!E.area.value || x.area === E.area.value) && (!E.type.value || x.type === E.type.value) && x.price <= (+E.max.value || Infinity));
-  $('#title').textContent = only ? 'Your saved homes' : `For ${mode === 'Buy' ? 'sale' : 'rent'} in ${E.area.value || 'Lahore'}`; $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', !only && b.dataset.mode === mode)); $('#favBtn').setAttribute('aria-pressed', only); count(favs.length); store('skyline-favs', favs);
+  $('#title').textContent = only ? 'Your saved homes' : `For ${mode === 'Buy' ? 'sale' : 'rent'} in ${E.area.value || 'every area'}`; $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', !only && b.dataset.mode === mode)); $('#favBtn').setAttribute('aria-pressed', only); count(favs.length); store('skyline-favs', favs);
   const ls = $('#ls'); ls.innerHTML = list.map((x, i) => `<article class="pc" style="--i:${i}"><div class="im"><img src="img/${x.ph[0]}.webp" alt="${x.title}" style="object-position:${x.pos}" loading="lazy"></div><button class="sv" data-fav="${x.id}" aria-pressed="${favs.includes(x.id)}" aria-label="Save ${x.title}">${HEART}</button><button class="open" data-open="${x.id}" aria-label="${x.title}, see details"></button><div class="t"><h3>${x.title}</h3><div class="p">${price(x)}</div></div><p>${spec(x)}</p></article>`).join('') || `<p class="none">${only ? 'Nothing saved yet. Tap the heart on any property.' : 'Nothing matches yet. Try a bigger budget or another area.'}</p>`;
   if (fresh) { ls.classList.remove('re'); void ls.offsetWidth; ls.classList.add('re'); } else ls.classList.remove('re');
 }
@@ -53,10 +53,10 @@ $$('#plan input').forEach(i => { i.oninput = calc; }); calc();
 
 /* walk in: each room opens out of a doorway in the one before. x, y: where the doorway is; w, h: its size, as shares of the photo */
 const RM = [
-  { i: 'villa2', x: .547, y: .815, w: .062, h: .16, r: 1600 / 900, t: 'h1', c: 'Walk in before you visit', p: 'Houses, apartments and plots in Lahore, checked by us before they are listed.', b: '<a class="btn" href="#find">See properties</a>' },
+  { i: 'villa2', x: .547, y: .815, w: .062, h: .16, r: 1600 / 900, t: 'h1', c: 'Walk in before you visit', p: 'Houses, apartments and plots, checked by us before they are listed.', b: '<a class="btn" href="#find">See properties</a>' },
   { i: 'int5', x: .325, y: .53, w: .15, h: .32, r: 1.5, c: 'A hall made for guests', p: 'Marble floor, double doors and a chandelier you see from the street.' },
   { i: 'int2', x: .865, y: .58, w: .2, h: .4, r: 1.5, c: 'Dinner for ten', p: 'A dining room with its own garden windows, next to the kitchen.' },
-  { i: 'int6', x: .5, y: .5, w: 1, h: 1, r: 1.51, c: 'Rs 12 Crore', p: '1 Kanal in DHA Phase 6, with 5 bedrooms and 6 bathrooms.', b: '<button class="btn" data-open="p1">See this house</button><a class="btn w" href="#find">See all properties</a>' }
+  { i: 'int6', x: .5, y: .5, w: 1, h: 1, r: 1.51, c: 'Rs 12 Crore', p: '1 Kanal in Garden City Phase 6, with 5 bedrooms and 6 bathrooms.', b: '<button class="btn" data-open="p1">See this house</button><a class="btn w" href="#find">See all properties</a>' }
 ];
 /* a phone only sees part of the dining room, so walk through the bookcase side instead */
 if (innerWidth < 900) Object.assign(RM[2], { x: .56, y: .47, w: .2, h: .36 });
